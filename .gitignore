@@ -1,0 +1,70 @@
+# Environment files and secrets
+.env
+.env.*
+*.env
+*.env.*
+.secrets/
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# JavaScript and Next.js
+node_modules/
+.next/
+out/
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Local customer data, model caches, and generated artifacts
+data/
+uploads/
+artifacts/
+models/
+.cache/
+*.csv
+*.parquet
+*.npy
+*.npz
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.backup
+database/dumps/
+database/backups/
+
+# Local workflow and database service state
+.n8n/
+n8n_data/
+postgres_data/
+pgdata/
+
+# Logs, temporary output, and local editor files
+*.log
+logs/
+tmp/
+temp/
+coverage/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
