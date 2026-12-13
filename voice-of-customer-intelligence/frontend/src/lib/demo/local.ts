@@ -1,6 +1,12 @@
 // Identical opt-in, Host and Origin gate for every local demo mutation.
 export function localDemoAllowed(request: Request) {
   const host = request.headers.get("host");
+  if(process.env.VOC_HOSTED_APP==="true"){
+    try{
+      const origin=new URL(process.env.VOC_APP_ORIGIN||"").origin;
+      return !!process.env.VOC_HOSTED_TOKEN&&request.headers.get("x-voc-hosted")===process.env.VOC_HOSTED_TOKEN&&host===new URL(origin).host&&request.headers.get("origin")===origin&&!["cross-site","same-site"].includes(request.headers.get("sec-fetch-site")||"");
+    }catch{return false;}
+  }
   return process.env.VOC_LOCAL_DEMO === "true" &&
     !!process.env.VOC_LOOPBACK_TOKEN &&
     request.headers.get("x-voc-loopback") === process.env.VOC_LOOPBACK_TOKEN &&

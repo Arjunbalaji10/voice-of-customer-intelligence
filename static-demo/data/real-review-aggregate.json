@@ -1,0 +1,302 @@
+{
+  "schema_version": "public-review-aggregate-v1",
+  "dataset_type": "real",
+  "label": "Real Urban Company Reviews",
+  "source_title": "Urban Company Customer Service Reviews",
+  "source_url": "https://www.kaggle.com/datasets/prajwaldongre/urban-company-customer-service-reviews",
+  "license": "Publisher-declared CC0; aggregate-only project approval",
+  "source_sha256": "7edcfa7b6f1891bb44ebf44172bdaa9005a45b6be9e50cea328984bfa46b5a43",
+  "source_version": 2,
+  "source_records": 220,
+  "import_counts": {
+    "uploaded": 220,
+    "accepted": 218,
+    "duplicate": 0,
+    "rejected": 2
+  },
+  "analyzed_reviews": 218,
+  "complaint_count": 95,
+  "complaint_rate": 0.43577981651376146,
+  "sentiment_counts": {
+    "negative": 94,
+    "unknown": 32,
+    "positive": 26,
+    "mixed": 62,
+    "neutral": 4
+  },
+  "classifications": {
+    "conduct": 36,
+    "scheduling": 21,
+    "booking": 3,
+    "quality": 41,
+    "pricing": 5
+  },
+  "pain_point_counts": {
+    "conduct": 45,
+    "scheduling": 25,
+    "booking": 3,
+    "quality": 66,
+    "pricing": 5
+  },
+  "service_mentions": {
+    "Unknown": 79,
+    "cleaning": 68,
+    "massage": 3,
+    "electrical": 6,
+    "painting": 14,
+    "appliance repair": 12,
+    "plumbing": 10,
+    "AC": 43,
+    "carpentry": 7,
+    "pest control": 3,
+    "beauty": 3
+  },
+  "clusters": [
+    {
+      "key": "aggregate-cluster-1",
+      "topic": "quality",
+      "frequency": 35,
+      "complaint_count": 20,
+      "recurring": true,
+      "trend_status": "insufficient_volume",
+      "emerging_candidate": false,
+      "recommendation": {
+        "action": "Review repeat-work evidence and pilot a post-service quality checklist.",
+        "evidence_count": 5,
+        "requires_human_review": true
+      }
+    },
+    {
+      "key": "aggregate-cluster-2",
+      "topic": "conduct",
+      "frequency": 17,
+      "complaint_count": 16,
+      "recurring": true,
+      "trend_status": "insufficient_volume",
+      "emerging_candidate": false,
+      "recommendation": {
+        "action": "Review cited conduct reports and reinforce professional conduct coaching.",
+        "evidence_count": 5,
+        "requires_human_review": true
+      }
+    },
+    {
+      "key": "aggregate-cluster-3",
+      "topic": "quality",
+      "frequency": 21,
+      "complaint_count": 11,
+      "recurring": true,
+      "trend_status": "insufficient_volume",
+      "emerging_candidate": false,
+      "recommendation": {
+        "action": "Review repeat-work evidence and pilot a post-service quality checklist.",
+        "evidence_count": 5,
+        "requires_human_review": true
+      }
+    },
+    {
+      "key": "aggregate-cluster-4",
+      "topic": "conduct",
+      "frequency": 7,
+      "complaint_count": 6,
+      "recurring": true,
+      "trend_status": "insufficient_volume",
+      "emerging_candidate": false,
+      "recommendation": {
+        "action": "Review cited conduct reports and reinforce professional conduct coaching.",
+        "evidence_count": 5,
+        "requires_human_review": true
+      }
+    },
+    {
+      "key": "aggregate-cluster-5",
+      "topic": "scheduling",
+      "frequency": 7,
+      "complaint_count": 5,
+      "recurring": true,
+      "trend_status": "insufficient_volume",
+      "emerging_candidate": false,
+      "recommendation": {
+        "action": "Audit missed slots and confirm technician availability before booking.",
+        "evidence_count": 5,
+        "requires_human_review": true
+      }
+    },
+    {
+      "key": "aggregate-cluster-6",
+      "topic": "scheduling",
+      "frequency": 9,
+      "complaint_count": 4,
+      "recurring": true,
+      "trend_status": "insufficient_volume",
+      "emerging_candidate": false,
+      "recommendation": {
+        "action": "Audit missed slots and confirm technician availability before booking.",
+        "evidence_count": 4,
+        "requires_human_review": true
+      }
+    },
+    {
+      "key": "aggregate-cluster-7",
+      "topic": "pricing",
+      "frequency": 8,
+      "complaint_count": 3,
+      "recurring": true,
+      "trend_status": "insufficient_volume",
+      "emerging_candidate": false,
+      "recommendation": {
+        "action": "Compare quoted and final invoices and disclose additional charges before work.",
+        "evidence_count": 3,
+        "requires_human_review": true
+      }
+    },
+    {
+      "key": "aggregate-cluster-8",
+      "topic": "scheduling",
+      "frequency": 10,
+      "complaint_count": 3,
+      "recurring": true,
+      "trend_status": "insufficient_volume",
+      "emerging_candidate": false,
+      "recommendation": {
+        "action": "Audit missed slots and confirm technician availability before booking.",
+        "evidence_count": 3,
+        "requires_human_review": true
+      }
+    },
+    {
+      "key": "aggregate-cluster-9",
+      "topic": "conduct",
+      "frequency": 3,
+      "complaint_count": 2,
+      "recurring": false,
+      "trend_status": "insufficient_volume",
+      "emerging_candidate": false,
+      "recommendation": null
+    },
+    {
+      "key": "aggregate-cluster-10",
+      "topic": "scheduling",
+      "frequency": 7,
+      "complaint_count": 2,
+      "recurring": false,
+      "trend_status": "insufficient_volume",
+      "emerging_candidate": false,
+      "recommendation": null
+    },
+    {
+      "key": "aggregate-cluster-11",
+      "topic": "scheduling",
+      "frequency": 4,
+      "complaint_count": 1,
+      "recurring": false,
+      "trend_status": "insufficient_volume",
+      "emerging_candidate": false,
+      "recommendation": null
+    },
+    {
+      "key": "aggregate-cluster-12",
+      "topic": "booking",
+      "frequency": 5,
+      "complaint_count": 1,
+      "recurring": false,
+      "trend_status": "insufficient_volume",
+      "emerging_candidate": false,
+      "recommendation": null
+    },
+    {
+      "key": "aggregate-cluster-13",
+      "topic": "refund",
+      "frequency": 5,
+      "complaint_count": 0,
+      "recurring": false,
+      "trend_status": "insufficient_volume",
+      "emerging_candidate": false,
+      "recommendation": null
+    },
+    {
+      "key": "aggregate-cluster-14",
+      "topic": "refund",
+      "frequency": 10,
+      "complaint_count": 0,
+      "recurring": false,
+      "trend_status": "insufficient_volume",
+      "emerging_candidate": false,
+      "recommendation": null
+    },
+    {
+      "key": "aggregate-cluster-15",
+      "topic": "refund",
+      "frequency": 4,
+      "complaint_count": 0,
+      "recurring": false,
+      "trend_status": "insufficient_volume",
+      "emerging_candidate": false,
+      "recommendation": null
+    },
+    {
+      "key": "aggregate-cluster-16",
+      "topic": "refund",
+      "frequency": 3,
+      "complaint_count": 0,
+      "recurring": false,
+      "trend_status": "insufficient_volume",
+      "emerging_candidate": false,
+      "recommendation": null
+    },
+    {
+      "key": "aggregate-cluster-17",
+      "topic": "refund",
+      "frequency": 3,
+      "complaint_count": 0,
+      "recurring": false,
+      "trend_status": "insufficient_volume",
+      "emerging_candidate": false,
+      "recommendation": null
+    },
+    {
+      "key": "aggregate-cluster-18",
+      "topic": "booking",
+      "frequency": 4,
+      "complaint_count": 0,
+      "recurring": false,
+      "trend_status": "insufficient_volume",
+      "emerging_candidate": false,
+      "recommendation": null
+    },
+    {
+      "key": "aggregate-cluster-19",
+      "topic": "support",
+      "frequency": 4,
+      "complaint_count": 0,
+      "recurring": false,
+      "trend_status": "insufficient_volume",
+      "emerging_candidate": false,
+      "recommendation": null
+    }
+  ],
+  "recurring_clusters": 8,
+  "emerging_clusters": 0,
+  "date_range": {
+    "start": "2018-03-12",
+    "end": "2024-02-25",
+    "basis": "Recorded source calendar dates; timezone unverified; not publication completeness"
+  },
+  "analysis_as_of": "2026-12-13T00:00:00+00:00",
+  "model": {
+    "model_id": "uc-local-contextual",
+    "revision": "75dc140a6d1238d1e40101fd6dd31497ec27548cd89bc0c0e4dac90bc740ae2d",
+    "configuration_hash": "75dc140a6d1238d1e40101fd6dd31497ec27548cd89bc0c0e4dac90bc740ae2d",
+    "taxonomy_version": "uc-journey-v1",
+    "limitations": "English contextual rules and small sentiment seed corpus; uncalibrated. Topic and lexical-hash embeddings retain Stage B limitations."
+  },
+  "limitations": [
+    "Self-selected historical reviews from a small publisher-curated dataset; not representative of all Urban Company customers.",
+    "Author identity, customer status, individual review truth and upstream collection rights are not independently verified.",
+    "Publisher metadata labels the dataset CC0; this site publishes only aggregate analysis, not the underlying review text.",
+    "Source dates lack verified timezones. No calendar date is invented as a precise UTC instant; trend sufficiency is reported by the unchanged engine.",
+    "Small English seed model; uncalibrated outputs. The separate frozen synthetic evaluation is not measured accuracy on these real reviews.",
+    "Service counts are overlapping mentions, not unique customers. Recurrence and emerging flags are engine outputs, not causal or current market conclusions.",
+    "Recommendations are existing deterministic engine proposals requiring human validation. No generative model was used."
+  ]
+}

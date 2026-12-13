@@ -17,6 +17,19 @@ const evaluation=await approvedBytes('voice-of-customer-intelligence/artifacts/e
 const markdown=await approvedBytes('voice-of-customer-intelligence/artifacts/evaluation/20261208T185836Z-bd0438959835.md');
 const report=JSON.parse(snapshot),benchmark=JSON.parse(evaluation);
 if(report.scope.source_id!=='synthetic-uc-demo'||!report.analysis.records.every(record=>record.model_input.startsWith('[SYNTHETIC]'))||benchmark.dataset.dataset_type!=='synthetic')throw new Error('Synthetic source validation failed');
+const policyBytes=await readFile(path.join(root,'authorization/real-review-publication.json'));
+const policy=JSON.parse(policyBytes);
+if(policy.decision!=='approved_public_aggregates_only'||policy.publication_scope.raw_review_text!==false||policy.publication_scope.personal_identifiers!==false)throw new Error('Aggregate publication approval missing');
+for(const [relative,digest] of Object.entries(policy.approved_artifacts)){
+ const file=path.resolve(root,relative);
+ if(!file.startsWith(root+path.sep)||hash(await readFile(file))!==digest)throw new Error('Approved aggregate artifact changed: '+relative);
+}
+const realBytes=await readFile(path.join(root,'data/real-review-aggregate.json'));
+const real=JSON.parse(realBytes);
+if(real.dataset_type!=='real'||real.source_sha256!==policy.source.local_sha256||Object.values(real.sentiment_counts).reduce((sum,n)=>sum+n,0)!==real.analyzed_reviews||real.complaint_count>real.analyzed_reviews)throw new Error('Real aggregate reconciliation failed');
+const forbiddenKeys=new Set(['quote','model_input','record_id','record_ids','embedding','representative_feedback','original_text','review_title','review_comment','external_record_id','author','provenance']);
+function aggregateOnly(value){if(value&&typeof value==='object')for(const [key,item] of Object.entries(value)){if(forbiddenKeys.has(key))throw new Error('Review-level field in public aggregate: '+key);aggregateOnly(item);}}
+aggregateOnly(real);
 const out=path.join(root,'dist');
 if(path.dirname(out)!==root||path.basename(out)!=='dist')throw new Error('Unsafe output path');
 await rm(out,{recursive:true,force:true});
@@ -30,7 +43,9 @@ await copyFile(path.join(app,'frontend/public/uc-monogram.svg'),path.join(out,'u
 await writeFile(path.join(out,'downloads/synthetic-snapshot.json'),snapshot);
 await writeFile(path.join(out,'downloads/synthetic-evaluation.json'),evaluation);
 await writeFile(path.join(out,'downloads/synthetic-evaluation.md'),markdown);
+await writeFile(path.join(out,'downloads/real-review-aggregate.json'),realBytes);
+await writeFile(path.join(out,'downloads/publication-review.json'),policyBytes);
 const html=await readFile(path.join(root,'index.html'),'utf8');
 await writeFile(path.join(out,'index.html'),html);
 await writeFile(path.join(out,'evaluation.html'),html);
-console.log('Static-only build: '+report.analysis.records.length+' synthetic records, '+report.discovery.clusters.length+' precomputed clusters; no runtime API or environment configuration.');
+console.log('Static-only build: '+real.analyzed_reviews+' real-review aggregates (default), '+report.analysis.records.length+' synthetic records (secondary); no runtime API or environment configuration.');

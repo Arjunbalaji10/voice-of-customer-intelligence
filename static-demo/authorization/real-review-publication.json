@@ -1,0 +1,58 @@
+{
+  "schema_version": "aggregate-publication-review-v1",
+  "reviewed_on": "2026-12-13",
+  "decision": "approved_public_aggregates_only",
+  "decision_reference": "Project owner authorization, Task 18G; current public publisher metadata verified on 2026-12-13",
+  "source": {
+    "dataset": "prajwaldongre/urban-company-customer-service-reviews",
+    "title": "Urban Company Customer Service Reviews",
+    "publisher": "Prajwal Dongre",
+    "version": 2,
+    "publisher_updated_at": "2024-03-03T06:30:33.103Z",
+    "filename": "Urban_company_reviews.csv",
+    "bytes": 176320,
+    "local_sha256": "7edcfa7b6f1891bb44ebf44172bdaa9005a45b6be9e50cea328984bfa46b5a43",
+    "publisher_declared_license": "CC0: Public Domain",
+    "declared_origins": [
+      "MouthShut",
+      "Amazon"
+    ],
+    "dataset_url": "https://www.kaggle.com/datasets/prajwaldongre/urban-company-customer-service-reviews",
+    "metadata_evidence_url": "https://www.kaggle.com/api/v1/datasets/view/prajwaldongre/urban-company-customer-service-reviews",
+    "file_evidence_url": "https://www.kaggle.com/api/v1/datasets/list/prajwaldongre/urban-company-customer-service-reviews",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+    "identity_evidence": "Public metadata confirms exact dataset reference, version, filename and byte length; local schema matches the publisher description. No remote checksum is supplied, so remote byte identity is not claimed."
+  },
+  "internal_restrictions_revised": [
+    "The historical private-academic-only project decision is superseded for this aggregate-only publication artifact.",
+    "Missing platform-specific consent is not treated as an automatic copyright prohibition on non-expressive aggregate statistics from an existing publisher-licensed dataset.",
+    "A reported-only license is no longer the evidence status: current official Kaggle metadata confirms the publisher's CC0 designation."
+  ],
+  "publication_scope": {
+    "aggregate_counts_and_rates": true,
+    "aggregate_sentiment_topics_services_and_cluster_sizes": true,
+    "existing_template_recommendations_without_quotes_or_ids": true,
+    "raw_review_text": false,
+    "review_titles": false,
+    "personal_identifiers": false,
+    "record_identifiers_or_hashes": false,
+    "per_record_ratings_or_dates": false,
+    "private_multi_source_study": false,
+    "other_registered_datasets": false
+  },
+  "external_limitations": [
+    "CC0 waives only rights held by its affirmer; it does not verify ownership of upstream review text, waive privacy or publicity rights, or authorize endorsement.",
+    "The publisher identifies MouthShut and Amazon as origins. Upstream collection circumstances and uploader authority over individual reviews are not independently verified.",
+    "This decision is limited to non-identifying aggregate publication and does not clear raw-content redistribution, further collection, or a different processing purpose.",
+    "Facts and aggregate statistics differ from protected expression, but contractual, database and privacy rules can still be relevant; this review is not a universal legal determination."
+  ],
+  "rationale_sources": [
+    "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "https://www.copyright.gov/help/faq/faq-protect.html"
+  ],
+  "standalone_controls": "Original collector registries, application authorization gates, algorithms, tests and frozen evaluation files are unchanged. This reviewed scope applies only to the new static aggregate artifact.",
+  "approved_artifacts": {
+    "data/real-review-aggregate.json": "04eeff5f217dbe5cabd125fb9f57bb300d188685d657856ff7befffa13bd923b",
+    "data/synthetic-service-counts.json": "af6607e1f7cbe0ed117625ff8afcae5df29754274879426e7ed86fe4d7483051"
+  }
+}

@@ -1,4 +1,4 @@
-# Static context exclusions only; no Docker deployment is implemented.
+# Distribution context: source, approved aggregates and synthetic fixtures only.
 .git
 **/.git
 **/.git
@@ -108,9 +108,9 @@ Desktop.ini
 **/Desktop.ini
 
 # Real data, personal interviews, saved studies and service state
-data
-raw
-preloaded
+/data
+/raw
+/preloaded
 voice-of-customer-intelligence/data
 voice-of-customer-intelligence/raw
 voice-of-customer-intelligence/preloaded

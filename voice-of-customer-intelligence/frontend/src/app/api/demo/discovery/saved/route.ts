@@ -9,6 +9,11 @@ export async function POST(request:Request) {
     const id=sessionId(request);guestSessions.read(id);
     const body=await boundedJSON(request,1024);
     if(!body||typeof body!=="object"||Object.keys(body).length)return localReply({error:"No dataset parameters are required."},400);
+    if(process.env.VOC_HOSTED_APP==="true"){
+      const state=guestSessions.read(id);
+      if(state.hasNormalized&&state.result&&guestSessions.archive(id))return localReply({...state.result,available:true,outdated:false,status:"Your session analysis is ready"});
+      return localReply({available:false,status:"Real-review aggregates are available. Run synthetic Discovery or upload your authorized CSV for live evidence analysis."});
+    }
     const saved=await loadAnalysis();
     if(!saved)return localReply({available:false,status:"No saved analysis. Run Discovery or upload synthetic CSV data to begin."});
     const current=await discoveryInputs().catch(()=>null);

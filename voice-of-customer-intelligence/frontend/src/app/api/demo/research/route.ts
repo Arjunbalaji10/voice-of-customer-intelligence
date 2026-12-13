@@ -49,7 +49,10 @@ export async function POST(request:Request){
   const result=await guestSessions.run(id,signal=>withGuestDirectory(async directory=>{
     let snapshot:string|undefined;
     if(input.scope!=="uploaded"){
-      const saved=await loadAnalysis();if(!saved)throw new GuestError("Preloaded research unavailable.",409);
+      const current=process.env.VOC_HOSTED_APP==="true"?guestSessions.read(id):null;
+      const archive=current?guestSessions.archive(id):undefined;
+      const normalized=current?guestSessions.normalized(id):undefined;
+      const saved=current?(archive&&normalized?{bundle:{archive,normalized,result:current.result}}:null):await loadAnalysis();if(!saved)throw new GuestError("Evidence requires a synthetic run or your own authorized upload; public aggregates contain no review text.",409);
       await writeFile(path.join(directory,"details.gz"),saved.bundle.archive);await writeFile(path.join(directory,"normalized.csv"),saved.bundle.normalized);snapshot=saved.bundle.result.report.discovery.snapshot_id;
     }
     if(input.scope!=="preloaded"){

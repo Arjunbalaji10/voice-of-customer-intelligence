@@ -1,3 +1,4 @@
+import {hostedMode,allowedDemoHost} from "../../../lib/demo/hosted";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import EvaluationDashboard from "./viewer";
@@ -15,6 +16,6 @@ import "../task16p.css";
 
 export default async function EvaluationPage() {
   const host = (await headers()).get("host");
-  if (process.env.VOC_LOCAL_DEMO !== "true" || (host !== "localhost:3000" && host !== "127.0.0.1:3000")) notFound();
+  if ((!hostedMode()&&process.env.VOC_LOCAL_DEMO !== "true") || !allowedDemoHost(host)) notFound();
   return <EvaluationDashboard />;
 }

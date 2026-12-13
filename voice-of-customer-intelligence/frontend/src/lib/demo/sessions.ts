@@ -101,6 +101,7 @@ export class GuestSessions {
     session.controller?.abort();
     this.sessions.delete(id);
   }
+  shutdown(){for(const session of this.sessions.values())session.controller?.abort();this.sessions.clear();}
   async run<T>(id: string, work: (signal: AbortSignal) => Promise<{ normalized: Buffer; result: T; archive?: Buffer }>, commit = true, localFiles = false) {
     const s = this.get(id);
     if (s.busy || this.running >= this.limits.concurrent) throw new GuestError("Another analysis is running", 429);
@@ -153,6 +154,6 @@ export function sessionId(request: Request) {
 }
 export function sessionCookie(id: string, lifetime = guestSessions.limits.lifetime) {
   // HTTP loopback is intentional: Secure would prevent portable HTTP cookie use.
-  return `${COOKIE}=${id}; Path=/api/demo; HttpOnly; SameSite=Strict; Max-Age=${Math.floor(lifetime / 1000)}`;
+  return `${COOKIE}=${id}; Path=/api/demo; HttpOnly; SameSite=Strict; Max-Age=${Math.floor(lifetime / 1000)}${process.env.VOC_HOSTED_APP==="true"?"; Secure":""}`;
 }
 

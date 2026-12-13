@@ -33,7 +33,7 @@ export async function POST(request: Request) {
       if((await discoveryInputs()).key!==key)throw new GuestError("Sources changed during analysis. Run Discovery again.",409);
       if(run) guestSessions.event(id,run.runId,{stage:"validation",status:"completed",processed:null,total:null});
       const bundle={normalized:await readFile(path.join(work,"normalized.csv")),archive,result:value};
-      await saveAnalysis(bundle,key,signal);
+      if(process.env.VOC_HOSTED_APP!=="true")await saveAnalysis(bundle,key,signal);
       return bundle;
     }),true,true);
     const value=result as {report:{revision:string;discovery:{snapshot_id:string}}};
