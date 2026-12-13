@@ -1,0 +1,36 @@
+import {build} from 'esbuild';
+import {readFile,writeFile,mkdir,copyFile,rm} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const root=path.dirname(fileURLToPath(import.meta.url));
+const repo=path.resolve(root,'..');
+const app=path.join(repo,'voice-of-customer-intelligence');
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const manifestBytes=await readFile(path.join(repo,'PUBLICATION_MANIFEST.txt'));
+if(hash(manifestBytes)!=='d46bbbbb6fbab546ca0aab777b3cdc58a463ac178d5bc2fadc089c4b172c9915')throw new Error('Release manifest changed');
+const approved=new Map(manifestBytes.toString('utf8').split(/\r?\n/).flatMap(line=>{const match=/^([a-f0-9]{64})  \d+  (.+)$/.exec(line);return match?[[match[2],match[1]]]:[];}));
+async function approvedBytes(relative){const bytes=await readFile(path.join(repo,relative));if(hash(bytes)!==approved.get(relative))throw new Error('Approved source hash mismatch: '+relative);return bytes;}
+const snapshot=await approvedBytes('voice-of-customer-intelligence/fixtures/reports/synthetic_dashboard.json');
+const evaluation=await approvedBytes('voice-of-customer-intelligence/artifacts/evaluation/20261208T185836Z-bd0438959835.json');
+const markdown=await approvedBytes('voice-of-customer-intelligence/artifacts/evaluation/20261208T185836Z-bd0438959835.md');
+const report=JSON.parse(snapshot),benchmark=JSON.parse(evaluation);
+if(report.scope.source_id!=='synthetic-uc-demo'||!report.analysis.records.every(record=>record.model_input.startsWith('[SYNTHETIC]'))||benchmark.dataset.dataset_type!=='synthetic')throw new Error('Synthetic source validation failed');
+const out=path.join(root,'dist');
+if(path.dirname(out)!==root||path.basename(out)!=='dist')throw new Error('Unsafe output path');
+await rm(out,{recursive:true,force:true});
+await mkdir(path.join(out,'fonts'),{recursive:true});
+await mkdir(path.join(out,'downloads'),{recursive:true});
+const result=await build({absWorkingDir:root,entryPoints:['src/main.tsx'],outdir:'dist/assets',bundle:true,minify:true,jsx:'automatic',target:['es2022'],platform:'browser',format:'esm',metafile:true,nodePaths:[path.join(root,'node_modules')],external:['/fonts/*'],define:{'process.env.NODE_ENV':'"production"'},logLevel:'info'});
+const forbidden=Object.keys(result.metafile.inputs).filter(name=>/node:|lib\/server|lib\/supabase|scripts\/guest-server|demo\/sessions\.ts/.test(name));
+if(forbidden.length)throw new Error('Unexpected backend input: '+forbidden.join(', '));
+for(const name of ['inter-variable.ttf','ibm-plex-sans-variable.ttf','INTER-OFL.txt','IBM-PLEX-OFL.txt'])await copyFile(path.join(app,'frontend/public/fonts',name),path.join(out,'fonts',name));
+await copyFile(path.join(app,'frontend/public/uc-monogram.svg'),path.join(out,'uc-monogram.svg'));
+await writeFile(path.join(out,'downloads/synthetic-snapshot.json'),snapshot);
+await writeFile(path.join(out,'downloads/synthetic-evaluation.json'),evaluation);
+await writeFile(path.join(out,'downloads/synthetic-evaluation.md'),markdown);
+const html=await readFile(path.join(root,'index.html'),'utf8');
+await writeFile(path.join(out,'index.html'),html);
+await writeFile(path.join(out,'evaluation.html'),html);
+console.log('Static-only build: '+report.analysis.records.length+' synthetic records, '+report.discovery.clusters.length+' precomputed clusters; no runtime API or environment configuration.');
