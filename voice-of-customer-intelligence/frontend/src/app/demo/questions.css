@@ -1,0 +1,16 @@
+.voc-questions { margin-top:24px; overflow-wrap:anywhere; }
+.voc-questions form { display:grid; gap:12px; margin:20px 0; }
+.voc-questions label { font-weight:600; font-size:14px; }
+.voc-questions textarea { width:100%; border:1px solid #91aaa0; border-radius:8px; padding:12px; background:white; font-size:16px; resize:vertical; }
+.voc-questions form button { justify-self:start; }
+.voc-question-examples { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+.voc-question-examples button { border:1px solid #b9ccc3; background:#f0f6f2; border-radius:8px; padding:10px 12px; text-align:left; font-size:13px; }
+.voc-questions button:disabled { cursor:not-allowed; opacity:.55; }
+.voc-answer { background:#f8fbf9; border:1px solid #dae5df; border-radius:10px; padding:20px; margin:16px 0; }
+.voc-answer h4 { margin:20px 0 8px; font-weight:600; }
+.voc-answer dl > div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; padding:10px 0; border-bottom:1px solid #dce6e0; }
+.voc-answer dd { font-weight:600; }
+.voc-answer ul { list-style:disc; padding-left:20px; font-size:13px; }
+.voc-answer li { margin-top:8px; }
+.voc-answer a { color:#235f4d; text-decoration:underline; }
+@media(max-width:650px) { .voc-answer { padding:14px; } .voc-answer dl > div { grid-template-columns:1fr; gap:5px; } .voc-question-examples button { width:100%; } }

@@ -1,0 +1,1256 @@
+{
+  "synthetic": true,
+  "not_independent_evaluation": "Templated smoke fixture; do not report as real-world accuracy.",
+  "records": [
+    {
+      "external_record_id": "SYNTHETIC-UC-0001",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0002",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0003",
+      "expected_sentiment": "negative",
+      "expected_topic": "pricing"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0004",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0005",
+      "expected_sentiment": "negative",
+      "expected_topic": "support"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0006",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0007",
+      "expected_sentiment": "negative",
+      "expected_topic": "booking"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0008",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0009",
+      "expected_sentiment": "positive",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0010",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0011",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0012",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0013",
+      "expected_sentiment": "negative",
+      "expected_topic": "pricing"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0014",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0015",
+      "expected_sentiment": "negative",
+      "expected_topic": "support"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0016",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0017",
+      "expected_sentiment": "negative",
+      "expected_topic": "booking"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0018",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0019",
+      "expected_sentiment": "positive",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0020",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0021",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0022",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0023",
+      "expected_sentiment": "negative",
+      "expected_topic": "pricing"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0024",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0025",
+      "expected_sentiment": "negative",
+      "expected_topic": "support"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0026",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0027",
+      "expected_sentiment": "negative",
+      "expected_topic": "booking"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0028",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0029",
+      "expected_sentiment": "positive",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0030",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0031",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0032",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0033",
+      "expected_sentiment": "negative",
+      "expected_topic": "pricing"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0034",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0035",
+      "expected_sentiment": "negative",
+      "expected_topic": "support"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0036",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0037",
+      "expected_sentiment": "negative",
+      "expected_topic": "booking"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0038",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0039",
+      "expected_sentiment": "positive",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0040",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0041",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0042",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0043",
+      "expected_sentiment": "negative",
+      "expected_topic": "pricing"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0044",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0045",
+      "expected_sentiment": "negative",
+      "expected_topic": "support"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0046",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0047",
+      "expected_sentiment": "negative",
+      "expected_topic": "booking"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0048",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0049",
+      "expected_sentiment": "positive",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0050",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0051",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0052",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0053",
+      "expected_sentiment": "negative",
+      "expected_topic": "pricing"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0054",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0055",
+      "expected_sentiment": "negative",
+      "expected_topic": "support"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0056",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0057",
+      "expected_sentiment": "negative",
+      "expected_topic": "booking"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0058",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0059",
+      "expected_sentiment": "positive",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0060",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0061",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0062",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0063",
+      "expected_sentiment": "negative",
+      "expected_topic": "pricing"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0064",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0065",
+      "expected_sentiment": "negative",
+      "expected_topic": "support"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0066",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0067",
+      "expected_sentiment": "negative",
+      "expected_topic": "booking"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0068",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0069",
+      "expected_sentiment": "positive",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0070",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0071",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0072",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0073",
+      "expected_sentiment": "negative",
+      "expected_topic": "pricing"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0074",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0075",
+      "expected_sentiment": "negative",
+      "expected_topic": "support"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0076",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0077",
+      "expected_sentiment": "negative",
+      "expected_topic": "booking"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0078",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0079",
+      "expected_sentiment": "positive",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0080",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0081",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0082",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0083",
+      "expected_sentiment": "negative",
+      "expected_topic": "pricing"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0084",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0085",
+      "expected_sentiment": "negative",
+      "expected_topic": "support"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0086",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0087",
+      "expected_sentiment": "negative",
+      "expected_topic": "booking"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0088",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0089",
+      "expected_sentiment": "positive",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0090",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0091",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0092",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0093",
+      "expected_sentiment": "negative",
+      "expected_topic": "pricing"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0094",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0095",
+      "expected_sentiment": "negative",
+      "expected_topic": "support"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0096",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0097",
+      "expected_sentiment": "negative",
+      "expected_topic": "booking"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0098",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0099",
+      "expected_sentiment": "positive",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0100",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0101",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0102",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0103",
+      "expected_sentiment": "negative",
+      "expected_topic": "pricing"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0104",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0105",
+      "expected_sentiment": "negative",
+      "expected_topic": "support"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0106",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0107",
+      "expected_sentiment": "negative",
+      "expected_topic": "booking"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0108",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0109",
+      "expected_sentiment": "positive",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0110",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0111",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0112",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0113",
+      "expected_sentiment": "negative",
+      "expected_topic": "pricing"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0114",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0115",
+      "expected_sentiment": "negative",
+      "expected_topic": "support"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0116",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0117",
+      "expected_sentiment": "negative",
+      "expected_topic": "booking"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0118",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0119",
+      "expected_sentiment": "positive",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0120",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0121",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0122",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0123",
+      "expected_sentiment": "negative",
+      "expected_topic": "pricing"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0124",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0125",
+      "expected_sentiment": "negative",
+      "expected_topic": "support"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0126",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0127",
+      "expected_sentiment": "negative",
+      "expected_topic": "booking"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0128",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0129",
+      "expected_sentiment": "positive",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0130",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0131",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0132",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0133",
+      "expected_sentiment": "negative",
+      "expected_topic": "pricing"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0134",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0135",
+      "expected_sentiment": "negative",
+      "expected_topic": "support"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0136",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0137",
+      "expected_sentiment": "negative",
+      "expected_topic": "booking"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0138",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0139",
+      "expected_sentiment": "positive",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0140",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0141",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0142",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0143",
+      "expected_sentiment": "negative",
+      "expected_topic": "pricing"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0144",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0145",
+      "expected_sentiment": "negative",
+      "expected_topic": "support"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0146",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0147",
+      "expected_sentiment": "negative",
+      "expected_topic": "booking"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0148",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0149",
+      "expected_sentiment": "positive",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0150",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0151",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0152",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0153",
+      "expected_sentiment": "negative",
+      "expected_topic": "pricing"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0154",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0155",
+      "expected_sentiment": "negative",
+      "expected_topic": "support"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0156",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0157",
+      "expected_sentiment": "negative",
+      "expected_topic": "booking"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0158",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0159",
+      "expected_sentiment": "positive",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0160",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0161",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0162",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0163",
+      "expected_sentiment": "negative",
+      "expected_topic": "pricing"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0164",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0165",
+      "expected_sentiment": "negative",
+      "expected_topic": "support"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0166",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0167",
+      "expected_sentiment": "negative",
+      "expected_topic": "booking"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0168",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0169",
+      "expected_sentiment": "positive",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0170",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0171",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0172",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0173",
+      "expected_sentiment": "negative",
+      "expected_topic": "pricing"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0174",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0175",
+      "expected_sentiment": "negative",
+      "expected_topic": "support"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0176",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0177",
+      "expected_sentiment": "negative",
+      "expected_topic": "booking"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0178",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0179",
+      "expected_sentiment": "positive",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0180",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0181",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0182",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0183",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0184",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0185",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0186",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0187",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0188",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0189",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0190",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0191",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0192",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0193",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0194",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0195",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0196",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0197",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0198",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0199",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0200",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0201",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0202",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0203",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0204",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0205",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0206",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0207",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0208",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0209",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0210",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0211",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0212",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0213",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0214",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0215",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0216",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0217",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0218",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0219",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0220",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0221",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0222",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0223",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0224",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0225",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0226",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0227",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0228",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0229",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0230",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0231",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0232",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0233",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0234",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0235",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0236",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0237",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0238",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0239",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0240",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0241",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0242",
+      "expected_sentiment": "negative",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0243",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0244",
+      "expected_sentiment": "negative",
+      "expected_topic": "refund"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0245",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0246",
+      "expected_sentiment": "negative",
+      "expected_topic": "conduct"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0247",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0248",
+      "expected_sentiment": "positive",
+      "expected_topic": "quality"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0249",
+      "expected_sentiment": "negative",
+      "expected_topic": "scheduling"
+    },
+    {
+      "external_record_id": "SYNTHETIC-UC-0250",
+      "expected_sentiment": "positive",
+      "expected_topic": "conduct"
+    }
+  ]
+}

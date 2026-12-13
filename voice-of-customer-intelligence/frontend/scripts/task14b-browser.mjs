@@ -1,0 +1,71 @@
+import { pathToFileURL } from 'node:url';
+import { writeFile, mkdir } from 'node:fs/promises';
+const { chromium } = await import(pathToFileURL(process.argv[2]).href);
+const browser=await chromium.launch({headless:true,...(process.argv[3]?{executablePath:process.argv[3]}:{})});
+const context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});
+const page=await context.newPage();
+const result={errors:[],responses:[],navigation:[],measurements:{}};
+page.on('pageerror',e=>result.errors.push(e.message));
+page.on('response',r=>{if(/api\/demo\/(session|questions|progress)/.test(r.url()))result.responses.push({url:new URL(r.url()).pathname,status:r.status()});});
+try {
+  const start=performance.now();
+  await page.goto('http://127.0.0.1:3000/demo',{waitUntil:'networkidle',timeout:120000});
+  await page.getByRole('heading',{name:'Customer sentiment distribution',exact:true}).waitFor();
+  result.measurements.initialization_seconds=(performance.now()-start)/1000;
+  await page.waitForFunction(()=>!document.body.textContent.includes('Loading saved analysis'));
+  result.baseline=await page.locator('.executive-view').innerText();
+  for(const [label,hash] of [['Customer Research','research'],['AI Discovery Engine','discovery'],['Root Cause Analysis','root-cause'],['Business Recommendations','recommendations'],['Ask AI','ask-ai'],['Reports & Exports','reports'],['Limitations','limitations'],['Dashboard','overview']]) {
+    await page.getByRole('link',{name:label,exact:true}).click();
+    await page.waitForFunction(h=>document.querySelector('main')?.dataset.section===h,hash);
+    result.navigation.push({label,active:await page.getByRole('link',{name:label,exact:true}).getAttribute('aria-current')});
+  }
+  await page.getByRole('link',{name:'Ask AI',exact:true}).click();
+  await page.locator('#dataset-question').waitFor({state:'visible'});
+  await page.waitForFunction(()=>!document.querySelector('#dataset-question').disabled,null,{timeout:30000});
+  await page.locator('#dataset-question').fill('How many reviews are negative?');
+  await page.getByRole('button',{name:'Search local evidence',exact:true}).click();
+  await page.locator('.voc-answer').first().waitFor({timeout:180000});
+  result.local_answer=await page.locator('.voc-answer').first().innerText();
+  await page.getByRole('link',{name:'Reports & Exports',exact:true}).click();
+  const download=page.waitForEvent('download',{timeout:60000});
+  await page.getByRole('button',{name:'Download issue CSV'}).click();
+  result.export=(await download).suggestedFilename();
+  const jsonDownload=page.waitForEvent('download',{timeout:60000});
+  await page.getByRole('button',{name:'Download JSON',exact:true}).click();
+  result.json_export=(await jsonDownload).suggestedFilename();
+  await page.reload({waitUntil:'networkidle'});
+  result.restored=await page.locator('[aria-label="Analysis snapshot"]').innerText();
+  await page.getByRole('link',{name:'AI Discovery Engine',exact:true}).click();
+  await page.route('**/api/demo/discovery',route=>route.fulfill({status:422,contentType:'application/json',body:JSON.stringify({error:'Verification failure recovery'})}));
+  await page.getByRole('button',{name:'Run AI Discovery',exact:true}).click();
+  await page.getByRole('alert').filter({hasText:'Verification failure recovery'}).waitFor();
+  result.failure_retained=await page.locator('[aria-label="Analysis snapshot"]').innerText();
+  await page.unroute('**/api/demo/discovery');
+  const before=await page.locator('[aria-label="Analysis snapshot"]').innerText();
+  const runStart=performance.now();
+  await page.getByRole('button',{name:'Run AI Discovery',exact:true}).click();
+  await page.getByRole('button',{name:'Run AI Discovery',exact:true}).isDisabled().then(v=>result.processing_disabled=v);
+  result.previous_snapshot_during_processing=before;
+  await page.getByRole('link',{name:'Dashboard',exact:true}).click();
+  result.visible_during_processing=await page.locator('.executive-view').isVisible();
+  await page.getByRole('link',{name:'AI Discovery Engine',exact:true}).click();
+  await page.waitForFunction(()=>!document.querySelector('#discovery button').disabled,null,{timeout:200000});
+  result.measurements.reanalysis_seconds=(performance.now()-runStart)/1000;
+  result.reanalysis_status=await page.locator('[aria-label="Analysis snapshot"]').innerText();
+  await page.getByRole('link',{name:'Dashboard',exact:true}).click();
+  for(const width of [1440,390]) {await page.setViewportSize({width,height:900});result['overflow_'+width]=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);}
+  await page.getByRole('link',{name:'AI Performance Evaluation',exact:true}).click();
+  await page.waitForURL('**/demo/evaluation');
+  result.evaluation=await page.locator('h1').innerText();
+  const fallback=await browser.newContext();
+  const fallbackPage=await fallback.newPage();
+  await fallbackPage.route('**/api/demo/session',r=>r.fulfill({status:403,contentType:'application/json',body:'{"error":"Injected session access failure"}'}));
+  await fallbackPage.goto('http://127.0.0.1:3000/demo',{waitUntil:'networkidle'});
+  result.dashboard_without_session=await fallbackPage.getByRole('heading',{name:'Customer sentiment distribution',exact:true}).isVisible();
+  await fallback.close();
+} catch(e) {result.failure=e.stack;result.page_text=await page.locator('main').innerText().catch(()=>"");} finally {
+  await page.evaluate(()=>fetch('/api/demo/session',{method:'DELETE'})).catch(()=>{});
+  await mkdir('../artifacts/task14b',{recursive:true});
+  await writeFile('../artifacts/task14b/browser-results.json',JSON.stringify(result,null,2));
+  console.log(JSON.stringify(result));await browser.close();
+}

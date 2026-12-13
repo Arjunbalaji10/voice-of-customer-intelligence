@@ -1,0 +1,41 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import path from "node:path";
+import {POST} from "../src/app/api/demo/research/route.ts";
+import {POST as generate} from "../src/app/api/demo/questions/route.ts";
+import {guestSessions} from "../src/lib/demo/sessions.ts";
+import {loadAnalysis} from "../src/lib/demo/persistent-analysis.ts";
+process.env.VOC_LOCAL_DEMO="true";process.env.VOC_LOOPBACK_TOKEN="research-test";process.env.VOC_PYTHON_PATH=path.resolve("../.venv/Scripts/python.exe");
+const headers=(id:string,origin="http://localhost:3000")=>({host:"localhost:3000",origin,"x-voc-loopback":"research-test",cookie:`voc_guest=${id}`});
+const request=(id:string,body:object,origin?:string)=>new Request("http://localhost:3000/api/demo/research",{method:"POST",headers:{...headers(id,origin),"Content-Type":"application/json"},body:JSON.stringify(body)});
+test("research CSV is isolated, retained across scope switches, filtered, bounded and private",async()=>{
+ const id=guestSessions.create(),other=guestSessions.create();
+ try{
+  const saved=await loadAnalysis();assert.ok(saved);await guestSessions.run(id,async()=>saved.bundle,true,true);
+  const before=guestSessions.read(id),archive=guestSessions.archive(id);const form=new FormData();
+  form.append("files",new File(["text,rating_value,rating_scale_min,rating_scale_max,source_created_at,source_url\nMy cleaning appointment was cancelled.,1,1,5,2025-01-03T10:00:00Z,https://example.com/review/1\nMy cleaning appointment was cancelled.,1,1,5,2025-01-03T10:00:00Z,\nThe refund was denied.,2,1,5,2025-02-03T10:00:00Z,\n"],"research.csv"));
+  form.append("options",JSON.stringify({source:"test-source",authorized:true,dataset:{type:"synthetic"},encoding:"utf-8-sig",mapping:{}}));
+  const uploaded=await POST(new Request("http://localhost:3000/api/demo/research",{method:"POST",headers:headers(id),body:form}));
+  assert.equal(uploaded.status,200,await uploaded.clone().text());assert.equal((await uploaded.json()).counts.accepted,2);
+  assert.deepEqual(guestSessions.read(id),before);
+  assert.deepEqual(guestSessions.archive(id),archive);
+  const retained=guestSessions.research(id);
+  const bad=new FormData();bad.append("files",new File(["wrong\ninvalid"],"invalid.csv"));bad.append("options",JSON.stringify({source:"test",authorized:true,dataset:{type:"synthetic"},encoding:"utf-8-sig",mapping:{}}));
+  assert.equal((await POST(new Request("http://localhost:3000/api/demo/research",{method:"POST",headers:headers(id),body:bad}))).status,422);
+  assert.equal(guestSessions.research(id),retained);
+  assert.throws(()=>guestSessions.setResearch(id,"x".repeat(guestSessions.limits.resultBytes)),/storage limit/);
+  assert.equal(guestSessions.research(id),retained);
+  assert.equal((await (await POST(request(other,{action:"datasets"}))).json()).uploaded,null);
+  const body={query:"cancelled",scope:"uploaded",mode:"keyword",limit:5,filters:{}};
+  const hit=await (await POST(request(id,body))).json();assert.equal(hit.reviews.length,1);assert.equal(hit.reviews[0].rating,"1");assert.equal(hit.reviews[0].urls[0],"https://example.com/review/1");assert.equal(hit.reviews[0].dataset_type,"synthetic");
+  assert.equal((await (await POST(request(id,{...body,filters:{rating:"5"}}))).json()).reviews.length,0);
+  assert.equal((await POST(request(id,{...body,filters:{start:"2025-02-30"}}))).status,400);
+  assert.equal((await POST(request(other,body))).status,409);
+  assert.equal((await POST(request(id,body,"http://evil.test"))).status,403);
+  assert.equal((await POST(request("not-a-session",body))).status,401);
+  assert.equal((await POST(request(id,{...body,scope:"both"}))).status,200);
+  const empty=await (await POST(request(id,{...body,query:"intergalactic quantum rocket"}))).json();assert.equal(empty.reviews.length,0);
+  const generation=await generate(new Request("http://localhost:3000/api/demo/questions",{method:"POST",headers:{...headers(id),"Content-Type":"application/json"},body:JSON.stringify({action:"generate",question:"test",revision:"none"})}));assert.equal(generation.status,410);
+  guestSessions.setResearch(id,undefined);assert.equal(guestSessions.research(id),undefined);
+ }finally{guestSessions.reset(id);guestSessions.reset(other);}
+});

@@ -1,0 +1,18 @@
+.voc-dashboard[data-section] > :is(#discovery,#ask-ai,#research,#root-cause,#reports,#recommendations,#issues,#limitations,[data-view],.voc-kpis,.voc-charts,.voc-trends) { display:none; }
+.voc-dashboard[data-section="overview"] > [data-view~="overview"],
+.voc-dashboard[data-section="discovery"] > :is(#discovery,#issues,.voc-trends),
+.voc-dashboard[data-section="research"] > #research,
+.voc-dashboard[data-section="root-cause"] > #root-cause,
+.voc-dashboard[data-section="ask-ai"] > #ask-ai,
+.voc-dashboard[data-section="recommendations"] > :is(#recommendations,[data-view~="recommendations"]),
+.voc-dashboard[data-section="limitations"] > #limitations,
+.voc-dashboard[data-section="reports"] > #reports { display:revert !important; }
+.voc-dashboard { min-width:0; overflow-wrap:anywhere; }
+.executive-view { display:grid; gap:20px; }
+.executive-view .voc-panel { min-width:0; }
+.coverage-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:16px; }
+.coverage-grid dd { margin:0; font-size:1.4rem; font-weight:600; }
+.voc-dashboard[data-section="overview"] > [data-view~="overview"] { display:grid !important; }
+.voc-dashboard[data-section="recommendations"] > [data-view~="recommendations"] { display:block !important; }
+
+.voc-dashboard[data-section]:not([data-section="overview"]) > #overview {display:none}

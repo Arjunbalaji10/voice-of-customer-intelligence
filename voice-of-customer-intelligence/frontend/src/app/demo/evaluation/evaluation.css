@@ -1,0 +1,175 @@
+.eval-page {
+  padding-bottom: 40px;
+}
+.eval-page, .eval-page :is(p, dd, code, summary, td, th, blockquote, cite) {
+  overflow-wrap: anywhere;
+}
+.eval-page :is(a, summary, input, select, button, [tabindex]):focus-visible {
+  outline: 3px solid #25634f;
+  outline-offset: 3px;
+}
+.eval-page :is(p, ul) {
+  margin-block: 10px;
+}
+.eval-page a:not(.voc-button) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.eval-page .voc-topbar {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.eval-report {
+  display: grid;
+  gap: 18px;
+}
+.eval-loader, .eval-note {
+  background: #edf4f0;
+}
+.eval-note {
+  border-left: 4px solid #3b7764;
+  padding: 10px 14px;
+}
+.eval-actions, .eval-jump, .eval-filters, .eval-chart-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.eval-actions .voc-button:disabled {
+  opacity: .66;
+  cursor: wait;
+}
+.eval-jump {
+  margin-top: 18px;
+}
+.eval-jump a {
+  color: #205746;
+}
+.eval-score-grid, .eval-facts, .eval-sides {
+  display: grid;
+  gap: 12px;
+}
+.eval-score-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 242px), 1fr));
+}
+.eval-facts {
+  margin-block: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+}
+.eval-sides {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: 14px;
+}
+.eval-card, .eval-side, .eval-facts > div {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #dce6e3;
+  border-radius: 10px;
+  background: #f8faf9;
+}
+.eval-page .eval-card h3 {
+  font-size: 16px;
+}
+.eval-score {
+  display: block;
+  margin-top: 10px;
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.eval-dimension, .eval-chart-values, .eval-facts dt, .eval-page cite {
+  color: #425751;
+  font-size: .85rem;
+}
+.eval-facts dd {
+  margin: 5px 0 0;
+  font-weight: 650;
+}
+.eval-tag {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: .8rem;
+  font-weight: 700;
+}
+.eval-page .met { background: #e0f2e8; color: #17533b; }
+.eval-page .limited { background: #fff1d4; color: #704606; }
+.eval-page .missed { background: #ffe9e7; color: #8b2e2b; }
+.eval-page .unavailable { background: #ecf0ef; color: #40514c; }
+.eval-chart {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 13px;
+}
+.eval-track {
+  position: relative;
+  margin: 7px 0;
+  height: 12px;
+  background: #e9eeec;
+  border-radius: 3px;
+}
+.eval-actual { height: 100%; background: #32765f; border-radius: inherit; }
+.eval-ceiling, .eval-target {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  border-left: 3px solid #253e3a;
+  transform: translateX(-100%);
+}
+.eval-ceiling { border-left: 3px dashed #946015; }
+.eval-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 14px;
+  border: 1px solid #dce6e3;
+  border-radius: 9px;
+}
+.eval-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: .875rem;
+}
+.eval-table caption {
+  text-align: left;
+  padding: 12px;
+  font-weight: 700;
+  background: #edf4f0;
+}
+.eval-table th, .eval-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #dce6e3;
+  vertical-align: top;
+}
+.eval-table thead th { background: #f5f8f7; }
+.eval-query { min-width: 14rem; }
+.eval-filters label { display: grid; gap: 5px; min-width: 0; }
+.eval-filters :is(input, select) {
+  max-width: 100%;
+  min-height: 40px;
+  padding: 7px 10px;
+  background: white;
+  color: #172e30;
+  border: 1px solid #879e96;
+  border-radius: 8px;
+}
+.eval-page details { margin-top: 8px; }
+.eval-page summary { font-weight: 650; cursor: pointer; padding-block: 7px; }
+.eval-case { border-top: 1px solid #dce6e3; padding: 5px 0; }
+.eval-page blockquote {
+  border-left: 3px solid #a5bfb3;
+  margin: 8px 0;
+  padding: 6px 10px;
+  background: #fff;
+}
+.eval-page blockquote p, .eval-disclosure { white-space: pre-wrap; }
+.eval-page ul:not(.eval-chart) { padding-left: 21px; list-style: disc; }
+@media (max-width: 720px) {
+  .eval-page { padding-inline: 14px; }
+  .eval-sides { grid-template-columns: minmax(0, 1fr); }
+  .eval-page .voc-panel { padding: 15px; }
+  .eval-actions > *, .eval-filters label { flex: 1 1 180px; }
+}
+
+.eval-section { min-width: 0; }

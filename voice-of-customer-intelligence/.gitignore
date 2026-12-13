@@ -1,0 +1,97 @@
+# Environment files and secrets
+.env
+.env.*
+*.env
+*.env.*
+.secrets/
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# JavaScript and Next.js
+node_modules/
+.next/
+out/
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Local customer data, model caches, and generated artifacts
+/data/
+/preloaded/
+uploads/
+artifacts/*
+!artifacts/evaluation/
+artifacts/evaluation/*
+!artifacts/evaluation/20261208T185836Z-bd0438959835.json
+!artifacts/evaluation/20261208T185836Z-bd0438959835.md
+models/
+.cache/
+*.csv
+!fixtures/synthetic/synthetic_feedback.csv
+!fixtures/synthetic/synthetic_uc_250.csv
+!fixtures/synthetic/synthetic_uc_1000.csv
+!fixtures/synthetic/synthetic_uc_2500.csv
+!fixtures/synthetic/synthetic_uc_5000.csv
+!fixtures/synthetic/root_cause/development.csv
+*.parquet
+*.npy
+*.npz
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.backup
+database/dumps/
+database/backups/
+
+# Local workflow and database service state
+.n8n/
+n8n_data/
+postgres_data/
+pgdata/
+
+# Logs, temporary output, and local editor files
+*.log
+logs/
+tmp/
+temp/
+coverage/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Historical generated benchmark; preserve locally, exclude from source control
+examples/synthetic_benchmark.json
+
+# Phase 5A synthetic draft and review materials only
+!fixtures/evaluation/golden_set/feedback.csv
+!fixtures/evaluation/golden_set/history/phase5b-pre-freeze/feedback.csv
+!fixtures/evaluation/golden_set/blind_review.csv
+!fixtures/evaluation/golden_set/draft_review.csv
+
+# Exact Task 17F fictional Discovery sources; all other CSV exclusions remain.
+!fixtures/synthetic/discovery/google_play.csv
+!fixtures/synthetic/discovery/reddit.csv
+!fixtures/synthetic/discovery/youtube.csv
+!fixtures/synthetic/discovery/quora.csv
+!fixtures/synthetic/discovery/kaggle.csv

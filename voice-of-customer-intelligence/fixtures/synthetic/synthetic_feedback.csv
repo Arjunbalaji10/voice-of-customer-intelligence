@@ -1,0 +1,8 @@
+original_text,external_record_id,language_code,rating_value,rating_scale_min,rating_scale_max
+"The fictional technician arrived on time and explained the repair.",demo-001,en,5,1,5
+"I booked a fictional cleaning visit,
+but nobody called to confirm the slot.",demo-002,en,2,1,5
+"The fictional app displayed an extra charge after I confirmed the booking.",demo-003,en,2,1,5
+"The fictional service was completed, but the invoice was difficult to find.",,en,3,1,5
+"The fictional technician arrived on time and explained the repair.",demo-001,en,5,1,5
+"  ",demo-invalid,en,3,1,5

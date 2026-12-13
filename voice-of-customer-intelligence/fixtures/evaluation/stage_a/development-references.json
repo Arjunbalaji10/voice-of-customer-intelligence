@@ -1,0 +1,219 @@
+{
+  "labels": {
+    "d01": {
+      "sentiment": "positive",
+      "complaints": [],
+      "pain_points": []
+    },
+    "d02": {
+      "sentiment": "positive",
+      "complaints": [],
+      "pain_points": []
+    },
+    "d03": {
+      "sentiment": "neutral",
+      "complaints": [],
+      "pain_points": []
+    },
+    "d04": {
+      "sentiment": "neutral",
+      "complaints": [],
+      "pain_points": []
+    },
+    "d05": {
+      "sentiment": "negative",
+      "complaints": [
+        "quality"
+      ],
+      "pain_points": [
+        {
+          "label": "quality",
+          "quote": "dryer drum still rattles",
+          "start": 16,
+          "end": 40
+        }
+      ]
+    },
+    "d06": {
+      "sentiment": "negative",
+      "complaints": [
+        "conduct"
+      ],
+      "pain_points": [
+        {
+          "label": "conduct",
+          "quote": "laughed at my accent and imitated it",
+          "start": 34,
+          "end": 70
+        }
+      ]
+    },
+    "d07": {
+      "sentiment": "negative",
+      "complaints": [
+        "pricing"
+      ],
+      "pain_points": [
+        {
+          "label": "pricing",
+          "quote": "stair surcharge that nobody mentioned",
+          "start": 24,
+          "end": 61
+        }
+      ]
+    },
+    "d08": {
+      "sentiment": "negative",
+      "complaints": [
+        "refund"
+      ],
+      "pain_points": [
+        {
+          "label": "refund",
+          "quote": "returned to a card I had already closed",
+          "start": 27,
+          "end": 66
+        }
+      ]
+    },
+    "d09": {
+      "sentiment": "negative",
+      "complaints": [
+        "booking"
+      ],
+      "pain_points": [
+        {
+          "label": "booking",
+          "quote": "photo upload froze on the final screen",
+          "start": 16,
+          "end": 54
+        }
+      ]
+    },
+    "d10": {
+      "sentiment": "mixed",
+      "complaints": [
+        "scheduling"
+      ],
+      "pain_points": [
+        {
+          "label": "scheduling",
+          "quote": "visit was marked complete before the locksmith even reached the building",
+          "start": 45,
+          "end": 117
+        }
+      ]
+    },
+    "d11": {
+      "sentiment": "mixed",
+      "complaints": [
+        "quality",
+        "pricing"
+      ],
+      "pain_points": [
+        {
+          "label": "quality",
+          "quote": "left gouges along the doorframe",
+          "start": 45,
+          "end": 76
+        },
+        {
+          "label": "pricing",
+          "quote": "weekend premium appeared only on the final receipt",
+          "start": 86,
+          "end": 136
+        }
+      ]
+    },
+    "d12": {
+      "sentiment": "negative",
+      "complaints": [
+        "support"
+      ],
+      "pain_points": [
+        {
+          "label": "support",
+          "quote": "help team kept asking me to start a new case",
+          "start": 56,
+          "end": 100
+        }
+      ]
+    },
+    "d13": {
+      "sentiment": "positive",
+      "complaints": [],
+      "pain_points": []
+    },
+    "d14": {
+      "sentiment": "neutral",
+      "complaints": [],
+      "pain_points": []
+    },
+    "d15": {
+      "sentiment": "negative",
+      "complaints": [
+        "quality"
+      ],
+      "pain_points": [
+        {
+          "label": "quality",
+          "quote": "stopped halfway through the second coat",
+          "start": 24,
+          "end": 63
+        }
+      ]
+    },
+    "d16": {
+      "sentiment": "mixed",
+      "complaints": [
+        "booking"
+      ],
+      "pain_points": [
+        {
+          "label": "booking",
+          "quote": "form dropped my other selections",
+          "start": 100,
+          "end": 132
+        }
+      ]
+    }
+  },
+  "relevance": {
+    "d-q01": [
+      "d05"
+    ],
+    "d-q02": [
+      "d06"
+    ],
+    "d-q03": [
+      "d07",
+      "d11"
+    ],
+    "d-q04": [
+      "d08"
+    ],
+    "d-q05": [
+      "d09",
+      "d16"
+    ],
+    "d-q06": [
+      "d10"
+    ],
+    "d-q07": [
+      "d12"
+    ],
+    "d-q08": [
+      "d15"
+    ],
+    "d-q09": [
+      "d13"
+    ],
+    "d-q10": [
+      "d03"
+    ],
+    "d-q11": [],
+    "d-q12": [],
+    "d-q13": [],
+    "d-q14": []
+  }
+}

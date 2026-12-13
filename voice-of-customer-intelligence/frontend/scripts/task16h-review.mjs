@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+import {writeFile} from 'node:fs/promises';
+const {chromium}=await import(pathToFileURL(process.argv[2]).href),browser=await chromium.launch({headless:true,executablePath:process.argv[3]});
+const page=await browser.newPage({viewport:{width:1440,height:1000}}),result={checks:[],requests:[]};
+const check=(name,value)=>{result.checks.push({name,passed:!!value});assert.ok(value,name);console.log('PASS '+name);};
+page.on('response',r=>{if(r.url().includes('/api/demo/'))result.requests.push({path:new URL(r.url()).pathname,status:r.status()});});
+async function nav(name){await page.getByRole('link',{name,exact:true}).click();await page.waitForFunction(n=>document.querySelector('nav a[aria-current=page]')?.textContent===n,name);}
+async function search(trigger){const pending=page.waitForResponse(r=>r.url().endsWith('/api/demo/research')&&r.request().postData()?.includes('"query"'));await trigger();const response=await pending,data=await response.json();await page.waitForFunction(()=>document.querySelector('.research-search-panel')?.getAttribute('aria-busy')==='false');return {response,data};}
+try{
+ await page.goto('http://127.0.0.1:3000/demo',{waitUntil:'networkidle'});await page.waitForFunction(()=>!document.querySelector('#discovery button').disabled);check('Review server restored original saved study',(await page.locator('[aria-label="Analysis snapshot"] code').textContent())==='6c2aa53ea9d3c79e1093b677211989890ca670a37e6592a25e50f3affd4aaac0');
+ await nav('Customer Analytics');await page.getByLabel('Monthly time range').selectOption('all');const all=await page.getByLabel('Inspect month').locator('option').count();await page.getByLabel('Monthly time range').selectOption('12');check('Calendar range control changes actual inspection months',all===176&&await page.getByLabel('Inspect month').locator('option').count()===12);
+ await nav('Research Assistant');await page.waitForLoadState('networkidle');await page.locator('#research-question').fill('refund delays');
+ await page.route('**/api/demo/research',route=>route.abort('failed'),{times:1});await page.locator('#research-question').press('Enter');await page.locator('.research-search-panel .voc-error').waitFor();check('Failed request offers actionable retry',await page.getByRole('button',{name:'Retry search',exact:true}).isEnabled());
+ const retry=await search(()=>page.getByRole('button',{name:'Retry search',exact:true}).click());check('Retry button executes actual successful retrieval',retry.response.ok()&&retry.data.reviews.length>0);
+ await page.getByText('Filter reviews before retrieval',{exact:true}).click();await page.getByLabel('Filter source',{exact:true}).selectOption('google_play');await page.getByLabel('Filter theme',{exact:true}).selectOption('refund');await page.getByLabel('Filter sentiment',{exact:true}).selectOption('negative');
+ const filtered=await search(()=>page.locator('#research-question').press('Enter'));check('Source theme and sentiment controls filter actual records',filtered.response.ok()&&filtered.data.eligible<5757&&filtered.data.reviews.every(r=>r.sources.includes('google_play')&&r.themes.includes('refund')&&r.sentiment==='negative'));
+ await page.getByRole('button',{name:'Clear filters',exact:true}).click();const clear=await search(()=>page.locator('#research-question').press('Enter'));check('Clear filters restores full preloaded eligibility',clear.data.eligible===5757);
+ result.typography=await page.evaluate(()=>({body:getComputedStyle(document.querySelector('.voc-dashboard')).fontSize,h1:getComputedStyle(document.querySelector('h1')).fontSize,h2:getComputedStyle(document.querySelector('.research-search-panel h2')).fontSize,h3:getComputedStyle(document.querySelector('.research-library h3')).fontSize,font:getComputedStyle(document.querySelector('.voc-dashboard')).fontFamily}));
+ check('Shared typography is applied',result.typography.body==='15px'&&result.typography.h2==='26px'&&result.typography.h3==='21px');
+}catch(e){result.failure=e.stack;}finally{await page.evaluate(()=>fetch('/api/demo/session',{method:'DELETE'})).catch(()=>{});await browser.close();await writeFile('../artifacts/research/task16h/review-results.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));if(result.failure)process.exitCode=1;}

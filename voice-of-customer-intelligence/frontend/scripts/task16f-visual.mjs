@@ -1,0 +1,14 @@
+import {pathToFileURL} from 'node:url';
+import {mkdir,writeFile,readFile,readdir} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import path from 'node:path';
+const phase=process.argv[4]||'before';
+const directory='../artifacts/research/task16f';await mkdir(`${directory}/${phase}`,{recursive:true});
+const {chromium}=await import(pathToFileURL(process.argv[2]).href);const browser=await chromium.launch({headless:true,executablePath:process.argv[3]});
+const result={views:[],errors:[],consoleErrors:[],externalRequests:[]};
+try{for(const width of [1440,390]){const page=await browser.newPage({viewport:{width,height:1000},acceptDownloads:true});page.on('pageerror',e=>result.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')result.consoleErrors.push(m.text());});page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:3000')&&!r.url().startsWith('blob:'))result.externalRequests.push(r.url());});await page.goto('http://127.0.0.1:3000/demo',{waitUntil:'networkidle'});
+const items=await page.locator('nav a').evaluateAll(links=>links.map(a=>({label:a.textContent,href:a.getAttribute('href')})));
+for(const {label,href} of items){const menu=page.getByRole('button',{name:'Navigation',exact:true});if(await menu.isVisible())await menu.click();await page.getByRole('link',{name:label,exact:true}).click();await page.waitForFunction(text=>document.querySelector('nav a[aria-current="page"]')?.textContent===text,label);if(href==='#reports')await page.getByRole('button',{name:'Download Executive research summary',exact:true}).waitFor({timeout:30000});await page.evaluate(()=>scrollTo(0,0));result.views.push({width,label,overflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)});if(!href.includes('evaluation')&&!href.includes('ask-ai')&&!href.includes('discovery')&&!href.includes('research'))await page.screenshot({path:`${directory}/${phase}/${href.slice(1)}-${width}.png`,fullPage:false});}
+await page.evaluate(()=>fetch('/api/demo/session',{method:'DELETE'}));await page.close();}
+if(phase==='before'){const hashes={};async function visit(dir){for(const item of await readdir(dir,{withFileTypes:true})){const file=path.join(dir,item.name);if(item.isDirectory())await visit(file);else hashes[file]=createHash('sha256').update(await readFile(file)).digest('hex');}}for(const dir of ['../artifacts/research/task14c-20261212','../artifacts/research/task16a-current','../artifacts/research/task16b','../artifacts/evaluation','../fixtures/evaluation'])await visit(dir);hashes['../.cache/discovery/analysis.bin']=createHash('sha256').update(await readFile('../.cache/discovery/analysis.bin')).digest('hex');await writeFile(`${directory}/protected-before.json`,JSON.stringify(hashes,null,2));}
+}catch(e){result.failure=e.stack;}finally{await writeFile(`${directory}/${phase}/browser-results.json`,JSON.stringify(result,null,2));console.log(JSON.stringify(result));await browser.close();}

@@ -1,4 +1,4 @@
-# Environment files and secrets
+# Credentials and private configuration, at every repository depth
 .env
 .env.*
 *.env
@@ -10,36 +10,61 @@ credentials/
 *.key
 *.p12
 *.pfx
+.aws/
+.npmrc
+.pypirc
+.netrc
+id_rsa
+id_ed25519
+*.p8
+service-account*.json
+*service-role*.json
+*credentials*.json
 
-# JavaScript and Next.js
+# Installed dependencies, build output and local state
 node_modules/
 .next/
-out/
-dist/
-build/
-.turbo/
-*.tsbuildinfo
-
-# Python
-__pycache__/
-*.py[cod]
 .venv/
 venv/
 env/
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+.cache/
+.turbo/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 *.egg-info/
-.coverage
+out/
+dist/
+build/
+coverage/
 htmlcov/
+.coverage
+*.log
+logs/
+tmp/
+temp/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
 
-# Local customer data, model caches, and generated artifacts
-data/
+# Real data, personal interviews, saved studies and service state
+/data/
+/raw/
+/preloaded/
+/voice-of-customer-intelligence/data/
+/voice-of-customer-intelligence/raw/
+/voice-of-customer-intelligence/preloaded/
+/UrbanCompany-Feedback-Collector/data/
+/UrbanCompany-Feedback-Collector/raw/
+/UrbanCompany-Feedback-Collector/preloaded/
 uploads/
-artifacts/
 models/
-.cache/
-*.csv
+analysis.bin
 *.parquet
 *.npy
 *.npz
@@ -48,23 +73,44 @@ models/
 *.sqlite3
 *.dump
 *.backup
-database/dumps/
-database/backups/
-
-# Local workflow and database service state
+*.xlsx
+*.xls
+*.docx
+*.pdf
+*.zip
+*.7z
+*interview*
+*Interview*
 .n8n/
 n8n_data/
 postgres_data/
 pgdata/
 
-# Logs, temporary output, and local editor files
-*.log
-logs/
-tmp/
-temp/
-coverage/
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-Desktop.ini
+# CSVs are excluded except the exact verified fictional fixtures below.
+*.csv
+!/voice-of-customer-intelligence/fixtures/evaluation/golden_set/feedback.csv
+!/voice-of-customer-intelligence/fixtures/synthetic/discovery/google_play.csv
+!/voice-of-customer-intelligence/fixtures/synthetic/discovery/kaggle.csv
+!/voice-of-customer-intelligence/fixtures/synthetic/discovery/quora.csv
+!/voice-of-customer-intelligence/fixtures/synthetic/discovery/reddit.csv
+!/voice-of-customer-intelligence/fixtures/synthetic/discovery/youtube.csv
+!/voice-of-customer-intelligence/fixtures/synthetic/root_cause/development.csv
+!/voice-of-customer-intelligence/fixtures/synthetic/synthetic_feedback.csv
+!/voice-of-customer-intelligence/fixtures/synthetic/synthetic_uc_1000.csv
+!/voice-of-customer-intelligence/fixtures/synthetic/synthetic_uc_250.csv
+!/voice-of-customer-intelligence/fixtures/synthetic/synthetic_uc_2500.csv
+!/voice-of-customer-intelligence/fixtures/synthetic/synthetic_uc_5000.csv
+
+# Keep all runtime artifacts excluded except two preserved synthetic reports.
+**/artifacts/**
+!/voice-of-customer-intelligence/artifacts/
+!/voice-of-customer-intelligence/artifacts/evaluation/
+/voice-of-customer-intelligence/artifacts/evaluation/*
+!/voice-of-customer-intelligence/artifacts/evaluation/20261208T185836Z-bd0438959835.json
+!/voice-of-customer-intelligence/artifacts/evaluation/20261208T185836Z-bd0438959835.md
+
+# Working copies and verification evidence never belong in this release.
+/Final_Submission/
+/Publication/
+/.task*/
+/synthetic-demo.json

@@ -1,0 +1,159 @@
+{
+  "datasets": [
+    {
+      "source": "kaggle",
+      "permission": "pending",
+      "path": "Urban_company_reviews.csv",
+      "metadata": {
+        "input_sha256": "7edcfa7b6f1891bb44ebf44172bdaa9005a45b6be9e50cea328984bfa46b5a43",
+        "lifecycle_status": "pending_review",
+        "permitted_usage_scopes": []
+      }
+    },
+    {
+      "source": "google_play",
+      "permission": "pending",
+      "path": "quarantined-2",
+      "metadata": {
+        "input_sha256": "74b31e1926426b82a97e73e434f8038957835c4951808d7e7645d167eb94928f",
+        "lifecycle_status": "pending_review",
+        "permitted_usage_scopes": [],
+        "related_artifacts": [
+          {
+            "sha256": "6da909d9c63bb72c457e9f1d2e879c360f0cc9c8968233aba6bd586dfc58ecd7"
+          }
+        ]
+      }
+    },
+    {
+      "source": "reddit",
+      "permission": "pending",
+      "path": "quarantined-3",
+      "metadata": {
+        "input_sha256": "e41e9dfcccde701650da715f64dd64713d358b1d2147e88d00fe1557100c6124",
+        "lifecycle_status": "pending_review",
+        "permitted_usage_scopes": [],
+        "related_artifacts": [
+          {
+            "sha256": "47cea414b885b74fd913b5a6ba3a137045c6343d32d35c2621d16c86bde6c40d"
+          }
+        ]
+      }
+    },
+    {
+      "source": "youtube",
+      "permission": "pending",
+      "path": "quarantined-4",
+      "metadata": {
+        "input_sha256": "5564ac296463e212ef43daeb5a209c8f59d301e059fa0117f638f7ffe5cac96e",
+        "lifecycle_status": "pending_review",
+        "permitted_usage_scopes": [],
+        "related_artifacts": [
+          {
+            "sha256": "d191247d95f9ecf95d3857bd5a827a007f7537842a5c7830dfcc748e4613b214"
+          }
+        ]
+      }
+    },
+    {
+      "source": "youtube",
+      "permission": "pending",
+      "path": "quarantined-5",
+      "metadata": {
+        "input_sha256": "302e43ecc25993b54ddeb5873eb85dfa999812a00d5e1612b668ebc6d40c162d",
+        "lifecycle_status": "pending_review",
+        "permitted_usage_scopes": [],
+        "related_artifacts": [
+          {
+            "sha256": "3fc43b6f6bc61a71ddaf08778e4c47d0d0b9c9847f66e320e98c87a4e3eba03d"
+          }
+        ]
+      }
+    },
+    {
+      "source": "quora",
+      "permission": "pending",
+      "path": "quarantined-6",
+      "metadata": {
+        "input_sha256": "b03abcf1aade98f3a0313e331654dfb9c7503355346ccb2de58cb0f5a17b023c",
+        "lifecycle_status": "pending_review",
+        "permitted_usage_scopes": [],
+        "related_artifacts": [
+          {
+            "sha256": "0eb943edc26281718a830e85cbbe560af5b55926685baea516e16152a5fcbbad"
+          }
+        ]
+      }
+    },
+    {
+      "source": "youtube",
+      "permission": "pending",
+      "path": "quarantined-7",
+      "metadata": {
+        "input_sha256": "e2e3c63354b8006b311a56b56c3c4be0998a7a50d62a4f394454d2b987bfb381",
+        "lifecycle_status": "pending_review",
+        "permitted_usage_scopes": []
+      }
+    },
+    {
+      "source": "youtube",
+      "permission": "pending",
+      "path": "quarantined-8",
+      "metadata": {
+        "input_sha256": "1608dc37065bc56ac680bdf2e313b219ff452f7d59c3a29144615e81dfefb77d",
+        "lifecycle_status": "pending_review",
+        "permitted_usage_scopes": []
+      }
+    },
+    {
+      "source": "youtube",
+      "permission": "pending",
+      "path": "quarantined-9",
+      "metadata": {
+        "input_sha256": "5850ef8025cceaba40d724370efd16e73e81c16fb7e3e90adf2dfe4ef1c62f4f",
+        "lifecycle_status": "pending_review",
+        "permitted_usage_scopes": []
+      }
+    },
+    {
+      "source": "youtube",
+      "permission": "pending",
+      "path": "quarantined-10",
+      "metadata": {
+        "input_sha256": "b69e15440a5f8ab1bb896215d9f911de846eb558672692c1374c932a0b60bcbd",
+        "lifecycle_status": "pending_review",
+        "permitted_usage_scopes": []
+      }
+    },
+    {
+      "source": "youtube",
+      "permission": "pending",
+      "path": "quarantined-11",
+      "metadata": {
+        "input_sha256": "356b3618a5b4e0e7ddde1a47859fdc70eb7c9312ed3b8fcdef72680b2c2689c3",
+        "lifecycle_status": "pending_review",
+        "permitted_usage_scopes": []
+      }
+    },
+    {
+      "source": "youtube",
+      "permission": "pending",
+      "path": "quarantined-12",
+      "metadata": {
+        "input_sha256": "8ae51904b6cc7bcd94b3c5507567dc987c99ef22f8fcb2d6cec6469eb2aed351",
+        "lifecycle_status": "pending_review",
+        "permitted_usage_scopes": []
+      }
+    },
+    {
+      "source": "youtube",
+      "permission": "pending",
+      "path": "quarantined-13",
+      "metadata": {
+        "input_sha256": "8c102112aa0f9762e2d3f118164fe779f6b4b1fbd4e96d3e4130deef022bc40f",
+        "lifecycle_status": "pending_review",
+        "permitted_usage_scopes": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  background: #171719;
+  color: #f2f2f4;
+}
+
+main:not(.voc-dashboard) :is(h1, h2, h3) {
+  color: #6541c8;
+  font-family: var(--font-heading);
+}
+
+:root[data-theme="dark"] main:not(.voc-dashboard) :is(h1, h2, h3) {
+  color: #ac8ce5;
+}
+
+:root[data-theme="dark"] main:not(.voc-dashboard) :is(.text-slate-600, .text-slate-700) {
+  color: #c1bccb;
+}
+
+main:not(.voc-dashboard) form :is(input, select) {
+  border-radius: 16px;
+}
+
+main:not(.voc-dashboard) form button {
+  border-radius: 12px;
+}
+
+:root[data-theme="dark"] main:not(.voc-dashboard) form button.bg-slate-950 {
+  background: #ac8ce5;
+  color: #171719;
+}

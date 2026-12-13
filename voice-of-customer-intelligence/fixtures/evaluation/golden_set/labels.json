@@ -1,0 +1,804 @@
+{
+  "gold-01": {
+    "status": "human_reviewed",
+    "sentiment": "positive",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-02": {
+    "status": "human_reviewed",
+    "sentiment": "positive",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-03": {
+    "status": "human_reviewed",
+    "sentiment": "positive",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-04": {
+    "status": "human_reviewed",
+    "sentiment": "positive",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-05": {
+    "status": "human_reviewed",
+    "sentiment": "positive",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-06": {
+    "status": "human_reviewed",
+    "sentiment": "positive",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-07": {
+    "status": "human_reviewed",
+    "sentiment": "positive",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-08": {
+    "status": "human_reviewed",
+    "sentiment": "positive",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-09": {
+    "status": "human_reviewed",
+    "sentiment": "positive",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-10": {
+    "status": "human_reviewed",
+    "sentiment": "positive",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-11": {
+    "status": "human_reviewed",
+    "sentiment": "positive",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-12": {
+    "status": "human_reviewed",
+    "sentiment": "positive",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-13": {
+    "status": "human_reviewed",
+    "sentiment": "positive",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-14": {
+    "status": "human_reviewed",
+    "sentiment": "positive",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-15": {
+    "status": "human_reviewed",
+    "sentiment": "positive",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-16": {
+    "status": "human_reviewed",
+    "sentiment": "negative",
+    "complaints": [
+      "scheduling"
+    ],
+    "pain_points": [
+      {
+        "label": "scheduling",
+        "start": 23,
+        "end": 48,
+        "quote": "appointment was cancelled"
+      }
+    ],
+    "factors": [
+      {
+        "label": "technician_unavailability",
+        "start": 12,
+        "end": 99,
+        "quote": "My evening appointment was cancelled because the assigned professional was unavailable.",
+        "attribution": "customer",
+        "assertion": "affirmed",
+        "affirmative_support": true
+      }
+    ],
+    "abstain": false
+  },
+  "gold-17": {
+    "status": "human_reviewed",
+    "sentiment": "negative",
+    "complaints": [
+      "scheduling"
+    ],
+    "pain_points": [
+      {
+        "label": "scheduling",
+        "start": 16,
+        "end": 35,
+        "quote": "delayed appointment"
+      }
+    ],
+    "factors": [
+      {
+        "label": "technician_unavailability",
+        "start": 12,
+        "end": 90,
+        "quote": "The delayed appointment cost me a morning because no technician was available.",
+        "attribution": "customer",
+        "assertion": "affirmed",
+        "affirmative_support": true
+      }
+    ],
+    "abstain": false
+  },
+  "gold-18": {
+    "status": "human_reviewed",
+    "sentiment": "negative",
+    "complaints": [
+      "scheduling",
+      "booking"
+    ],
+    "pain_points": [
+      {
+        "label": "scheduling",
+        "start": 12,
+        "end": 48,
+        "quote": "The salon visit slipped to next week"
+      }
+    ],
+    "factors": [
+      {
+        "label": "technician_unavailability",
+        "start": 12,
+        "end": 90,
+        "quote": "The salon visit slipped to next week because the professional was unavailable.",
+        "attribution": "customer",
+        "assertion": "affirmed",
+        "affirmative_support": true
+      }
+    ],
+    "abstain": false
+  },
+  "gold-19": {
+    "status": "human_reviewed",
+    "sentiment": "negative",
+    "complaints": [
+      "refund"
+    ],
+    "pain_points": [
+      {
+        "label": "refund",
+        "start": 12,
+        "end": 46,
+        "quote": "Refund request 12 was left pending"
+      }
+    ],
+    "factors": [
+      {
+        "label": "refund_processing_delay",
+        "start": 12,
+        "end": 87,
+        "quote": "Refund request 12 was left pending because the refund approval was pending.",
+        "attribution": "customer",
+        "assertion": "affirmed",
+        "affirmative_support": true
+      }
+    ],
+    "abstain": false
+  },
+  "gold-20": {
+    "status": "human_reviewed",
+    "sentiment": "negative",
+    "complaints": [
+      "refund"
+    ],
+    "pain_points": [
+      {
+        "label": "refund",
+        "start": 12,
+        "end": 46,
+        "quote": "Refund request 13 was left pending"
+      }
+    ],
+    "factors": [
+      {
+        "label": "refund_processing_delay",
+        "start": 12,
+        "end": 87,
+        "quote": "Refund request 13 was left pending because the refund approval was pending.",
+        "attribution": "customer",
+        "assertion": "affirmed",
+        "affirmative_support": true
+      }
+    ],
+    "abstain": false
+  },
+  "gold-21": {
+    "status": "human_reviewed",
+    "sentiment": "negative",
+    "complaints": [
+      "refund"
+    ],
+    "pain_points": [
+      {
+        "label": "refund",
+        "start": 12,
+        "end": 46,
+        "quote": "Refund request 14 was left pending"
+      }
+    ],
+    "factors": [
+      {
+        "label": "refund_processing_delay",
+        "start": 12,
+        "end": 87,
+        "quote": "Refund request 14 was left pending because the refund approval was pending.",
+        "attribution": "customer",
+        "assertion": "affirmed",
+        "affirmative_support": true
+      }
+    ],
+    "abstain": false
+  },
+  "gold-22": {
+    "status": "human_reviewed",
+    "sentiment": "negative",
+    "complaints": [
+      "quality"
+    ],
+    "pain_points": [
+      {
+        "label": "quality",
+        "start": 12,
+        "end": 39,
+        "quote": "The floor still looked poor"
+      }
+    ],
+    "factors": [
+      {
+        "label": "service_quality_problem",
+        "start": 12,
+        "end": 76,
+        "quote": "The floor still looked poor because the cleaning was incomplete.",
+        "attribution": "customer",
+        "assertion": "affirmed",
+        "affirmative_support": true
+      }
+    ],
+    "abstain": false
+  },
+  "gold-23": {
+    "status": "human_reviewed",
+    "sentiment": "negative",
+    "complaints": [
+      "quality"
+    ],
+    "pain_points": [
+      {
+        "label": "quality",
+        "start": 12,
+        "end": 36,
+        "quote": "The entrance looked poor"
+      }
+    ],
+    "factors": [
+      {
+        "label": "service_quality_problem",
+        "start": 12,
+        "end": 77,
+        "quote": "The entrance looked poor not because the cleaning was incomplete.",
+        "attribution": "customer",
+        "assertion": "negated",
+        "affirmative_support": false
+      }
+    ],
+    "abstain": true
+  },
+  "gold-24": {
+    "status": "human_reviewed",
+    "sentiment": "negative",
+    "complaints": [
+      "quality"
+    ],
+    "pain_points": [
+      {
+        "label": "quality",
+        "start": 12,
+        "end": 44,
+        "quote": "The marks stayed after the visit"
+      }
+    ],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-25": {
+    "status": "human_reviewed",
+    "sentiment": "negative",
+    "complaints": [
+      "scheduling"
+    ],
+    "pain_points": [
+      {
+        "label": "scheduling",
+        "start": 12,
+        "end": 39,
+        "quote": "The appointment was delayed"
+      }
+    ],
+    "factors": [
+      {
+        "label": "scheduling_conflict",
+        "start": 12,
+        "end": 88,
+        "quote": "The appointment was delayed because dispatch said that the slots overlapped.",
+        "attribution": "another_party",
+        "assertion": "affirmed",
+        "affirmative_support": false
+      }
+    ],
+    "abstain": true
+  },
+  "gold-26": {
+    "status": "human_reviewed",
+    "sentiment": "negative",
+    "complaints": [
+      "scheduling"
+    ],
+    "pain_points": [
+      {
+        "label": "scheduling",
+        "start": 12,
+        "end": 50,
+        "quote": "The missed appointment disrupted lunch"
+      }
+    ],
+    "factors": [
+      {
+        "label": "scheduling_conflict",
+        "start": 12,
+        "end": 80,
+        "quote": "The missed appointment disrupted lunch because the slots overlapped.",
+        "attribution": "customer",
+        "assertion": "affirmed",
+        "affirmative_support": true
+      }
+    ],
+    "abstain": false
+  },
+  "gold-27": {
+    "status": "human_reviewed",
+    "sentiment": "negative",
+    "complaints": [
+      "support"
+    ],
+    "pain_points": [
+      {
+        "label": "support",
+        "start": 12,
+        "end": 37,
+        "quote": "The ticket was unanswered"
+      }
+    ],
+    "factors": [
+      {
+        "label": "support_escalation_failure",
+        "start": 12,
+        "end": 82,
+        "quote": "The ticket was unanswered because support did not escalate the ticket.",
+        "attribution": "customer",
+        "assertion": "affirmed",
+        "affirmative_support": true
+      }
+    ],
+    "abstain": false
+  },
+  "gold-28": {
+    "status": "human_reviewed",
+    "sentiment": "negative",
+    "complaints": [
+      "support"
+    ],
+    "pain_points": [
+      {
+        "label": "support",
+        "start": 12,
+        "end": 56,
+        "quote": "The chat closed on me before anyone answered"
+      }
+    ],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-29": {
+    "status": "human_reviewed",
+    "sentiment": "negative",
+    "complaints": [
+      "pricing"
+    ],
+    "pain_points": [
+      {
+        "label": "pricing",
+        "start": 12,
+        "end": 38,
+        "quote": "The extra fee surprised me"
+      }
+    ],
+    "factors": [
+      {
+        "label": "pricing_discrepancy",
+        "start": 12,
+        "end": 83,
+        "quote": "The extra fee surprised me because the invoice did not match the quote.",
+        "attribution": "customer",
+        "assertion": "affirmed",
+        "affirmative_support": true
+      }
+    ],
+    "abstain": false
+  },
+  "gold-30": {
+    "status": "human_reviewed",
+    "sentiment": "negative",
+    "complaints": [
+      "booking"
+    ],
+    "pain_points": [
+      {
+        "label": "booking",
+        "start": 12,
+        "end": 27,
+        "quote": "Checkout failed"
+      }
+    ],
+    "factors": [
+      {
+        "label": "booking_app_failure",
+        "start": 12,
+        "end": 59,
+        "quote": "Checkout failed because the booking app failed.",
+        "attribution": "customer",
+        "assertion": "affirmed",
+        "affirmative_support": true
+      }
+    ],
+    "abstain": false
+  },
+  "gold-31": {
+    "status": "human_reviewed",
+    "sentiment": "negative",
+    "complaints": [
+      "booking"
+    ],
+    "pain_points": [
+      {
+        "label": "booking",
+        "start": 30,
+        "end": 52,
+        "quote": "erased my choice twice"
+      }
+    ],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-32": {
+    "status": "human_reviewed",
+    "sentiment": "negative",
+    "complaints": [
+      "conduct"
+    ],
+    "pain_points": [
+      {
+        "label": "conduct",
+        "start": 12,
+        "end": 45,
+        "quote": "The worker laughed at my question"
+      }
+    ],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-33": {
+    "status": "human_reviewed",
+    "sentiment": "negative",
+    "complaints": [
+      "conduct"
+    ],
+    "pain_points": [
+      {
+        "label": "conduct",
+        "start": 12,
+        "end": 42,
+        "quote": "The professional shouted at me"
+      }
+    ],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-34": {
+    "status": "human_reviewed",
+    "sentiment": "negative",
+    "complaints": [
+      "pricing"
+    ],
+    "pain_points": [
+      {
+        "label": "pricing",
+        "start": 12,
+        "end": 69,
+        "quote": "The fee shown after checkout was higher than the estimate"
+      }
+    ],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-35": {
+    "status": "human_reviewed",
+    "sentiment": "negative",
+    "complaints": [
+      "scheduling"
+    ],
+    "pain_points": [
+      {
+        "label": "scheduling",
+        "start": 12,
+        "end": 39,
+        "quote": "The appointment was delayed"
+      }
+    ],
+    "factors": [
+      {
+        "label": "communication_failure",
+        "start": 12,
+        "end": 78,
+        "quote": "The appointment was delayed because maybe the notification failed.",
+        "attribution": "customer",
+        "assertion": "speculative",
+        "affirmative_support": false
+      }
+    ],
+    "abstain": true
+  },
+  "gold-36": {
+    "status": "human_reviewed",
+    "sentiment": "neutral",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-37": {
+    "status": "human_reviewed",
+    "sentiment": "neutral",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-38": {
+    "status": "human_reviewed",
+    "sentiment": "neutral",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-39": {
+    "status": "human_reviewed",
+    "sentiment": "neutral",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-40": {
+    "status": "human_reviewed",
+    "sentiment": "neutral",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-41": {
+    "status": "human_reviewed",
+    "sentiment": "neutral",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-42": {
+    "status": "human_reviewed",
+    "sentiment": "neutral",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-43": {
+    "status": "human_reviewed",
+    "sentiment": "neutral",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-44": {
+    "status": "human_reviewed",
+    "sentiment": "neutral",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-45": {
+    "status": "human_reviewed",
+    "sentiment": "neutral",
+    "complaints": [],
+    "pain_points": [],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-46": {
+    "status": "human_reviewed",
+    "sentiment": "mixed",
+    "complaints": [
+      "scheduling"
+    ],
+    "pain_points": [
+      {
+        "label": "scheduling",
+        "start": 37,
+        "end": 60,
+        "quote": "My appointment was late"
+      }
+    ],
+    "factors": [
+      {
+        "label": "communication_failure",
+        "start": 37,
+        "end": 99,
+        "quote": "My appointment was late because the confirmation was not sent.",
+        "attribution": "customer",
+        "assertion": "affirmed",
+        "affirmative_support": true
+      }
+    ],
+    "abstain": false
+  },
+  "gold-47": {
+    "status": "human_reviewed",
+    "sentiment": "mixed",
+    "complaints": [
+      "pricing",
+      "support"
+    ],
+    "pain_points": [
+      {
+        "label": "pricing",
+        "start": 36,
+        "end": 77,
+        "quote": "The invoice added a fee I never agreed to"
+      },
+      {
+        "label": "support",
+        "start": 79,
+        "end": 127,
+        "quote": "The help desk closed my appeal without an answer"
+      }
+    ],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-48": {
+    "status": "human_reviewed",
+    "sentiment": "mixed",
+    "complaints": [
+      "booking"
+    ],
+    "pain_points": [
+      {
+        "label": "booking",
+        "start": 38,
+        "end": 53,
+        "quote": "Checkout failed"
+      }
+    ],
+    "factors": [
+      {
+        "label": "booking_app_failure",
+        "start": 38,
+        "end": 106,
+        "quote": "Checkout failed because the app crashed and the notification failed.",
+        "attribution": "customer",
+        "assertion": "affirmed",
+        "affirmative_support": true
+      },
+      {
+        "label": "communication_failure",
+        "start": 38,
+        "end": 106,
+        "quote": "Checkout failed because the app crashed and the notification failed.",
+        "attribution": "customer",
+        "assertion": "affirmed",
+        "affirmative_support": true
+      }
+    ],
+    "abstain": false
+  },
+  "gold-49": {
+    "status": "human_reviewed",
+    "sentiment": "mixed",
+    "complaints": [
+      "conduct"
+    ],
+    "pain_points": [
+      {
+        "label": "conduct",
+        "start": 42,
+        "end": 71,
+        "quote": "The worker mocked my question"
+      }
+    ],
+    "factors": [],
+    "abstain": true
+  },
+  "gold-50": {
+    "status": "human_reviewed",
+    "sentiment": "mixed",
+    "complaints": [
+      "quality"
+    ],
+    "pain_points": [
+      {
+        "label": "quality",
+        "start": 37,
+        "end": 70,
+        "quote": "The bathroom floor remained grimy"
+      }
+    ],
+    "factors": [],
+    "abstain": true
+  }
+}

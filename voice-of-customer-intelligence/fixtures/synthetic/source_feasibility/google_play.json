@@ -1,0 +1,26 @@
+{
+  "metadata": {
+    "batch_id": "synthetic-phase3-google_play",
+    "source_id": "google_play",
+    "dataset_type": "synthetic",
+    "collection_method": "synthetic-fixture",
+    "authorization_reference": "synthetic-phase3",
+    "permitted_processing_purpose": "local-regression",
+    "retention_requirements": "synthetic-local-only",
+    "collection_timestamp": "2026-12-08T12:00:00+05:30",
+    "geography_evidence": "synthetic-test-scenario"
+  },
+  "records": [
+    {
+      "dataset_type": "synthetic",
+      "source_record_locator": "fixture-001",
+      "original_text": "[SYNTHETIC] The professional arrived late. Contact demo@example.com or +91 98765 43210.",
+      "source_created_at": "2026-01-05T11:00:00+05:30",
+      "geography": "verified_indian_customer_location",
+      "geography_evidence": "synthetic-location-001",
+      "language_screening": "original_english",
+      "relevance_screening": "firsthand_relevant",
+      "privacy_review": "passed"
+    }
+  ]
+}

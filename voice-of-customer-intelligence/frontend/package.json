@@ -1,0 +1,35 @@
+{
+  "name": "urban-company-voc-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "guest:dev": "node scripts/guest-server.mjs",
+    "guest:start": "node scripts/guest-server.mjs --production",
+    "dev": "node scripts/guest-server.mjs",
+    "build": "next build",
+    "start": "node scripts/guest-server.mjs --production",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --experimental-strip-types --test-concurrency=1 tests/*.test.ts"
+  },
+  "dependencies": {
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "groq-sdk": "^1.6.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3"
+  }
+}

@@ -1,0 +1,53 @@
+/* Task 16P: geometry only. Keep this after the approved Task 16O layer. */
+:root {
+  --radius-panel: 24px;
+  --radius-card: 20px;
+  --radius-field: 16px;
+  --radius-button: 12px;
+  --radius-pill: 999px;
+  --radius: var(--radius-panel);
+}
+
+.voc-dashboard :is(.voc-panel,.journey-stop,.investigation-group,.opportunity-card,.opportunity-preview,.download-list,.architecture-simple>article,.voc-import-drop,.voc-import-card,.voc-processing,.snapshot-sync,.voc-error,.voc-empty,.search-loading,.research-note,.warning-note,.advanced-research,.eval-card,.eval-table-wrap) {
+  border-radius: var(--radius-panel);
+}
+.voc-dashboard :is(.kpi,.source-kpis,.portfolio-summary>div,.discovery-overview>article,.opportunity-metrics>div,.validation-measure,.review-card,.carousel-card,.dataset-cards>button,.source-card) {
+  border-radius: var(--radius-card);
+}
+.voc-dashboard :is(button,.voc-button) {
+  border-radius: var(--radius-button);
+}
+.voc-dashboard :is(.uc-sidebar nav a,.review-view-controls button,.carousel-controls button,.question-library-toggle) { border-radius: var(--radius-button); }
+.voc-dashboard :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea,.voc-import-advanced) {
+  border-radius: var(--radius-field);
+}
+.voc-dashboard .voc-import input[type=file]::file-selector-button { border-radius: var(--radius-button); }
+.voc-dashboard .research-search-panel .dataset-cards>button { border-radius: var(--radius-card); }
+.voc-dashboard .carousel-card { border-radius: var(--radius-card); }
+.voc-dashboard .research-findings .review-card { border-radius: var(--radius-card); }
+.voc-dashboard :is(.search-capsules button,.research-question,.journey-comparison,.journey-comparison>i,.selection-bar,.selection-bar>i,.source-contribution-stack,.eval-track,.eval-actual,progress) {
+  border-radius: var(--radius-pill);
+}
+/* Match existing important saved-question rules without changing their layout. */
+.voc-dashboard .research-search-panel .saved-question-grid .research-question { border-radius: var(--radius-pill)!important; }
+.voc-dashboard .uc-sidebar .appearance-control button[role=switch] { border-radius: var(--radius-pill); }
+.voc-dashboard :is(.reading-drawer,dialog,.snapshot-strip details[open]) { border-radius: var(--radius-panel); }
+/* Drawers remain flush to the viewport edge; no content or focus clipping added. */
+.voc-dashboard .reading-drawer { border-radius: var(--radius-panel) 0 0 var(--radius-panel); }
+.voc-dashboard :is(.eval-side,.eval-facts>div,.eval-card) { border-radius: var(--radius-card); }
+.voc-dashboard :is(.eval-scroll,.voc-import-table,.table-scroll,.research-table,.analytics-table,.source-table) { border-radius: var(--radius-panel); }
+.voc-dashboard :is(.voc-kpis,.discovery-overview) { border-radius: var(--radius-card); }
+.voc-dashboard :is(.bar-track,.bar-track>span,.voc-bar-track,.voc-bar-track>span) { border-radius: var(--radius-pill); }
+.voc-dashboard .sentiment-stack { border-radius: var(--radius-pill); }
+/* Internal metric cells remain square so divider lines meet cleanly. */
+.voc-dashboard .voc-kpis>.kpi { border-radius: 0; }
+/* Borderless layout wrappers and viewport overlays keep their original geometry. */
+.voc-dashboard :is(.voc-panel.journey-panel,.drawer-backdrop) { border-radius: 0; }
+@media(max-width:800px) {
+  .voc-dashboard .reading-drawer { border-radius: 0; }
+}
+
+/* Task 17: reuse the approved theme accent for the heading hierarchy. */
+html[data-theme] .voc-dashboard :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--purple);
+}

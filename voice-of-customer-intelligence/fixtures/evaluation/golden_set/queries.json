@@ -1,0 +1,254 @@
+[
+  {
+    "query_id": "q-01",
+    "query": "appointments pushed back",
+    "complaints_only": true,
+    "relevant_ids": [
+      "gold-16",
+      "gold-17",
+      "gold-18",
+      "gold-25",
+      "gold-26",
+      "gold-35",
+      "gold-46"
+    ],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-02",
+    "query": "staffing gap at appointment",
+    "complaints_only": true,
+    "relevant_ids": [
+      "gold-16",
+      "gold-17",
+      "gold-18"
+    ],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-03",
+    "query": "appointment no longer on schedule",
+    "complaints_only": true,
+    "relevant_ids": [
+      "gold-16",
+      "gold-17",
+      "gold-18",
+      "gold-25",
+      "gold-26",
+      "gold-35",
+      "gold-46"
+    ],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-04",
+    "query": "card reversal taking too long",
+    "complaints_only": true,
+    "relevant_ids": [
+      "gold-19",
+      "gold-20",
+      "gold-21"
+    ],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-05",
+    "query": "refund",
+    "complaints_only": false,
+    "relevant_ids": [
+      "gold-09",
+      "gold-19",
+      "gold-20",
+      "gold-21"
+    ],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-06",
+    "query": "fee higher than estimate",
+    "complaints_only": true,
+    "relevant_ids": [
+      "gold-29",
+      "gold-34",
+      "gold-47"
+    ],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-07",
+    "query": "unexpected added charge",
+    "complaints_only": true,
+    "relevant_ids": [
+      "gold-29",
+      "gold-34",
+      "gold-47"
+    ],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-08",
+    "query": "dismissive professional",
+    "complaints_only": true,
+    "relevant_ids": [
+      "gold-32",
+      "gold-33",
+      "gold-49"
+    ],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-09",
+    "query": "dirt remained after cleaning",
+    "complaints_only": true,
+    "relevant_ids": [
+      "gold-22",
+      "gold-23",
+      "gold-24",
+      "gold-50"
+    ],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-10",
+    "query": "booking flow malfunction",
+    "complaints_only": true,
+    "relevant_ids": [
+      "gold-30",
+      "gold-31",
+      "gold-48"
+    ],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-11",
+    "query": "support ticket went nowhere",
+    "complaints_only": true,
+    "relevant_ids": [
+      "gold-27",
+      "gold-28",
+      "gold-47"
+    ],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-12",
+    "query": "missing confirmation notice",
+    "complaints_only": true,
+    "relevant_ids": [
+      "gold-35",
+      "gold-46",
+      "gold-48"
+    ],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-13",
+    "query": "two bookings competing for the same time",
+    "complaints_only": true,
+    "relevant_ids": [
+      "gold-25",
+      "gold-26"
+    ],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-14",
+    "query": "patience and care from the worker",
+    "complaints_only": false,
+    "relevant_ids": [
+      "gold-04",
+      "gold-48"
+    ],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-15",
+    "query": "feedback on cleaning outcomes",
+    "complaints_only": false,
+    "relevant_ids": [
+      "gold-03",
+      "gold-22",
+      "gold-23",
+      "gold-24",
+      "gold-46",
+      "gold-49",
+      "gold-50"
+    ],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-16",
+    "query": "technician",
+    "complaints_only": false,
+    "relevant_ids": [
+      "gold-13",
+      "gold-16",
+      "gold-17",
+      "gold-18"
+    ],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-17",
+    "query": "stars for a quote that was honored",
+    "complaints_only": false,
+    "relevant_ids": [
+      "gold-08"
+    ],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-18",
+    "query": "chat support experience",
+    "complaints_only": false,
+    "relevant_ids": [
+      "gold-10",
+      "gold-27",
+      "gold-28",
+      "gold-47"
+    ],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-19",
+    "query": "submarine engine",
+    "complaints_only": true,
+    "relevant_ids": [],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-20",
+    "query": "warranty on lunar modules",
+    "complaints_only": false,
+    "relevant_ids": [],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-21",
+    "query": "purple zebras",
+    "complaints_only": true,
+    "relevant_ids": [],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-22",
+    "query": "praise for clear explanations",
+    "complaints_only": true,
+    "relevant_ids": [],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-23",
+    "query": "lost pet retrieval",
+    "complaints_only": false,
+    "relevant_ids": [],
+    "status": "human_reviewed"
+  },
+  {
+    "query_id": "q-24",
+    "query": "xylophonexyz",
+    "complaints_only": false,
+    "relevant_ids": [],
+    "status": "human_reviewed"
+  }
+]

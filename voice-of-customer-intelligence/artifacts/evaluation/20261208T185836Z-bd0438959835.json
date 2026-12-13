@@ -1,0 +1,4992 @@
+{
+  "schema_version": "evaluation-v1",
+  "dataset": {
+    "dataset_version": "synthetic-golden-v1",
+    "dataset_type": "synthetic",
+    "review_status": "human_reviewed",
+    "review_method": "single_human_ai_assisted",
+    "freeze_status": "frozen",
+    "record_count": 50,
+    "hashes": {
+      "feedback.csv": "06a3f9aab22c37c6d08c534133ae888595c7f3fe5ba033b59bd1d2858455d397",
+      "labels.json": "fdc22f7e158404efa9f686f62df17075f2301179d2d837c81ec6311a85d6a3e7",
+      "queries.json": "679e6df430e378bc8a72893c29254142f208fab08fb8a93318a7847f0bbf52f0",
+      "groups.json": "4439c4ad3756ca2b04e4eaefb062e770d4035af1495d51fc99e49319b259c8bb"
+    },
+    "review_reference": "REVIEW_RECORD.md#final-authorized-freeze",
+    "review_attestations": {
+      "human_reviewer_count": 1,
+      "ai_assisted": true,
+      "independent_double_review": false,
+      "reviewed_at": "2026-12-08T18:40:44Z",
+      "protocol_approval_reference": "ChatGPT Phase 5B amendment attachment bcd18d20-41ac-404b-a01d-331c30d631a1",
+      "annotation_approval_reference": "ChatGPT Phase 5B annotation attachment f4d8a3ce-ca3f-41ae-9a27-def04c7137ea and final confirmation 2026-12-08T18:40:44Z",
+      "reference_validation_reference": "REVIEW_RECORD.md#freeze-authorization-and-validation--9-december-2026",
+      "leakage_adjudication_reference": "REVIEW_RECORD.md#similarity-adjudication",
+      "freeze_approval_reference": "ChatGPT freeze attachments 1bd0782e-d5f5-49b3-bfc2-d72c9313cd2a and 6726ac01-9b7a-4994-a50b-b31eedafad3f"
+    },
+    "frozen_at": "2026-12-08T18:43:20.669567Z"
+  },
+  "review": {
+    "method": "single_human_ai_assisted",
+    "reduced_independence": true,
+    "disclosure": "This evaluation uses a 50-record synthetic golden set reviewed by one human reviewer with AI-assisted annotation and adjudication. A second independent human review was not conducted.\n\nThe results measure performance against this curated synthetic reference dataset and do not establish real-world customer feedback accuracy, independent annotation agreement or production readiness.\n\nKnown similarity flags and intentional challenge cases are documented. Dataset independence cannot be fully guaranteed."
+  },
+  "configuration": {
+    "source": "synthetic-golden",
+    "as_of": "2026-12-08T00:00:00+00:00",
+    "k": 5,
+    "span_iou": 0.5
+  },
+  "evaluation_timestamp": "2026-12-08T18:58:36.088931+00:00",
+  "reproducibility": {
+    "python": "3.14.7",
+    "model": {
+      "model_id": "uc-local-naive-bayes",
+      "revision": "15c5f78c0b93f56d68a9d1a53f6f3795a0eabc3e8dab554fea303a058a57d075",
+      "prompt_version": "clause-v1",
+      "schema_version": "1",
+      "configuration_hash": "15c5f78c0b93f56d68a9d1a53f6f3795a0eabc3e8dab554fea303a058a57d075",
+      "taxonomy_version": "uc-journey-v1",
+      "embedding": "topic-posterior-signed-hash-v1",
+      "dimension": 71,
+      "limitations": "Small English seed corpus; uncalibrated; coarse supervised semantics plus hashed lexical features; hash collisions possible; not a pretrained language model."
+    },
+    "root_cause_version": "root-cause-v1",
+    "root_cause_configuration": "74218a7ffc3c5c4375d8d378349b4aae86c9ed0888a90a4c25975bbe69fa387e",
+    "snapshot_id": "aa6e64c2e0099cef8722b86a384b1714aab28f114f690916b41d5eaaac62daaf"
+  },
+  "metric_definitions": {
+    "protocol": "docs/EVALUATION_PROTOCOL.md",
+    "precision_at_k": "relevant unique hits / k",
+    "exact_spans": "one-to-one IoU 1",
+    "overlap_spans": "one-to-one IoU >= 0.5",
+    "unknown_or_missing": "distinct diagnostics; misses on labeled cases"
+  },
+  "metrics": {
+    "sentiment": {
+      "accuracy": {
+        "value": 0.28,
+        "numerator": 14,
+        "denominator": 50,
+        "support": 50,
+        "reason": null
+      },
+      "macro_f1": {
+        "value": 0.25282738095238094,
+        "numerator": 1.0113095238095238,
+        "denominator": 4,
+        "support": 4,
+        "reason": null
+      },
+      "per_class": {
+        "positive": {
+          "precision": {
+            "value": 0.3333333333333333,
+            "numerator": 2,
+            "denominator": 6,
+            "support": 15,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.13333333333333333,
+            "numerator": 2,
+            "denominator": 15,
+            "support": 15,
+            "reason": null
+          },
+          "f1": {
+            "value": 0.19047619047619047,
+            "numerator": 4,
+            "denominator": 21,
+            "support": 15,
+            "reason": null
+          }
+        },
+        "negative": {
+          "precision": {
+            "value": 0.9166666666666666,
+            "numerator": 11,
+            "denominator": 12,
+            "support": 20,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.55,
+            "numerator": 11,
+            "denominator": 20,
+            "support": 20,
+            "reason": null
+          },
+          "f1": {
+            "value": 0.6875,
+            "numerator": 22,
+            "denominator": 32,
+            "support": 20,
+            "reason": null
+          }
+        },
+        "neutral": {
+          "precision": {
+            "value": 0.2,
+            "numerator": 1,
+            "denominator": 5,
+            "support": 10,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.1,
+            "numerator": 1,
+            "denominator": 10,
+            "support": 10,
+            "reason": null
+          },
+          "f1": {
+            "value": 0.13333333333333333,
+            "numerator": 2,
+            "denominator": 15,
+            "support": 10,
+            "reason": null
+          }
+        },
+        "mixed": {
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 5,
+            "reason": "no_applicable_observations"
+          },
+          "recall": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 5,
+            "support": 5,
+            "reason": null
+          },
+          "f1": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 5,
+            "support": 5,
+            "reason": null
+          }
+        }
+      },
+      "confusion_matrix": {
+        "positive": {
+          "unknown": 13,
+          "positive": 2
+        },
+        "negative": {
+          "negative": 11,
+          "unknown": 5,
+          "neutral": 3,
+          "positive": 1
+        },
+        "neutral": {
+          "unknown": 9,
+          "neutral": 1
+        },
+        "mixed": {
+          "positive": 3,
+          "neutral": 1,
+          "negative": 1
+        }
+      },
+      "unknown": 27,
+      "missing": 0
+    },
+    "complaints": {
+      "micro": {
+        "precision": {
+          "value": 1.0,
+          "numerator": 12,
+          "denominator": 12,
+          "support": 27,
+          "reason": null
+        },
+        "recall": {
+          "value": 0.4444444444444444,
+          "numerator": 12,
+          "denominator": 27,
+          "support": 27,
+          "reason": null
+        },
+        "f1": {
+          "value": 0.6153846153846154,
+          "numerator": 24,
+          "denominator": 39,
+          "support": 27,
+          "reason": null
+        }
+      },
+      "per_category": {
+        "scheduling": {
+          "precision": {
+            "value": 1.0,
+            "numerator": 4,
+            "denominator": 4,
+            "support": 7,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.5714285714285714,
+            "numerator": 4,
+            "denominator": 7,
+            "support": 7,
+            "reason": null
+          },
+          "f1": {
+            "value": 0.7272727272727273,
+            "numerator": 8,
+            "denominator": 11,
+            "support": 7,
+            "reason": null
+          }
+        },
+        "quality": {
+          "precision": {
+            "value": 1.0,
+            "numerator": 2,
+            "denominator": 2,
+            "support": 4,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.5,
+            "numerator": 2,
+            "denominator": 4,
+            "support": 4,
+            "reason": null
+          },
+          "f1": {
+            "value": 0.6666666666666666,
+            "numerator": 4,
+            "denominator": 6,
+            "support": 4,
+            "reason": null
+          }
+        },
+        "pricing": {
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 3,
+            "reason": "no_applicable_observations"
+          },
+          "recall": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 3,
+            "support": 3,
+            "reason": null
+          },
+          "f1": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 3,
+            "support": 3,
+            "reason": null
+          }
+        },
+        "refund": {
+          "precision": {
+            "value": 1.0,
+            "numerator": 3,
+            "denominator": 3,
+            "support": 3,
+            "reason": null
+          },
+          "recall": {
+            "value": 1.0,
+            "numerator": 3,
+            "denominator": 3,
+            "support": 3,
+            "reason": null
+          },
+          "f1": {
+            "value": 1.0,
+            "numerator": 6,
+            "denominator": 6,
+            "support": 3,
+            "reason": null
+          }
+        },
+        "support": {
+          "precision": {
+            "value": 1.0,
+            "numerator": 1,
+            "denominator": 1,
+            "support": 3,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.3333333333333333,
+            "numerator": 1,
+            "denominator": 3,
+            "support": 3,
+            "reason": null
+          },
+          "f1": {
+            "value": 0.5,
+            "numerator": 2,
+            "denominator": 4,
+            "support": 3,
+            "reason": null
+          }
+        },
+        "conduct": {
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 3,
+            "reason": "no_applicable_observations"
+          },
+          "recall": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 3,
+            "support": 3,
+            "reason": null
+          },
+          "f1": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 3,
+            "support": 3,
+            "reason": null
+          }
+        },
+        "booking": {
+          "precision": {
+            "value": 1.0,
+            "numerator": 2,
+            "denominator": 2,
+            "support": 4,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.5,
+            "numerator": 2,
+            "denominator": 4,
+            "support": 4,
+            "reason": null
+          },
+          "f1": {
+            "value": 0.6666666666666666,
+            "numerator": 4,
+            "denominator": 6,
+            "support": 4,
+            "reason": null
+          }
+        }
+      },
+      "macro": {
+        "precision": {
+          "value": 1.0,
+          "numerator": 5.0,
+          "denominator": 5,
+          "support": 5,
+          "reason": null
+        },
+        "recall": {
+          "value": 0.4149659863945578,
+          "numerator": 2.9047619047619047,
+          "denominator": 7,
+          "support": 7,
+          "reason": null
+        },
+        "f1": {
+          "value": 0.5086580086580087,
+          "numerator": 3.5606060606060606,
+          "denominator": 7,
+          "support": 7,
+          "reason": null
+        }
+      },
+      "exact_set_match": {
+        "value": 0.74,
+        "numerator": 37,
+        "denominator": 50,
+        "support": 50,
+        "reason": null
+      },
+      "unmapped": []
+    },
+    "pain_points": {
+      "exact": {
+        "precision": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 12,
+          "support": 26,
+          "reason": null
+        },
+        "recall": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 26,
+          "support": 26,
+          "reason": null
+        },
+        "f1": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 38,
+          "support": 26,
+          "reason": null
+        }
+      },
+      "overlap": {
+        "precision": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 12,
+          "support": 26,
+          "reason": null
+        },
+        "recall": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 26,
+          "support": 26,
+          "reason": null
+        },
+        "f1": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 38,
+          "support": 26,
+          "reason": null
+        }
+      }
+    },
+    "retrieval": {
+      "all": {
+        "queries": 24,
+        "method_hit_counts": {
+          "semantic": 33,
+          "exact_word": 2
+        },
+        "precision": {
+          "value": 0.23333333333333334,
+          "numerator": 4.2,
+          "denominator": 18,
+          "support": 18,
+          "reason": null
+        },
+        "recall": {
+          "value": 0.27910052910052907,
+          "numerator": 5.023809523809524,
+          "denominator": 18,
+          "support": 18,
+          "reason": null
+        },
+        "reciprocal_rank": {
+          "value": 0.5,
+          "numerator": 9.0,
+          "denominator": 18,
+          "support": 18,
+          "reason": null
+        },
+        "correct_empty": {
+          "value": 1.0,
+          "numerator": 6.0,
+          "denominator": 6,
+          "support": 6,
+          "reason": null
+        },
+        "attainable_ceiling": {
+          "value": 0.6666666666666666,
+          "numerator": 12.0,
+          "denominator": 18,
+          "support": 18,
+          "reason": null
+        },
+        "method_coverage": {
+          "semantic": {
+            "value": 0.3333333333333333,
+            "numerator": 8,
+            "denominator": 24,
+            "support": 24,
+            "reason": null
+          },
+          "exact_word": {
+            "value": 0.041666666666666664,
+            "numerator": 1,
+            "denominator": 24,
+            "support": 24,
+            "reason": null
+          }
+        }
+      },
+      "complaints_only": {
+        "queries": 15,
+        "method_hit_counts": {
+          "semantic": 14
+        },
+        "precision": {
+          "value": 0.18333333333333335,
+          "numerator": 2.2,
+          "denominator": 12,
+          "support": 12,
+          "reason": null
+        },
+        "recall": {
+          "value": 0.22817460317460317,
+          "numerator": 2.738095238095238,
+          "denominator": 12,
+          "support": 12,
+          "reason": null
+        },
+        "reciprocal_rank": {
+          "value": 0.4166666666666667,
+          "numerator": 5.0,
+          "denominator": 12,
+          "support": 12,
+          "reason": null
+        },
+        "correct_empty": {
+          "value": 1.0,
+          "numerator": 3.0,
+          "denominator": 3,
+          "support": 3,
+          "reason": null
+        },
+        "attainable_ceiling": {
+          "value": 0.6666666666666666,
+          "numerator": 8.0,
+          "denominator": 12,
+          "support": 12,
+          "reason": null
+        },
+        "method_coverage": {
+          "semantic": {
+            "value": 0.3333333333333333,
+            "numerator": 5,
+            "denominator": 15,
+            "support": 15,
+            "reason": null
+          },
+          "exact_word": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 15,
+            "support": 15,
+            "reason": null
+          }
+        }
+      },
+      "all_feedback": {
+        "queries": 9,
+        "method_hit_counts": {
+          "semantic": 19,
+          "exact_word": 2
+        },
+        "precision": {
+          "value": 0.3333333333333333,
+          "numerator": 2.0,
+          "denominator": 6,
+          "support": 6,
+          "reason": null
+        },
+        "recall": {
+          "value": 0.38095238095238093,
+          "numerator": 2.2857142857142856,
+          "denominator": 6,
+          "support": 6,
+          "reason": null
+        },
+        "reciprocal_rank": {
+          "value": 0.6666666666666666,
+          "numerator": 4.0,
+          "denominator": 6,
+          "support": 6,
+          "reason": null
+        },
+        "correct_empty": {
+          "value": 1.0,
+          "numerator": 3.0,
+          "denominator": 3,
+          "support": 3,
+          "reason": null
+        },
+        "attainable_ceiling": {
+          "value": 0.6666666666666666,
+          "numerator": 4.0,
+          "denominator": 6,
+          "support": 6,
+          "reason": null
+        },
+        "method_coverage": {
+          "semantic": {
+            "value": 0.3333333333333333,
+            "numerator": 3,
+            "denominator": 9,
+            "support": 9,
+            "reason": null
+          },
+          "exact_word": {
+            "value": 0.1111111111111111,
+            "numerator": 1,
+            "denominator": 9,
+            "support": 9,
+            "reason": null
+          }
+        }
+      }
+    },
+    "factors": {
+      "precision": {
+        "value": 1.0,
+        "numerator": 6,
+        "denominator": 6,
+        "support": 17,
+        "reason": null
+      },
+      "recall": {
+        "value": 0.35294117647058826,
+        "numerator": 6,
+        "denominator": 17,
+        "support": 17,
+        "reason": null
+      },
+      "f1": {
+        "value": 0.5217391304347826,
+        "numerator": 12,
+        "denominator": 23,
+        "support": 17,
+        "reason": null
+      },
+      "per_category": {
+        "technician_unavailability": {
+          "precision": {
+            "value": 1.0,
+            "numerator": 2,
+            "denominator": 2,
+            "support": 3,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.6666666666666666,
+            "numerator": 2,
+            "denominator": 3,
+            "support": 3,
+            "reason": null
+          },
+          "f1": {
+            "value": 0.8,
+            "numerator": 4,
+            "denominator": 5,
+            "support": 3,
+            "reason": null
+          }
+        },
+        "scheduling_conflict": {
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 2,
+            "reason": "no_applicable_observations"
+          },
+          "recall": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 2,
+            "support": 2,
+            "reason": null
+          },
+          "f1": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 2,
+            "support": 2,
+            "reason": null
+          }
+        },
+        "communication_failure": {
+          "precision": {
+            "value": 1.0,
+            "numerator": 1,
+            "denominator": 1,
+            "support": 3,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.3333333333333333,
+            "numerator": 1,
+            "denominator": 3,
+            "support": 3,
+            "reason": null
+          },
+          "f1": {
+            "value": 0.5,
+            "numerator": 2,
+            "denominator": 4,
+            "support": 3,
+            "reason": null
+          }
+        },
+        "refund_processing_delay": {
+          "precision": {
+            "value": 1.0,
+            "numerator": 3,
+            "denominator": 3,
+            "support": 3,
+            "reason": null
+          },
+          "recall": {
+            "value": 1.0,
+            "numerator": 3,
+            "denominator": 3,
+            "support": 3,
+            "reason": null
+          },
+          "f1": {
+            "value": 1.0,
+            "numerator": 6,
+            "denominator": 6,
+            "support": 3,
+            "reason": null
+          }
+        },
+        "pricing_discrepancy": {
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 1,
+            "reason": "no_applicable_observations"
+          },
+          "recall": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "f1": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          }
+        },
+        "service_quality_problem": {
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 2,
+            "reason": "no_applicable_observations"
+          },
+          "recall": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 2,
+            "support": 2,
+            "reason": null
+          },
+          "f1": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 2,
+            "support": 2,
+            "reason": null
+          }
+        },
+        "booking_app_failure": {
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 2,
+            "reason": "no_applicable_observations"
+          },
+          "recall": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 2,
+            "support": 2,
+            "reason": null
+          },
+          "f1": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 2,
+            "support": 2,
+            "reason": null
+          }
+        },
+        "support_escalation_failure": {
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 1,
+            "reason": "no_applicable_observations"
+          },
+          "recall": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "f1": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          }
+        }
+      },
+      "attribution_correctness": {
+        "value": 1.0,
+        "numerator": 6,
+        "denominator": 6,
+        "support": 6,
+        "reason": null
+      },
+      "assertion_correctness": {
+        "value": 1.0,
+        "numerator": 6,
+        "denominator": 6,
+        "support": 6,
+        "reason": null
+      },
+      "affirmative_support_correctness": {
+        "value": 1.0,
+        "numerator": 6,
+        "denominator": 6,
+        "support": 6,
+        "reason": null
+      },
+      "exact_span": {
+        "precision": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 6,
+          "support": 17,
+          "reason": null
+        },
+        "recall": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 17,
+          "support": 17,
+          "reason": null
+        },
+        "f1": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 23,
+          "support": 17,
+          "reason": null
+        }
+      },
+      "evidence_integrity": {
+        "value": 1.0,
+        "numerator": 6,
+        "denominator": 6,
+        "support": 6,
+        "reason": null
+      }
+    },
+    "evidence_integrity": {
+      "value": 1.0,
+      "numerator": 53,
+      "denominator": 53,
+      "support": 53,
+      "reason": null
+    }
+  },
+  "end_to_end": {
+    "groups": [
+      {
+        "expected": {
+          "group_id": "distinct-three",
+          "members": [
+            "gold-16",
+            "gold-17",
+            "gold-18"
+          ],
+          "expected_factors": [
+            "technician_unavailability"
+          ],
+          "contested": false,
+          "duplicate_template": false,
+          "status": "human_reviewed",
+          "expect_linked_action": true
+        },
+        "predicted_factors": [],
+        "matched_cohort": false,
+        "threshold_correct": false,
+        "abstention_correct": null,
+        "conflict_suppressed": null,
+        "duplicate_safeguard": null,
+        "linked_action_correct": false
+      },
+      {
+        "expected": {
+          "group_id": "template-repeats",
+          "members": [
+            "gold-19",
+            "gold-20",
+            "gold-21"
+          ],
+          "expected_factors": [],
+          "contested": false,
+          "duplicate_template": true,
+          "status": "human_reviewed",
+          "expect_linked_action": false
+        },
+        "predicted_factors": [],
+        "matched_cohort": true,
+        "threshold_correct": true,
+        "abstention_correct": true,
+        "conflict_suppressed": null,
+        "duplicate_safeguard": true,
+        "linked_action_correct": true
+      },
+      {
+        "expected": {
+          "group_id": "quality-conflict",
+          "members": [
+            "gold-22",
+            "gold-23",
+            "gold-24"
+          ],
+          "expected_factors": [],
+          "contested": true,
+          "duplicate_template": false,
+          "status": "human_reviewed",
+          "expect_linked_action": false
+        },
+        "predicted_factors": [],
+        "matched_cohort": false,
+        "threshold_correct": false,
+        "abstention_correct": null,
+        "conflict_suppressed": null,
+        "duplicate_safeguard": null,
+        "linked_action_correct": false
+      },
+      {
+        "expected": {
+          "group_id": "limited-support",
+          "members": [
+            "gold-25",
+            "gold-26",
+            "gold-46"
+          ],
+          "expected_factors": [],
+          "contested": false,
+          "duplicate_template": false,
+          "status": "human_reviewed",
+          "expect_linked_action": false
+        },
+        "predicted_factors": [],
+        "matched_cohort": false,
+        "threshold_correct": false,
+        "abstention_correct": null,
+        "conflict_suppressed": null,
+        "duplicate_safeguard": null,
+        "linked_action_correct": false
+      },
+      {
+        "expected": {
+          "group_id": "symptoms-only",
+          "members": [
+            "gold-28",
+            "gold-31",
+            "gold-34"
+          ],
+          "expected_factors": [],
+          "contested": false,
+          "duplicate_template": false,
+          "status": "human_reviewed",
+          "expect_linked_action": false
+        },
+        "predicted_factors": [],
+        "matched_cohort": false,
+        "threshold_correct": false,
+        "abstention_correct": null,
+        "conflict_suppressed": null,
+        "duplicate_safeguard": null,
+        "linked_action_correct": false
+      }
+    ],
+    "decisions": {
+      "threshold_correct": {
+        "value": 0.2,
+        "numerator": 1,
+        "denominator": 5,
+        "support": 5,
+        "reason": null
+      },
+      "abstention_correct": {
+        "value": 0.25,
+        "numerator": 1,
+        "denominator": 4,
+        "support": 4,
+        "reason": null
+      },
+      "conflict_suppressed": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 1,
+        "support": 1,
+        "reason": null
+      },
+      "duplicate_safeguard": {
+        "value": 1.0,
+        "numerator": 1,
+        "denominator": 1,
+        "support": 1,
+        "reason": null
+      },
+      "linked_action_correct": {
+        "value": 0.2,
+        "numerator": 1,
+        "denominator": 5,
+        "support": 5,
+        "reason": null
+      }
+    },
+    "priority": {
+      "checks": {
+        "eligible_cohorts": true,
+        "ordering_and_ties": true,
+        "formula_and_missing": true
+      },
+      "correct": {
+        "value": 1.0,
+        "numerator": 3,
+        "denominator": 3,
+        "support": 3,
+        "reason": null
+      },
+      "expected": {
+        "e57bfa54ce5240bd": {
+          "components": {
+            "frequency": 1.0,
+            "growth": null,
+            "severity": null,
+            "recurrence": null
+          },
+          "available_weights": {
+            "frequency": 55
+          },
+          "score": 100.0,
+          "provisional": true,
+          "missing_signals": [
+            "growth",
+            "severity",
+            "recurrence"
+          ]
+        },
+        "8d4cd00046843425": {
+          "components": {
+            "frequency": 0.75,
+            "growth": null,
+            "severity": null,
+            "recurrence": null
+          },
+          "available_weights": {
+            "frequency": 55
+          },
+          "score": 75.0,
+          "provisional": true,
+          "missing_signals": [
+            "growth",
+            "severity",
+            "recurrence"
+          ]
+        }
+      }
+    },
+    "issues": [
+      {
+        "issue_id": "e57bfa54ce5240bd",
+        "affected_feedback_count": 4,
+        "status": "insufficient_evidence",
+        "factors": [
+          {
+            "factor_id": "e57bfa54ce5240bd:technician_unavailability",
+            "category": "technician_unavailability",
+            "evidence": [
+              {
+                "record_id": "3e840dd22d35939f224af26f75703df703e35f2eb3e48fcef8e344eb475c3881",
+                "start": 0,
+                "end": 90,
+                "quote": "[SYNTHETIC] The delayed appointment cost me a morning because no technician was available.",
+                "attribution": "customer",
+                "assertion": "affirmed",
+                "issue_id": "e57bfa54ce5240bd"
+              },
+              {
+                "record_id": "f0a8d5b418da79ad10d9a7d09fcddd59cebdcb28966f4c172e63b4461df4801e",
+                "start": 0,
+                "end": 99,
+                "quote": "[SYNTHETIC] My evening appointment was cancelled because the assigned professional was unavailable.",
+                "attribution": "customer",
+                "assertion": "affirmed",
+                "issue_id": "e57bfa54ce5240bd"
+              }
+            ],
+            "supporting_record_ids": [
+              "3e840dd22d35939f224af26f75703df703e35f2eb3e48fcef8e344eb475c3881",
+              "f0a8d5b418da79ad10d9a7d09fcddd59cebdcb28966f4c172e63b4461df4801e"
+            ],
+            "support_count": 2,
+            "cited_count": 2,
+            "evidence_capped": false,
+            "evidence_strength": "limited_reported_evidence"
+          },
+          {
+            "factor_id": "e57bfa54ce5240bd:communication_failure",
+            "category": "communication_failure",
+            "evidence": [
+              {
+                "record_id": "dbecc039edfe4d2ebc2c269b3b2e7c09f447f8c21b5de9df36a9d6b76f262fbf",
+                "start": 0,
+                "end": 78,
+                "quote": "[SYNTHETIC] The appointment was delayed because maybe the notification failed.",
+                "attribution": "customer",
+                "assertion": "speculative",
+                "issue_id": "e57bfa54ce5240bd"
+              }
+            ],
+            "supporting_record_ids": [],
+            "support_count": 0,
+            "cited_count": 1,
+            "evidence_capped": false,
+            "evidence_strength": "insufficient_evidence"
+          }
+        ],
+        "hypotheses": [],
+        "verification_actions": [
+          {
+            "hypothesis_id": null,
+            "factor_ids": [],
+            "supporting_record_ids": [],
+            "business_function": "Service Operations",
+            "requires_human_review": true,
+            "investigation_step": "Review the complaint cohort and seek independent records.",
+            "verification_indicator": "Number of cited incidents with corroborating operational evidence.",
+            "conditional_corrective_action": null
+          }
+        ],
+        "factor_coverage": {
+          "records": 2,
+          "share": 0.5
+        },
+        "priority": {
+          "score": 100.0,
+          "components": {
+            "frequency": 1.0,
+            "growth": null,
+            "severity": null,
+            "recurrence": null
+          },
+          "available_weights": {
+            "frequency": 55
+          },
+          "missing_signals": [
+            "growth",
+            "severity",
+            "recurrence"
+          ],
+          "provisional": true
+        }
+      },
+      {
+        "issue_id": "8d4cd00046843425",
+        "affected_feedback_count": 3,
+        "status": "insufficient_evidence",
+        "factors": [
+          {
+            "factor_id": "8d4cd00046843425:refund_processing_delay",
+            "category": "refund_processing_delay",
+            "evidence": [
+              {
+                "record_id": "177be34e7d2aad10fb4b501c5ad43067f7e0ea6d6f655d3efec5e82ee421a61d",
+                "start": 0,
+                "end": 87,
+                "quote": "[SYNTHETIC] Refund request 12 was left pending because the refund approval was pending.",
+                "attribution": "customer",
+                "assertion": "affirmed",
+                "issue_id": "8d4cd00046843425"
+              },
+              {
+                "record_id": "ad7f7f31eb6a15cca8a48572485683f7f0651858b3de4e7472de2aad3ce11ce5",
+                "start": 0,
+                "end": 87,
+                "quote": "[SYNTHETIC] Refund request 14 was left pending because the refund approval was pending.",
+                "attribution": "customer",
+                "assertion": "affirmed",
+                "issue_id": "8d4cd00046843425"
+              },
+              {
+                "record_id": "be8c7a0b853f5efe8cf0b11fa4b88300a6215f7601d388c97ea9f3502bc25a31",
+                "start": 0,
+                "end": 87,
+                "quote": "[SYNTHETIC] Refund request 13 was left pending because the refund approval was pending.",
+                "attribution": "customer",
+                "assertion": "affirmed",
+                "issue_id": "8d4cd00046843425"
+              }
+            ],
+            "supporting_record_ids": [
+              "177be34e7d2aad10fb4b501c5ad43067f7e0ea6d6f655d3efec5e82ee421a61d"
+            ],
+            "support_count": 1,
+            "cited_count": 3,
+            "evidence_capped": false,
+            "evidence_strength": "limited_reported_evidence"
+          }
+        ],
+        "hypotheses": [],
+        "verification_actions": [
+          {
+            "hypothesis_id": null,
+            "factor_ids": [],
+            "supporting_record_ids": [],
+            "business_function": "Service Operations",
+            "requires_human_review": true,
+            "investigation_step": "Review the complaint cohort and seek independent records.",
+            "verification_indicator": "Number of cited incidents with corroborating operational evidence.",
+            "conditional_corrective_action": null
+          }
+        ],
+        "factor_coverage": {
+          "records": 3,
+          "share": 1.0
+        },
+        "priority": {
+          "score": 75.0,
+          "components": {
+            "frequency": 0.75,
+            "growth": null,
+            "severity": null,
+            "recurrence": null
+          },
+          "available_weights": {
+            "frequency": 55
+          },
+          "missing_signals": [
+            "growth",
+            "severity",
+            "recurrence"
+          ],
+          "provisional": true
+        }
+      }
+    ],
+    "unsupported_hypotheses": 0,
+    "supported_hypothesis_rate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "support": 0,
+      "reason": "no_applicable_observations"
+    },
+    "recommendation_traceability": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "support": 0,
+      "reason": "no_applicable_observations"
+    }
+  },
+  "controlled": {
+    "methodology": "controlled_predicted_evidence",
+    "groups": [
+      {
+        "expected": {
+          "group_id": "distinct-three",
+          "members": [
+            "gold-16",
+            "gold-17",
+            "gold-18"
+          ],
+          "expected_factors": [
+            "technician_unavailability"
+          ],
+          "contested": false,
+          "duplicate_template": false,
+          "status": "human_reviewed",
+          "expect_linked_action": true
+        },
+        "predicted_factors": [],
+        "matched_cohort": true,
+        "threshold_correct": false,
+        "abstention_correct": null,
+        "conflict_suppressed": null,
+        "duplicate_safeguard": null,
+        "linked_action_correct": false,
+        "finding": {
+          "issue_id": "distinct-three",
+          "affected_feedback_count": 3,
+          "status": "insufficient_evidence",
+          "factors": [
+            {
+              "factor_id": "distinct-three:technician_unavailability",
+              "category": "technician_unavailability",
+              "evidence": [
+                {
+                  "record_id": "gold-16",
+                  "start": 0,
+                  "end": 99,
+                  "quote": "[SYNTHETIC] My evening appointment was cancelled because the assigned professional was unavailable.",
+                  "attribution": "customer",
+                  "assertion": "affirmed",
+                  "issue_id": "distinct-three"
+                },
+                {
+                  "record_id": "gold-17",
+                  "start": 0,
+                  "end": 90,
+                  "quote": "[SYNTHETIC] The delayed appointment cost me a morning because no technician was available.",
+                  "attribution": "customer",
+                  "assertion": "affirmed",
+                  "issue_id": "distinct-three"
+                }
+              ],
+              "supporting_record_ids": [
+                "gold-16",
+                "gold-17"
+              ],
+              "support_count": 2,
+              "cited_count": 2,
+              "evidence_capped": false,
+              "evidence_strength": "limited_reported_evidence"
+            }
+          ],
+          "hypotheses": [],
+          "verification_actions": [
+            {
+              "hypothesis_id": null,
+              "factor_ids": [],
+              "supporting_record_ids": [],
+              "business_function": "Service Operations",
+              "requires_human_review": true,
+              "investigation_step": "Review the complaint cohort and seek independent records.",
+              "verification_indicator": "Number of cited incidents with corroborating operational evidence.",
+              "conditional_corrective_action": null
+            }
+          ],
+          "factor_coverage": {
+            "records": 2,
+            "share": 0.6666666666666666
+          }
+        },
+        "prediction_failures": {}
+      },
+      {
+        "expected": {
+          "group_id": "template-repeats",
+          "members": [
+            "gold-19",
+            "gold-20",
+            "gold-21"
+          ],
+          "expected_factors": [],
+          "contested": false,
+          "duplicate_template": true,
+          "status": "human_reviewed",
+          "expect_linked_action": false
+        },
+        "predicted_factors": [],
+        "matched_cohort": true,
+        "threshold_correct": true,
+        "abstention_correct": true,
+        "conflict_suppressed": null,
+        "duplicate_safeguard": true,
+        "linked_action_correct": true,
+        "finding": {
+          "issue_id": "template-repeats",
+          "affected_feedback_count": 3,
+          "status": "insufficient_evidence",
+          "factors": [
+            {
+              "factor_id": "template-repeats:refund_processing_delay",
+              "category": "refund_processing_delay",
+              "evidence": [
+                {
+                  "record_id": "gold-19",
+                  "start": 0,
+                  "end": 87,
+                  "quote": "[SYNTHETIC] Refund request 12 was left pending because the refund approval was pending.",
+                  "attribution": "customer",
+                  "assertion": "affirmed",
+                  "issue_id": "template-repeats"
+                },
+                {
+                  "record_id": "gold-20",
+                  "start": 0,
+                  "end": 87,
+                  "quote": "[SYNTHETIC] Refund request 13 was left pending because the refund approval was pending.",
+                  "attribution": "customer",
+                  "assertion": "affirmed",
+                  "issue_id": "template-repeats"
+                },
+                {
+                  "record_id": "gold-21",
+                  "start": 0,
+                  "end": 87,
+                  "quote": "[SYNTHETIC] Refund request 14 was left pending because the refund approval was pending.",
+                  "attribution": "customer",
+                  "assertion": "affirmed",
+                  "issue_id": "template-repeats"
+                }
+              ],
+              "supporting_record_ids": [
+                "gold-19"
+              ],
+              "support_count": 1,
+              "cited_count": 3,
+              "evidence_capped": false,
+              "evidence_strength": "limited_reported_evidence"
+            }
+          ],
+          "hypotheses": [],
+          "verification_actions": [
+            {
+              "hypothesis_id": null,
+              "factor_ids": [],
+              "supporting_record_ids": [],
+              "business_function": "Service Operations",
+              "requires_human_review": true,
+              "investigation_step": "Review the complaint cohort and seek independent records.",
+              "verification_indicator": "Number of cited incidents with corroborating operational evidence.",
+              "conditional_corrective_action": null
+            }
+          ],
+          "factor_coverage": {
+            "records": 3,
+            "share": 1.0
+          }
+        },
+        "prediction_failures": {}
+      },
+      {
+        "expected": {
+          "group_id": "quality-conflict",
+          "members": [
+            "gold-22",
+            "gold-23",
+            "gold-24"
+          ],
+          "expected_factors": [],
+          "contested": true,
+          "duplicate_template": false,
+          "status": "human_reviewed",
+          "expect_linked_action": false
+        },
+        "predicted_factors": [],
+        "matched_cohort": true,
+        "threshold_correct": true,
+        "abstention_correct": true,
+        "conflict_suppressed": true,
+        "duplicate_safeguard": null,
+        "linked_action_correct": true,
+        "finding": {
+          "issue_id": "quality-conflict",
+          "affected_feedback_count": 3,
+          "status": "contested",
+          "factors": [
+            {
+              "factor_id": "quality-conflict:service_quality_problem",
+              "category": "service_quality_problem",
+              "evidence": [
+                {
+                  "record_id": "gold-23",
+                  "start": 0,
+                  "end": 77,
+                  "quote": "[SYNTHETIC] The entrance looked poor not because the cleaning was incomplete.",
+                  "attribution": "customer",
+                  "assertion": "negated",
+                  "issue_id": "quality-conflict"
+                },
+                {
+                  "record_id": "gold-22",
+                  "start": 0,
+                  "end": 76,
+                  "quote": "[SYNTHETIC] The floor still looked poor because the cleaning was incomplete.",
+                  "attribution": "customer",
+                  "assertion": "affirmed",
+                  "issue_id": "quality-conflict"
+                }
+              ],
+              "supporting_record_ids": [
+                "gold-22"
+              ],
+              "support_count": 1,
+              "cited_count": 2,
+              "evidence_capped": false,
+              "evidence_strength": "contested"
+            }
+          ],
+          "hypotheses": [],
+          "verification_actions": [
+            {
+              "hypothesis_id": null,
+              "factor_ids": [],
+              "supporting_record_ids": [],
+              "business_function": "Service Operations",
+              "requires_human_review": true,
+              "investigation_step": "Review the complaint cohort and seek independent records.",
+              "verification_indicator": "Number of cited incidents with corroborating operational evidence.",
+              "conditional_corrective_action": null
+            }
+          ],
+          "factor_coverage": {
+            "records": 1,
+            "share": 0.3333333333333333
+          }
+        },
+        "prediction_failures": {}
+      },
+      {
+        "expected": {
+          "group_id": "limited-support",
+          "members": [
+            "gold-25",
+            "gold-26",
+            "gold-46"
+          ],
+          "expected_factors": [],
+          "contested": false,
+          "duplicate_template": false,
+          "status": "human_reviewed",
+          "expect_linked_action": false
+        },
+        "predicted_factors": [],
+        "matched_cohort": true,
+        "threshold_correct": true,
+        "abstention_correct": true,
+        "conflict_suppressed": null,
+        "duplicate_safeguard": null,
+        "linked_action_correct": true,
+        "finding": {
+          "issue_id": "limited-support",
+          "affected_feedback_count": 3,
+          "status": "insufficient_evidence",
+          "factors": [],
+          "hypotheses": [],
+          "verification_actions": [
+            {
+              "hypothesis_id": null,
+              "factor_ids": [],
+              "supporting_record_ids": [],
+              "business_function": "Service Operations",
+              "requires_human_review": true,
+              "investigation_step": "Review the complaint cohort and seek independent records.",
+              "verification_indicator": "Number of cited incidents with corroborating operational evidence.",
+              "conditional_corrective_action": null
+            }
+          ],
+          "factor_coverage": {
+            "records": 0,
+            "share": 0.0
+          }
+        },
+        "prediction_failures": {}
+      },
+      {
+        "expected": {
+          "group_id": "symptoms-only",
+          "members": [
+            "gold-28",
+            "gold-31",
+            "gold-34"
+          ],
+          "expected_factors": [],
+          "contested": false,
+          "duplicate_template": false,
+          "status": "human_reviewed",
+          "expect_linked_action": false
+        },
+        "predicted_factors": [],
+        "matched_cohort": true,
+        "threshold_correct": true,
+        "abstention_correct": true,
+        "conflict_suppressed": null,
+        "duplicate_safeguard": null,
+        "linked_action_correct": true,
+        "finding": {
+          "issue_id": "symptoms-only",
+          "affected_feedback_count": 3,
+          "status": "insufficient_evidence",
+          "factors": [],
+          "hypotheses": [],
+          "verification_actions": [
+            {
+              "hypothesis_id": null,
+              "factor_ids": [],
+              "supporting_record_ids": [],
+              "business_function": "Service Operations",
+              "requires_human_review": true,
+              "investigation_step": "Review the complaint cohort and seek independent records.",
+              "verification_indicator": "Number of cited incidents with corroborating operational evidence.",
+              "conditional_corrective_action": null
+            }
+          ],
+          "factor_coverage": {
+            "records": 0,
+            "share": 0.0
+          }
+        },
+        "prediction_failures": {}
+      }
+    ],
+    "decisions": {
+      "threshold_correct": {
+        "value": 0.8,
+        "numerator": 4,
+        "denominator": 5,
+        "support": 5,
+        "reason": null
+      },
+      "abstention_correct": {
+        "value": 1.0,
+        "numerator": 4,
+        "denominator": 4,
+        "support": 4,
+        "reason": null
+      },
+      "conflict_suppressed": {
+        "value": 1.0,
+        "numerator": 1,
+        "denominator": 1,
+        "support": 1,
+        "reason": null
+      },
+      "duplicate_safeguard": {
+        "value": 1.0,
+        "numerator": 1,
+        "denominator": 1,
+        "support": 1,
+        "reason": null
+      },
+      "linked_action_correct": {
+        "value": 0.8,
+        "numerator": 4,
+        "denominator": 5,
+        "support": 5,
+        "reason": null
+      }
+    },
+    "unsupported_hypotheses": 0,
+    "supported_hypothesis_rate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "support": 0,
+      "reason": "no_applicable_observations"
+    },
+    "recommendation_traceability": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "support": 0,
+      "reason": "no_applicable_observations"
+    }
+  },
+  "cases": {
+    "records": {
+      "gold-01": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-02": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-03": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-04": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-05": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-06": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-07": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-08": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-09": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-10": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-11": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-12": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-13": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-14": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-15": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-16": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "negative",
+          "complaints": [
+            "scheduling"
+          ],
+          "pain_points": [
+            {
+              "label": "scheduling",
+              "start": 23,
+              "end": 48,
+              "quote": "appointment was cancelled"
+            }
+          ],
+          "factors": [
+            {
+              "label": "technician_unavailability",
+              "start": 12,
+              "end": 99,
+              "quote": "My evening appointment was cancelled because the assigned professional was unavailable.",
+              "attribution": "customer",
+              "assertion": "affirmed",
+              "affirmative_support": true
+            }
+          ],
+          "abstain": false
+        },
+        "predicted": {
+          "sentiment": "negative",
+          "complaints": [
+            "scheduling"
+          ],
+          "pain_points": [
+            {
+              "label": "scheduling",
+              "sentiment": "negative",
+              "start": 0,
+              "end": 99,
+              "quote": "[SYNTHETIC] My evening appointment was cancelled because the assigned professional was unavailable."
+            }
+          ],
+          "factors": [
+            {
+              "record_id": "f0a8d5b418da79ad10d9a7d09fcddd59cebdcb28966f4c172e63b4461df4801e",
+              "start": 0,
+              "end": 99,
+              "quote": "[SYNTHETIC] My evening appointment was cancelled because the assigned professional was unavailable.",
+              "attribution": "customer",
+              "assertion": "affirmed",
+              "issue_id": "e57bfa54ce5240bd",
+              "label": "technician_unavailability",
+              "affirmative_support": true
+            }
+          ]
+        }
+      },
+      "gold-17": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "negative",
+          "complaints": [
+            "scheduling"
+          ],
+          "pain_points": [
+            {
+              "label": "scheduling",
+              "start": 16,
+              "end": 35,
+              "quote": "delayed appointment"
+            }
+          ],
+          "factors": [
+            {
+              "label": "technician_unavailability",
+              "start": 12,
+              "end": 90,
+              "quote": "The delayed appointment cost me a morning because no technician was available.",
+              "attribution": "customer",
+              "assertion": "affirmed",
+              "affirmative_support": true
+            }
+          ],
+          "abstain": false
+        },
+        "predicted": {
+          "sentiment": "negative",
+          "complaints": [
+            "scheduling"
+          ],
+          "pain_points": [
+            {
+              "label": "scheduling",
+              "sentiment": "negative",
+              "start": 0,
+              "end": 90,
+              "quote": "[SYNTHETIC] The delayed appointment cost me a morning because no technician was available."
+            }
+          ],
+          "factors": [
+            {
+              "record_id": "3e840dd22d35939f224af26f75703df703e35f2eb3e48fcef8e344eb475c3881",
+              "start": 0,
+              "end": 90,
+              "quote": "[SYNTHETIC] The delayed appointment cost me a morning because no technician was available.",
+              "attribution": "customer",
+              "assertion": "affirmed",
+              "issue_id": "e57bfa54ce5240bd",
+              "label": "technician_unavailability",
+              "affirmative_support": true
+            }
+          ]
+        }
+      },
+      "gold-18": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "negative",
+          "complaints": [
+            "scheduling",
+            "booking"
+          ],
+          "pain_points": [
+            {
+              "label": "scheduling",
+              "start": 12,
+              "end": 48,
+              "quote": "The salon visit slipped to next week"
+            }
+          ],
+          "factors": [
+            {
+              "label": "technician_unavailability",
+              "start": 12,
+              "end": 90,
+              "quote": "The salon visit slipped to next week because the professional was unavailable.",
+              "attribution": "customer",
+              "assertion": "affirmed",
+              "affirmative_support": true
+            }
+          ],
+          "abstain": false
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-19": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "negative",
+          "complaints": [
+            "refund"
+          ],
+          "pain_points": [
+            {
+              "label": "refund",
+              "start": 12,
+              "end": 46,
+              "quote": "Refund request 12 was left pending"
+            }
+          ],
+          "factors": [
+            {
+              "label": "refund_processing_delay",
+              "start": 12,
+              "end": 87,
+              "quote": "Refund request 12 was left pending because the refund approval was pending.",
+              "attribution": "customer",
+              "assertion": "affirmed",
+              "affirmative_support": true
+            }
+          ],
+          "abstain": false
+        },
+        "predicted": {
+          "sentiment": "negative",
+          "complaints": [
+            "refund"
+          ],
+          "pain_points": [
+            {
+              "label": "refund",
+              "sentiment": "negative",
+              "start": 0,
+              "end": 87,
+              "quote": "[SYNTHETIC] Refund request 12 was left pending because the refund approval was pending."
+            }
+          ],
+          "factors": [
+            {
+              "record_id": "177be34e7d2aad10fb4b501c5ad43067f7e0ea6d6f655d3efec5e82ee421a61d",
+              "start": 0,
+              "end": 87,
+              "quote": "[SYNTHETIC] Refund request 12 was left pending because the refund approval was pending.",
+              "attribution": "customer",
+              "assertion": "affirmed",
+              "issue_id": "8d4cd00046843425",
+              "label": "refund_processing_delay",
+              "affirmative_support": true
+            }
+          ]
+        }
+      },
+      "gold-20": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "negative",
+          "complaints": [
+            "refund"
+          ],
+          "pain_points": [
+            {
+              "label": "refund",
+              "start": 12,
+              "end": 46,
+              "quote": "Refund request 13 was left pending"
+            }
+          ],
+          "factors": [
+            {
+              "label": "refund_processing_delay",
+              "start": 12,
+              "end": 87,
+              "quote": "Refund request 13 was left pending because the refund approval was pending.",
+              "attribution": "customer",
+              "assertion": "affirmed",
+              "affirmative_support": true
+            }
+          ],
+          "abstain": false
+        },
+        "predicted": {
+          "sentiment": "negative",
+          "complaints": [
+            "refund"
+          ],
+          "pain_points": [
+            {
+              "label": "refund",
+              "sentiment": "negative",
+              "start": 0,
+              "end": 87,
+              "quote": "[SYNTHETIC] Refund request 13 was left pending because the refund approval was pending."
+            }
+          ],
+          "factors": [
+            {
+              "record_id": "be8c7a0b853f5efe8cf0b11fa4b88300a6215f7601d388c97ea9f3502bc25a31",
+              "start": 0,
+              "end": 87,
+              "quote": "[SYNTHETIC] Refund request 13 was left pending because the refund approval was pending.",
+              "attribution": "customer",
+              "assertion": "affirmed",
+              "issue_id": "8d4cd00046843425",
+              "label": "refund_processing_delay",
+              "affirmative_support": true
+            }
+          ]
+        }
+      },
+      "gold-21": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "negative",
+          "complaints": [
+            "refund"
+          ],
+          "pain_points": [
+            {
+              "label": "refund",
+              "start": 12,
+              "end": 46,
+              "quote": "Refund request 14 was left pending"
+            }
+          ],
+          "factors": [
+            {
+              "label": "refund_processing_delay",
+              "start": 12,
+              "end": 87,
+              "quote": "Refund request 14 was left pending because the refund approval was pending.",
+              "attribution": "customer",
+              "assertion": "affirmed",
+              "affirmative_support": true
+            }
+          ],
+          "abstain": false
+        },
+        "predicted": {
+          "sentiment": "negative",
+          "complaints": [
+            "refund"
+          ],
+          "pain_points": [
+            {
+              "label": "refund",
+              "sentiment": "negative",
+              "start": 0,
+              "end": 87,
+              "quote": "[SYNTHETIC] Refund request 14 was left pending because the refund approval was pending."
+            }
+          ],
+          "factors": [
+            {
+              "record_id": "ad7f7f31eb6a15cca8a48572485683f7f0651858b3de4e7472de2aad3ce11ce5",
+              "start": 0,
+              "end": 87,
+              "quote": "[SYNTHETIC] Refund request 14 was left pending because the refund approval was pending.",
+              "attribution": "customer",
+              "assertion": "affirmed",
+              "issue_id": "8d4cd00046843425",
+              "label": "refund_processing_delay",
+              "affirmative_support": true
+            }
+          ]
+        }
+      },
+      "gold-22": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "negative",
+          "complaints": [
+            "quality"
+          ],
+          "pain_points": [
+            {
+              "label": "quality",
+              "start": 12,
+              "end": 39,
+              "quote": "The floor still looked poor"
+            }
+          ],
+          "factors": [
+            {
+              "label": "service_quality_problem",
+              "start": 12,
+              "end": 76,
+              "quote": "The floor still looked poor because the cleaning was incomplete.",
+              "attribution": "customer",
+              "assertion": "affirmed",
+              "affirmative_support": true
+            }
+          ],
+          "abstain": false
+        },
+        "predicted": {
+          "sentiment": "negative",
+          "complaints": [
+            "quality"
+          ],
+          "pain_points": [
+            {
+              "label": "quality",
+              "sentiment": "negative",
+              "start": 0,
+              "end": 76,
+              "quote": "[SYNTHETIC] The floor still looked poor because the cleaning was incomplete."
+            }
+          ],
+          "factors": []
+        }
+      },
+      "gold-23": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "negative",
+          "complaints": [
+            "quality"
+          ],
+          "pain_points": [
+            {
+              "label": "quality",
+              "start": 12,
+              "end": 36,
+              "quote": "The entrance looked poor"
+            }
+          ],
+          "factors": [
+            {
+              "label": "service_quality_problem",
+              "start": 12,
+              "end": 77,
+              "quote": "The entrance looked poor not because the cleaning was incomplete.",
+              "attribution": "customer",
+              "assertion": "negated",
+              "affirmative_support": false
+            }
+          ],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "negative",
+          "complaints": [
+            "quality"
+          ],
+          "pain_points": [
+            {
+              "label": "quality",
+              "sentiment": "negative",
+              "start": 0,
+              "end": 77,
+              "quote": "[SYNTHETIC] The entrance looked poor not because the cleaning was incomplete."
+            }
+          ],
+          "factors": []
+        }
+      },
+      "gold-24": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "negative",
+          "complaints": [
+            "quality"
+          ],
+          "pain_points": [
+            {
+              "label": "quality",
+              "start": 12,
+              "end": 44,
+              "quote": "The marks stayed after the visit"
+            }
+          ],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-25": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "negative",
+          "complaints": [
+            "scheduling"
+          ],
+          "pain_points": [
+            {
+              "label": "scheduling",
+              "start": 12,
+              "end": 39,
+              "quote": "The appointment was delayed"
+            }
+          ],
+          "factors": [
+            {
+              "label": "scheduling_conflict",
+              "start": 12,
+              "end": 88,
+              "quote": "The appointment was delayed because dispatch said that the slots overlapped.",
+              "attribution": "another_party",
+              "assertion": "affirmed",
+              "affirmative_support": false
+            }
+          ],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "negative",
+          "complaints": [
+            "scheduling"
+          ],
+          "pain_points": [
+            {
+              "label": "scheduling",
+              "sentiment": "negative",
+              "start": 0,
+              "end": 88,
+              "quote": "[SYNTHETIC] The appointment was delayed because dispatch said that the slots overlapped."
+            }
+          ],
+          "factors": []
+        }
+      },
+      "gold-26": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "negative",
+          "complaints": [
+            "scheduling"
+          ],
+          "pain_points": [
+            {
+              "label": "scheduling",
+              "start": 12,
+              "end": 50,
+              "quote": "The missed appointment disrupted lunch"
+            }
+          ],
+          "factors": [
+            {
+              "label": "scheduling_conflict",
+              "start": 12,
+              "end": 80,
+              "quote": "The missed appointment disrupted lunch because the slots overlapped.",
+              "attribution": "customer",
+              "assertion": "affirmed",
+              "affirmative_support": true
+            }
+          ],
+          "abstain": false
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-27": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "negative",
+          "complaints": [
+            "support"
+          ],
+          "pain_points": [
+            {
+              "label": "support",
+              "start": 12,
+              "end": 37,
+              "quote": "The ticket was unanswered"
+            }
+          ],
+          "factors": [
+            {
+              "label": "support_escalation_failure",
+              "start": 12,
+              "end": 82,
+              "quote": "The ticket was unanswered because support did not escalate the ticket.",
+              "attribution": "customer",
+              "assertion": "affirmed",
+              "affirmative_support": true
+            }
+          ],
+          "abstain": false
+        },
+        "predicted": {
+          "sentiment": "negative",
+          "complaints": [
+            "support"
+          ],
+          "pain_points": [
+            {
+              "label": "support",
+              "sentiment": "negative",
+              "start": 0,
+              "end": 82,
+              "quote": "[SYNTHETIC] The ticket was unanswered because support did not escalate the ticket."
+            }
+          ],
+          "factors": []
+        }
+      },
+      "gold-28": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "negative",
+          "complaints": [
+            "support"
+          ],
+          "pain_points": [
+            {
+              "label": "support",
+              "start": 12,
+              "end": 56,
+              "quote": "The chat closed on me before anyone answered"
+            }
+          ],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-29": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "negative",
+          "complaints": [
+            "pricing"
+          ],
+          "pain_points": [
+            {
+              "label": "pricing",
+              "start": 12,
+              "end": 38,
+              "quote": "The extra fee surprised me"
+            }
+          ],
+          "factors": [
+            {
+              "label": "pricing_discrepancy",
+              "start": 12,
+              "end": 83,
+              "quote": "The extra fee surprised me because the invoice did not match the quote.",
+              "attribution": "customer",
+              "assertion": "affirmed",
+              "affirmative_support": true
+            }
+          ],
+          "abstain": false
+        },
+        "predicted": {
+          "sentiment": "neutral",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-30": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "negative",
+          "complaints": [
+            "booking"
+          ],
+          "pain_points": [
+            {
+              "label": "booking",
+              "start": 12,
+              "end": 27,
+              "quote": "Checkout failed"
+            }
+          ],
+          "factors": [
+            {
+              "label": "booking_app_failure",
+              "start": 12,
+              "end": 59,
+              "quote": "Checkout failed because the booking app failed.",
+              "attribution": "customer",
+              "assertion": "affirmed",
+              "affirmative_support": true
+            }
+          ],
+          "abstain": false
+        },
+        "predicted": {
+          "sentiment": "negative",
+          "complaints": [
+            "booking"
+          ],
+          "pain_points": [
+            {
+              "label": "booking",
+              "sentiment": "negative",
+              "start": 0,
+              "end": 59,
+              "quote": "[SYNTHETIC] Checkout failed because the booking app failed."
+            }
+          ],
+          "factors": []
+        }
+      },
+      "gold-31": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "negative",
+          "complaints": [
+            "booking"
+          ],
+          "pain_points": [
+            {
+              "label": "booking",
+              "start": 30,
+              "end": 52,
+              "quote": "erased my choice twice"
+            }
+          ],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-32": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "negative",
+          "complaints": [
+            "conduct"
+          ],
+          "pain_points": [
+            {
+              "label": "conduct",
+              "start": 12,
+              "end": 45,
+              "quote": "The worker laughed at my question"
+            }
+          ],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "neutral",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-33": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "negative",
+          "complaints": [
+            "conduct"
+          ],
+          "pain_points": [
+            {
+              "label": "conduct",
+              "start": 12,
+              "end": 42,
+              "quote": "The professional shouted at me"
+            }
+          ],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "neutral",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-34": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "negative",
+          "complaints": [
+            "pricing"
+          ],
+          "pain_points": [
+            {
+              "label": "pricing",
+              "start": 12,
+              "end": 69,
+              "quote": "The fee shown after checkout was higher than the estimate"
+            }
+          ],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-35": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "negative",
+          "complaints": [
+            "scheduling"
+          ],
+          "pain_points": [
+            {
+              "label": "scheduling",
+              "start": 12,
+              "end": 39,
+              "quote": "The appointment was delayed"
+            }
+          ],
+          "factors": [
+            {
+              "label": "communication_failure",
+              "start": 12,
+              "end": 78,
+              "quote": "The appointment was delayed because maybe the notification failed.",
+              "attribution": "customer",
+              "assertion": "speculative",
+              "affirmative_support": false
+            }
+          ],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "negative",
+          "complaints": [
+            "scheduling"
+          ],
+          "pain_points": [
+            {
+              "label": "scheduling",
+              "sentiment": "negative",
+              "start": 0,
+              "end": 78,
+              "quote": "[SYNTHETIC] The appointment was delayed because maybe the notification failed."
+            }
+          ],
+          "factors": [
+            {
+              "record_id": "dbecc039edfe4d2ebc2c269b3b2e7c09f447f8c21b5de9df36a9d6b76f262fbf",
+              "start": 0,
+              "end": 78,
+              "quote": "[SYNTHETIC] The appointment was delayed because maybe the notification failed.",
+              "attribution": "customer",
+              "assertion": "speculative",
+              "issue_id": "e57bfa54ce5240bd",
+              "label": "communication_failure",
+              "affirmative_support": false
+            }
+          ]
+        }
+      },
+      "gold-36": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "neutral",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-37": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "neutral",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "neutral",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-38": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "neutral",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-39": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "neutral",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-40": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "neutral",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-41": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "neutral",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-42": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "neutral",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-43": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "neutral",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-44": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "neutral",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-45": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "neutral",
+          "complaints": [],
+          "pain_points": [],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "unknown",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-46": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "mixed",
+          "complaints": [
+            "scheduling"
+          ],
+          "pain_points": [
+            {
+              "label": "scheduling",
+              "start": 37,
+              "end": 60,
+              "quote": "My appointment was late"
+            }
+          ],
+          "factors": [
+            {
+              "label": "communication_failure",
+              "start": 37,
+              "end": 99,
+              "quote": "My appointment was late because the confirmation was not sent.",
+              "attribution": "customer",
+              "assertion": "affirmed",
+              "affirmative_support": true
+            }
+          ],
+          "abstain": false
+        },
+        "predicted": {
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-47": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "mixed",
+          "complaints": [
+            "pricing",
+            "support"
+          ],
+          "pain_points": [
+            {
+              "label": "pricing",
+              "start": 36,
+              "end": 77,
+              "quote": "The invoice added a fee I never agreed to"
+            },
+            {
+              "label": "support",
+              "start": 79,
+              "end": 127,
+              "quote": "The help desk closed my appeal without an answer"
+            }
+          ],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "neutral",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-48": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "mixed",
+          "complaints": [
+            "booking"
+          ],
+          "pain_points": [
+            {
+              "label": "booking",
+              "start": 38,
+              "end": 53,
+              "quote": "Checkout failed"
+            }
+          ],
+          "factors": [
+            {
+              "label": "booking_app_failure",
+              "start": 38,
+              "end": 106,
+              "quote": "Checkout failed because the app crashed and the notification failed.",
+              "attribution": "customer",
+              "assertion": "affirmed",
+              "affirmative_support": true
+            },
+            {
+              "label": "communication_failure",
+              "start": 38,
+              "end": 106,
+              "quote": "Checkout failed because the app crashed and the notification failed.",
+              "attribution": "customer",
+              "assertion": "affirmed",
+              "affirmative_support": true
+            }
+          ],
+          "abstain": false
+        },
+        "predicted": {
+          "sentiment": "negative",
+          "complaints": [
+            "booking"
+          ],
+          "pain_points": [
+            {
+              "label": "booking",
+              "sentiment": "negative",
+              "start": 37,
+              "end": 106,
+              "quote": " Checkout failed because the app crashed and the notification failed."
+            }
+          ],
+          "factors": []
+        }
+      },
+      "gold-49": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "mixed",
+          "complaints": [
+            "conduct"
+          ],
+          "pain_points": [
+            {
+              "label": "conduct",
+              "start": 42,
+              "end": 71,
+              "quote": "The worker mocked my question"
+            }
+          ],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      },
+      "gold-50": {
+        "expected": {
+          "status": "human_reviewed",
+          "sentiment": "mixed",
+          "complaints": [
+            "quality"
+          ],
+          "pain_points": [
+            {
+              "label": "quality",
+              "start": 37,
+              "end": 70,
+              "quote": "The bathroom floor remained grimy"
+            }
+          ],
+          "factors": [],
+          "abstain": true
+        },
+        "predicted": {
+          "sentiment": "positive",
+          "complaints": [],
+          "pain_points": [],
+          "factors": []
+        }
+      }
+    },
+    "queries": [
+      {
+        "expected": {
+          "query_id": "q-01",
+          "query": "appointments pushed back",
+          "complaints_only": true,
+          "relevant_ids": [
+            "gold-16",
+            "gold-17",
+            "gold-18",
+            "gold-25",
+            "gold-26",
+            "gold-35",
+            "gold-46"
+          ],
+          "status": "human_reviewed"
+        },
+        "predicted": [],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 5,
+            "support": 7,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 7,
+            "support": 7,
+            "reason": null
+          },
+          "reciprocal_rank": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "correct_empty": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "attainable_ceiling": {
+            "value": 1.0,
+            "numerator": 5,
+            "denominator": 5,
+            "support": 5,
+            "reason": null
+          },
+          "methods": {}
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-02",
+          "query": "staffing gap at appointment",
+          "complaints_only": true,
+          "relevant_ids": [
+            "gold-16",
+            "gold-17",
+            "gold-18"
+          ],
+          "status": "human_reviewed"
+        },
+        "predicted": [
+          {
+            "record_id": "f0a8d5b418da79ad10d9a7d09fcddd59cebdcb28966f4c172e63b4461df4801e",
+            "quote": "[SYNTHETIC] My evening appointment was cancelled because the assigned professional was unavailable.",
+            "similarity": 0.8756289105424703,
+            "method": "semantic",
+            "external_id": "gold-16"
+          },
+          {
+            "record_id": "dbecc039edfe4d2ebc2c269b3b2e7c09f447f8c21b5de9df36a9d6b76f262fbf",
+            "quote": "[SYNTHETIC] The appointment was delayed because maybe the notification failed.",
+            "similarity": 0.8607116946087198,
+            "method": "semantic",
+            "external_id": "gold-35"
+          },
+          {
+            "record_id": "d2ed71c88608e4aab1016b2237034c3707a94dc56ee3bda6aea9467b50a6b4f4",
+            "quote": "[SYNTHETIC] The appointment was delayed because dispatch said that the slots overlapped.",
+            "similarity": 0.8593409199882132,
+            "method": "semantic",
+            "external_id": "gold-25"
+          },
+          {
+            "record_id": "3e840dd22d35939f224af26f75703df703e35f2eb3e48fcef8e344eb475c3881",
+            "quote": "[SYNTHETIC] The delayed appointment cost me a morning because no technician was available.",
+            "similarity": 0.7935502704183607,
+            "method": "semantic",
+            "external_id": "gold-17"
+          }
+        ],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": 0.4,
+            "numerator": 2,
+            "denominator": 5,
+            "support": 3,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.6666666666666666,
+            "numerator": 2,
+            "denominator": 3,
+            "support": 3,
+            "reason": null
+          },
+          "reciprocal_rank": {
+            "value": 1.0,
+            "numerator": 1.0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "correct_empty": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "attainable_ceiling": {
+            "value": 0.6,
+            "numerator": 3,
+            "denominator": 5,
+            "support": 5,
+            "reason": null
+          },
+          "methods": {
+            "semantic": 4
+          }
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-03",
+          "query": "appointment no longer on schedule",
+          "complaints_only": true,
+          "relevant_ids": [
+            "gold-16",
+            "gold-17",
+            "gold-18",
+            "gold-25",
+            "gold-26",
+            "gold-35",
+            "gold-46"
+          ],
+          "status": "human_reviewed"
+        },
+        "predicted": [
+          {
+            "record_id": "3e840dd22d35939f224af26f75703df703e35f2eb3e48fcef8e344eb475c3881",
+            "quote": "[SYNTHETIC] The delayed appointment cost me a morning because no technician was available.",
+            "similarity": 0.9389195856993072,
+            "method": "semantic",
+            "external_id": "gold-17"
+          },
+          {
+            "record_id": "dbecc039edfe4d2ebc2c269b3b2e7c09f447f8c21b5de9df36a9d6b76f262fbf",
+            "quote": "[SYNTHETIC] The appointment was delayed because maybe the notification failed.",
+            "similarity": 0.9376033329861836,
+            "method": "semantic",
+            "external_id": "gold-35"
+          },
+          {
+            "record_id": "d2ed71c88608e4aab1016b2237034c3707a94dc56ee3bda6aea9467b50a6b4f4",
+            "quote": "[SYNTHETIC] The appointment was delayed because dispatch said that the slots overlapped.",
+            "similarity": 0.9364162073419618,
+            "method": "semantic",
+            "external_id": "gold-25"
+          },
+          {
+            "record_id": "f0a8d5b418da79ad10d9a7d09fcddd59cebdcb28966f4c172e63b4461df4801e",
+            "quote": "[SYNTHETIC] My evening appointment was cancelled because the assigned professional was unavailable.",
+            "similarity": 0.9184491282735221,
+            "method": "semantic",
+            "external_id": "gold-16"
+          }
+        ],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": 0.8,
+            "numerator": 4,
+            "denominator": 5,
+            "support": 7,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.5714285714285714,
+            "numerator": 4,
+            "denominator": 7,
+            "support": 7,
+            "reason": null
+          },
+          "reciprocal_rank": {
+            "value": 1.0,
+            "numerator": 1.0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "correct_empty": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "attainable_ceiling": {
+            "value": 1.0,
+            "numerator": 5,
+            "denominator": 5,
+            "support": 5,
+            "reason": null
+          },
+          "methods": {
+            "semantic": 4
+          }
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-04",
+          "query": "card reversal taking too long",
+          "complaints_only": true,
+          "relevant_ids": [
+            "gold-19",
+            "gold-20",
+            "gold-21"
+          ],
+          "status": "human_reviewed"
+        },
+        "predicted": [],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 5,
+            "support": 3,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 3,
+            "support": 3,
+            "reason": null
+          },
+          "reciprocal_rank": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "correct_empty": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "attainable_ceiling": {
+            "value": 0.6,
+            "numerator": 3,
+            "denominator": 5,
+            "support": 5,
+            "reason": null
+          },
+          "methods": {}
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-05",
+          "query": "refund",
+          "complaints_only": false,
+          "relevant_ids": [
+            "gold-09",
+            "gold-19",
+            "gold-20",
+            "gold-21"
+          ],
+          "status": "human_reviewed"
+        },
+        "predicted": [
+          {
+            "record_id": "177be34e7d2aad10fb4b501c5ad43067f7e0ea6d6f655d3efec5e82ee421a61d",
+            "quote": "[SYNTHETIC] Refund request 12 was left pending because the refund approval was pending.",
+            "similarity": 0.7830613647354037,
+            "method": "semantic",
+            "external_id": "gold-19"
+          },
+          {
+            "record_id": "ad7f7f31eb6a15cca8a48572485683f7f0651858b3de4e7472de2aad3ce11ce5",
+            "quote": "[SYNTHETIC] Refund request 14 was left pending because the refund approval was pending.",
+            "similarity": 0.7830613647354037,
+            "method": "semantic",
+            "external_id": "gold-21"
+          },
+          {
+            "record_id": "be8c7a0b853f5efe8cf0b11fa4b88300a6215f7601d388c97ea9f3502bc25a31",
+            "quote": "[SYNTHETIC] Refund request 13 was left pending because the refund approval was pending.",
+            "similarity": 0.7830613647354037,
+            "method": "semantic",
+            "external_id": "gold-20"
+          },
+          {
+            "record_id": "b1bcca5a475f00821793e7136351df9fdc9beac2c79d207e95fbee6da38f6ca4",
+            "quote": "[SYNTHETIC] The missed appointment disrupted lunch because the slots overlapped.",
+            "similarity": 0.7040175079666448,
+            "method": "semantic",
+            "external_id": "gold-26"
+          },
+          {
+            "record_id": "12784441d503ae6ec1c4c175a1829802cc47793e0d77dcd141abddac14d5ccd5",
+            "quote": "[SYNTHETIC] I have two bathrooms on the booking form.",
+            "similarity": 0.6743850932827213,
+            "method": "semantic",
+            "external_id": "gold-38"
+          },
+          {
+            "record_id": "35f3da6ca7e70854ec54a799369ca44ff0f6218a4e4449e7ebd1ca8d91a009cd",
+            "quote": "[SYNTHETIC] The time slot suited me. The bathroom floor remained grimy.",
+            "similarity": 0.6743850932827213,
+            "method": "semantic",
+            "external_id": "gold-50"
+          },
+          {
+            "record_id": "4c0d6d919015efd56a1570b935422c791bb27d490fb4a93778e018ebeb9043d7",
+            "quote": "[SYNTHETIC] Loved being able to move the appointment to my lunch break.",
+            "similarity": 0.6743850932827213,
+            "method": "semantic",
+            "external_id": "gold-12"
+          },
+          {
+            "record_id": "b4424eec4c1c5d1a9acd84676e53421b60dca14bbeb7f51f0c926584f84fb909",
+            "quote": "[SYNTHETIC] The scheduled slot in my account reads Tuesday at noon.",
+            "similarity": 0.6743850932827213,
+            "method": "semantic",
+            "external_id": "gold-37"
+          }
+        ],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": 0.6,
+            "numerator": 3,
+            "denominator": 5,
+            "support": 4,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.75,
+            "numerator": 3,
+            "denominator": 4,
+            "support": 4,
+            "reason": null
+          },
+          "reciprocal_rank": {
+            "value": 1.0,
+            "numerator": 1.0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "correct_empty": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "attainable_ceiling": {
+            "value": 0.8,
+            "numerator": 4,
+            "denominator": 5,
+            "support": 5,
+            "reason": null
+          },
+          "methods": {
+            "semantic": 8
+          }
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-06",
+          "query": "fee higher than estimate",
+          "complaints_only": true,
+          "relevant_ids": [
+            "gold-29",
+            "gold-34",
+            "gold-47"
+          ],
+          "status": "human_reviewed"
+        },
+        "predicted": [],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 5,
+            "support": 3,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 3,
+            "support": 3,
+            "reason": null
+          },
+          "reciprocal_rank": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "correct_empty": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "attainable_ceiling": {
+            "value": 0.6,
+            "numerator": 3,
+            "denominator": 5,
+            "support": 5,
+            "reason": null
+          },
+          "methods": {}
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-07",
+          "query": "unexpected added charge",
+          "complaints_only": true,
+          "relevant_ids": [
+            "gold-29",
+            "gold-34",
+            "gold-47"
+          ],
+          "status": "human_reviewed"
+        },
+        "predicted": [],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 5,
+            "support": 3,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 3,
+            "support": 3,
+            "reason": null
+          },
+          "reciprocal_rank": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "correct_empty": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "attainable_ceiling": {
+            "value": 0.6,
+            "numerator": 3,
+            "denominator": 5,
+            "support": 5,
+            "reason": null
+          },
+          "methods": {}
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-08",
+          "query": "dismissive professional",
+          "complaints_only": true,
+          "relevant_ids": [
+            "gold-32",
+            "gold-33",
+            "gold-49"
+          ],
+          "status": "human_reviewed"
+        },
+        "predicted": [],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 5,
+            "support": 3,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 3,
+            "support": 3,
+            "reason": null
+          },
+          "reciprocal_rank": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "correct_empty": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "attainable_ceiling": {
+            "value": 0.6,
+            "numerator": 3,
+            "denominator": 5,
+            "support": 5,
+            "reason": null
+          },
+          "methods": {}
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-09",
+          "query": "dirt remained after cleaning",
+          "complaints_only": true,
+          "relevant_ids": [
+            "gold-22",
+            "gold-23",
+            "gold-24",
+            "gold-50"
+          ],
+          "status": "human_reviewed"
+        },
+        "predicted": [
+          {
+            "record_id": "3b043999f28bb402a20faad385136d0150ffd2a5d1bedefe47510cf206892466",
+            "quote": "[SYNTHETIC] The entrance looked poor not because the cleaning was incomplete.",
+            "similarity": 0.8624754303498888,
+            "method": "semantic",
+            "external_id": "gold-23"
+          },
+          {
+            "record_id": "c72f9e755142184467ebf5c9ae4ac28f9d6fc6f537876327950b62364866f000",
+            "quote": "[SYNTHETIC] The floor still looked poor because the cleaning was incomplete.",
+            "similarity": 0.8593409199882132,
+            "method": "semantic",
+            "external_id": "gold-22"
+          }
+        ],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": 0.4,
+            "numerator": 2,
+            "denominator": 5,
+            "support": 4,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.5,
+            "numerator": 2,
+            "denominator": 4,
+            "support": 4,
+            "reason": null
+          },
+          "reciprocal_rank": {
+            "value": 1.0,
+            "numerator": 1.0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "correct_empty": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "attainable_ceiling": {
+            "value": 0.8,
+            "numerator": 4,
+            "denominator": 5,
+            "support": 5,
+            "reason": null
+          },
+          "methods": {
+            "semantic": 2
+          }
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-10",
+          "query": "booking flow malfunction",
+          "complaints_only": true,
+          "relevant_ids": [
+            "gold-30",
+            "gold-31",
+            "gold-48"
+          ],
+          "status": "human_reviewed"
+        },
+        "predicted": [
+          {
+            "record_id": "b8d63577cb817b5e927be4651d2a54d3320aa14789a9e3d58ac0f514296cb87e",
+            "quote": "[SYNTHETIC] Checkout failed because the booking app failed.",
+            "similarity": 0.777958516343156,
+            "method": "semantic",
+            "external_id": "gold-30"
+          },
+          {
+            "record_id": "f955cc14bce0674b92b4c9daa3c9f7221788546040c328230a8d1165e095f0d5",
+            "quote": "[SYNTHETIC] The worker was patient \ud83d\ude42. Checkout failed because the app crashed and the notification failed.",
+            "similarity": 0.760685034005881,
+            "method": "semantic",
+            "external_id": "gold-48"
+          },
+          {
+            "record_id": "f0a8d5b418da79ad10d9a7d09fcddd59cebdcb28966f4c172e63b4461df4801e",
+            "quote": "[SYNTHETIC] My evening appointment was cancelled because the assigned professional was unavailable.",
+            "similarity": 0.5691914684389916,
+            "method": "semantic",
+            "external_id": "gold-16"
+          }
+        ],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": 0.4,
+            "numerator": 2,
+            "denominator": 5,
+            "support": 3,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.6666666666666666,
+            "numerator": 2,
+            "denominator": 3,
+            "support": 3,
+            "reason": null
+          },
+          "reciprocal_rank": {
+            "value": 1.0,
+            "numerator": 1.0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "correct_empty": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "attainable_ceiling": {
+            "value": 0.6,
+            "numerator": 3,
+            "denominator": 5,
+            "support": 5,
+            "reason": null
+          },
+          "methods": {
+            "semantic": 3
+          }
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-11",
+          "query": "support ticket went nowhere",
+          "complaints_only": true,
+          "relevant_ids": [
+            "gold-27",
+            "gold-28",
+            "gold-47"
+          ],
+          "status": "human_reviewed"
+        },
+        "predicted": [
+          {
+            "record_id": "3e83434da21e5ff4e934da1c3bf932067c9d510a91c2c7b9c6b16d4fe8d6c7b4",
+            "quote": "[SYNTHETIC] The ticket was unanswered because support did not escalate the ticket.",
+            "similarity": 0.9353746194700008,
+            "method": "semantic",
+            "external_id": "gold-27"
+          }
+        ],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": 0.2,
+            "numerator": 1,
+            "denominator": 5,
+            "support": 3,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.3333333333333333,
+            "numerator": 1,
+            "denominator": 3,
+            "support": 3,
+            "reason": null
+          },
+          "reciprocal_rank": {
+            "value": 1.0,
+            "numerator": 1.0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "correct_empty": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "attainable_ceiling": {
+            "value": 0.6,
+            "numerator": 3,
+            "denominator": 5,
+            "support": 5,
+            "reason": null
+          },
+          "methods": {
+            "semantic": 1
+          }
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-12",
+          "query": "missing confirmation notice",
+          "complaints_only": true,
+          "relevant_ids": [
+            "gold-35",
+            "gold-46",
+            "gold-48"
+          ],
+          "status": "human_reviewed"
+        },
+        "predicted": [],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 5,
+            "support": 3,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 3,
+            "support": 3,
+            "reason": null
+          },
+          "reciprocal_rank": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "correct_empty": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "attainable_ceiling": {
+            "value": 0.6,
+            "numerator": 3,
+            "denominator": 5,
+            "support": 5,
+            "reason": null
+          },
+          "methods": {}
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-13",
+          "query": "two bookings competing for the same time",
+          "complaints_only": true,
+          "relevant_ids": [
+            "gold-25",
+            "gold-26"
+          ],
+          "status": "human_reviewed"
+        },
+        "predicted": [],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 5,
+            "support": 2,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 2,
+            "support": 2,
+            "reason": null
+          },
+          "reciprocal_rank": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "correct_empty": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "attainable_ceiling": {
+            "value": 0.4,
+            "numerator": 2,
+            "denominator": 5,
+            "support": 5,
+            "reason": null
+          },
+          "methods": {}
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-14",
+          "query": "patience and care from the worker",
+          "complaints_only": false,
+          "relevant_ids": [
+            "gold-04",
+            "gold-48"
+          ],
+          "status": "human_reviewed"
+        },
+        "predicted": [],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 5,
+            "support": 2,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 2,
+            "support": 2,
+            "reason": null
+          },
+          "reciprocal_rank": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "correct_empty": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "attainable_ceiling": {
+            "value": 0.4,
+            "numerator": 2,
+            "denominator": 5,
+            "support": 5,
+            "reason": null
+          },
+          "methods": {}
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-15",
+          "query": "feedback on cleaning outcomes",
+          "complaints_only": false,
+          "relevant_ids": [
+            "gold-03",
+            "gold-22",
+            "gold-23",
+            "gold-24",
+            "gold-46",
+            "gold-49",
+            "gold-50"
+          ],
+          "status": "human_reviewed"
+        },
+        "predicted": [
+          {
+            "record_id": "3b043999f28bb402a20faad385136d0150ffd2a5d1bedefe47510cf206892466",
+            "quote": "[SYNTHETIC] The entrance looked poor not because the cleaning was incomplete.",
+            "similarity": 0.8624754303498888,
+            "method": "semantic",
+            "external_id": "gold-23"
+          },
+          {
+            "record_id": "c72f9e755142184467ebf5c9ae4ac28f9d6fc6f537876327950b62364866f000",
+            "quote": "[SYNTHETIC] The floor still looked poor because the cleaning was incomplete.",
+            "similarity": 0.8593409199882132,
+            "method": "semantic",
+            "external_id": "gold-22"
+          },
+          {
+            "record_id": "cd4364b3bf74266e9eb21b5437ce779527d9e50de15e34dcc4f5cdd1812bac73",
+            "quote": "[SYNTHETIC] The salon visit slipped to next week because the professional was unavailable.",
+            "similarity": 0.7015785261131615,
+            "method": "semantic",
+            "external_id": "gold-18"
+          },
+          {
+            "record_id": "12784441d503ae6ec1c4c175a1829802cc47793e0d77dcd141abddac14d5ccd5",
+            "quote": "[SYNTHETIC] I have two bathrooms on the booking form.",
+            "similarity": 0.681335733156984,
+            "method": "semantic",
+            "external_id": "gold-38"
+          },
+          {
+            "record_id": "4c0d6d919015efd56a1570b935422c791bb27d490fb4a93778e018ebeb9043d7",
+            "quote": "[SYNTHETIC] Loved being able to move the appointment to my lunch break.",
+            "similarity": 0.681335733156984,
+            "method": "semantic",
+            "external_id": "gold-12"
+          },
+          {
+            "record_id": "b1bcca5a475f00821793e7136351df9fdc9beac2c79d207e95fbee6da38f6ca4",
+            "quote": "[SYNTHETIC] The missed appointment disrupted lunch because the slots overlapped.",
+            "similarity": 0.681335733156984,
+            "method": "semantic",
+            "external_id": "gold-26"
+          },
+          {
+            "record_id": "b4424eec4c1c5d1a9acd84676e53421b60dca14bbeb7f51f0c926584f84fb909",
+            "quote": "[SYNTHETIC] The scheduled slot in my account reads Tuesday at noon.",
+            "similarity": 0.681335733156984,
+            "method": "semantic",
+            "external_id": "gold-37"
+          },
+          {
+            "record_id": "dd7a9eb83f5feb7e6743cd01dd3ef656567e47e3ea63413234927cdcb78351c1",
+            "quote": "[SYNTHETIC] The time slot fit around school pickup perfectly.",
+            "similarity": 0.681335733156984,
+            "method": "semantic",
+            "external_id": "gold-06"
+          }
+        ],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": 0.4,
+            "numerator": 2,
+            "denominator": 5,
+            "support": 7,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.2857142857142857,
+            "numerator": 2,
+            "denominator": 7,
+            "support": 7,
+            "reason": null
+          },
+          "reciprocal_rank": {
+            "value": 1.0,
+            "numerator": 1.0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "correct_empty": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "attainable_ceiling": {
+            "value": 1.0,
+            "numerator": 5,
+            "denominator": 5,
+            "support": 5,
+            "reason": null
+          },
+          "methods": {
+            "semantic": 8
+          }
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-16",
+          "query": "technician",
+          "complaints_only": false,
+          "relevant_ids": [
+            "gold-13",
+            "gold-16",
+            "gold-17",
+            "gold-18"
+          ],
+          "status": "human_reviewed"
+        },
+        "predicted": [
+          {
+            "record_id": "3e840dd22d35939f224af26f75703df703e35f2eb3e48fcef8e344eb475c3881",
+            "quote": "[SYNTHETIC] The delayed appointment cost me a morning because no technician was available.",
+            "method": "exact_word",
+            "external_id": "gold-17"
+          },
+          {
+            "record_id": "6c4fd3bebf0a887096afdf854c4b93ef3b6360d3a30b409fc4a6fdbc895ccecd",
+            "quote": "[SYNTHETIC] The technician recovered an appliance I thought I would need to replace.",
+            "method": "exact_word",
+            "external_id": "gold-13"
+          }
+        ],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": 0.4,
+            "numerator": 2,
+            "denominator": 5,
+            "support": 4,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.5,
+            "numerator": 2,
+            "denominator": 4,
+            "support": 4,
+            "reason": null
+          },
+          "reciprocal_rank": {
+            "value": 1.0,
+            "numerator": 1.0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "correct_empty": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "attainable_ceiling": {
+            "value": 0.8,
+            "numerator": 4,
+            "denominator": 5,
+            "support": 5,
+            "reason": null
+          },
+          "methods": {
+            "exact_word": 2
+          }
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-17",
+          "query": "stars for a quote that was honored",
+          "complaints_only": false,
+          "relevant_ids": [
+            "gold-08"
+          ],
+          "status": "human_reviewed"
+        },
+        "predicted": [],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 5,
+            "support": 1,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "reciprocal_rank": {
+            "value": 0.0,
+            "numerator": 0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "correct_empty": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "attainable_ceiling": {
+            "value": 0.2,
+            "numerator": 1,
+            "denominator": 5,
+            "support": 5,
+            "reason": null
+          },
+          "methods": {}
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-18",
+          "query": "chat support experience",
+          "complaints_only": false,
+          "relevant_ids": [
+            "gold-10",
+            "gold-27",
+            "gold-28",
+            "gold-47"
+          ],
+          "status": "human_reviewed"
+        },
+        "predicted": [
+          {
+            "record_id": "3e83434da21e5ff4e934da1c3bf932067c9d510a91c2c7b9c6b16d4fe8d6c7b4",
+            "quote": "[SYNTHETIC] The ticket was unanswered because support did not escalate the ticket.",
+            "similarity": 0.9138730132804349,
+            "method": "semantic",
+            "external_id": "gold-27"
+          },
+          {
+            "record_id": "5643c434f13efe5acd8f83f5292203a8c355d89443084f094ac0726a5329a3a9",
+            "quote": "[SYNTHETIC] The chat closed on me before anyone answered.",
+            "similarity": 0.8645087004536623,
+            "method": "semantic",
+            "external_id": "gold-28"
+          },
+          {
+            "record_id": "4ad9bd70788c14eb5efc3acc7cb4b193dbfca9483e454d16521592ee744351bb",
+            "quote": "[SYNTHETIC] The chat representative solved my issue in one message.",
+            "similarity": 0.8603556271164374,
+            "method": "semantic",
+            "external_id": "gold-10"
+          }
+        ],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": 0.6,
+            "numerator": 3,
+            "denominator": 5,
+            "support": 4,
+            "reason": null
+          },
+          "recall": {
+            "value": 0.75,
+            "numerator": 3,
+            "denominator": 4,
+            "support": 4,
+            "reason": null
+          },
+          "reciprocal_rank": {
+            "value": 1.0,
+            "numerator": 1.0,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "correct_empty": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "attainable_ceiling": {
+            "value": 0.8,
+            "numerator": 4,
+            "denominator": 5,
+            "support": 5,
+            "reason": null
+          },
+          "methods": {
+            "semantic": 3
+          }
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-19",
+          "query": "submarine engine",
+          "complaints_only": true,
+          "relevant_ids": [],
+          "status": "human_reviewed"
+        },
+        "predicted": [],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "reciprocal_rank": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "correct_empty": {
+            "value": 1.0,
+            "numerator": 1,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "attainable_ceiling": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "methods": {}
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-20",
+          "query": "warranty on lunar modules",
+          "complaints_only": false,
+          "relevant_ids": [],
+          "status": "human_reviewed"
+        },
+        "predicted": [],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "reciprocal_rank": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "correct_empty": {
+            "value": 1.0,
+            "numerator": 1,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "attainable_ceiling": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "methods": {}
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-21",
+          "query": "purple zebras",
+          "complaints_only": true,
+          "relevant_ids": [],
+          "status": "human_reviewed"
+        },
+        "predicted": [],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "reciprocal_rank": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "correct_empty": {
+            "value": 1.0,
+            "numerator": 1,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "attainable_ceiling": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "methods": {}
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-22",
+          "query": "praise for clear explanations",
+          "complaints_only": true,
+          "relevant_ids": [],
+          "status": "human_reviewed"
+        },
+        "predicted": [],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "reciprocal_rank": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "correct_empty": {
+            "value": 1.0,
+            "numerator": 1,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "attainable_ceiling": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "methods": {}
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-23",
+          "query": "lost pet retrieval",
+          "complaints_only": false,
+          "relevant_ids": [],
+          "status": "human_reviewed"
+        },
+        "predicted": [],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "reciprocal_rank": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "correct_empty": {
+            "value": 1.0,
+            "numerator": 1,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "attainable_ceiling": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "methods": {}
+        }
+      },
+      {
+        "expected": {
+          "query_id": "q-24",
+          "query": "xylophonexyz",
+          "complaints_only": false,
+          "relevant_ids": [],
+          "status": "human_reviewed"
+        },
+        "predicted": [],
+        "error": null,
+        "metrics": {
+          "precision": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "recall": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "reciprocal_rank": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "correct_empty": {
+            "value": 1.0,
+            "numerator": 1,
+            "denominator": 1,
+            "support": 1,
+            "reason": null
+          },
+          "attainable_ceiling": {
+            "value": null,
+            "numerator": 0,
+            "denominator": 0,
+            "support": 0,
+            "reason": "no_applicable_observations"
+          },
+          "methods": {}
+        }
+      }
+    ]
+  },
+  "failed_cases": {
+    "records": [
+      {
+        "external_id": "gold-01",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-02",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-03",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-04",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-05",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-07",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-08",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-09",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-10",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-11",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-12",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-13",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-14",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-16",
+        "reasons": [
+          "pain_points"
+        ]
+      },
+      {
+        "external_id": "gold-17",
+        "reasons": [
+          "pain_points"
+        ]
+      },
+      {
+        "external_id": "gold-18",
+        "reasons": [
+          "sentiment",
+          "complaints",
+          "pain_points",
+          "factors"
+        ]
+      },
+      {
+        "external_id": "gold-19",
+        "reasons": [
+          "pain_points"
+        ]
+      },
+      {
+        "external_id": "gold-20",
+        "reasons": [
+          "pain_points"
+        ]
+      },
+      {
+        "external_id": "gold-21",
+        "reasons": [
+          "pain_points"
+        ]
+      },
+      {
+        "external_id": "gold-22",
+        "reasons": [
+          "pain_points",
+          "factors"
+        ]
+      },
+      {
+        "external_id": "gold-23",
+        "reasons": [
+          "pain_points",
+          "factors"
+        ]
+      },
+      {
+        "external_id": "gold-24",
+        "reasons": [
+          "sentiment",
+          "complaints",
+          "pain_points"
+        ]
+      },
+      {
+        "external_id": "gold-25",
+        "reasons": [
+          "pain_points",
+          "factors"
+        ]
+      },
+      {
+        "external_id": "gold-26",
+        "reasons": [
+          "sentiment",
+          "complaints",
+          "pain_points",
+          "factors"
+        ]
+      },
+      {
+        "external_id": "gold-27",
+        "reasons": [
+          "pain_points",
+          "factors"
+        ]
+      },
+      {
+        "external_id": "gold-28",
+        "reasons": [
+          "sentiment",
+          "complaints",
+          "pain_points"
+        ]
+      },
+      {
+        "external_id": "gold-29",
+        "reasons": [
+          "sentiment",
+          "complaints",
+          "pain_points",
+          "factors"
+        ]
+      },
+      {
+        "external_id": "gold-30",
+        "reasons": [
+          "pain_points",
+          "factors"
+        ]
+      },
+      {
+        "external_id": "gold-31",
+        "reasons": [
+          "sentiment",
+          "complaints",
+          "pain_points"
+        ]
+      },
+      {
+        "external_id": "gold-32",
+        "reasons": [
+          "sentiment",
+          "complaints",
+          "pain_points"
+        ]
+      },
+      {
+        "external_id": "gold-33",
+        "reasons": [
+          "sentiment",
+          "complaints",
+          "pain_points"
+        ]
+      },
+      {
+        "external_id": "gold-34",
+        "reasons": [
+          "sentiment",
+          "complaints",
+          "pain_points"
+        ]
+      },
+      {
+        "external_id": "gold-35",
+        "reasons": [
+          "pain_points"
+        ]
+      },
+      {
+        "external_id": "gold-36",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-38",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-39",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-40",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-41",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-42",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-43",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-44",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-45",
+        "reasons": [
+          "sentiment"
+        ]
+      },
+      {
+        "external_id": "gold-46",
+        "reasons": [
+          "sentiment",
+          "complaints",
+          "pain_points",
+          "factors"
+        ]
+      },
+      {
+        "external_id": "gold-47",
+        "reasons": [
+          "sentiment",
+          "complaints",
+          "pain_points"
+        ]
+      },
+      {
+        "external_id": "gold-48",
+        "reasons": [
+          "sentiment",
+          "pain_points",
+          "factors"
+        ]
+      },
+      {
+        "external_id": "gold-49",
+        "reasons": [
+          "sentiment",
+          "complaints",
+          "pain_points"
+        ]
+      },
+      {
+        "external_id": "gold-50",
+        "reasons": [
+          "sentiment",
+          "complaints",
+          "pain_points"
+        ]
+      }
+    ],
+    "queries": [
+      "q-01",
+      "q-02",
+      "q-03",
+      "q-04",
+      "q-05",
+      "q-06",
+      "q-07",
+      "q-08",
+      "q-09",
+      "q-10",
+      "q-11",
+      "q-12",
+      "q-13",
+      "q-14",
+      "q-15",
+      "q-16",
+      "q-17",
+      "q-18"
+    ],
+    "groups": [
+      "distinct-three",
+      "quality-conflict",
+      "limited-support",
+      "symptoms-only"
+    ]
+  },
+  "unsupported_predictions": {
+    "end_to_end": [],
+    "controlled": []
+  },
+  "limitations": [
+    "Synthetic challenge corpus; no production accuracy inference.",
+    "Factors are scored on emitted bounded citations; omitted spans count as missed.",
+    "End-to-end decisions require exact cohort matching; split cohorts are reported as misses.",
+    "This evaluation uses a 50-record synthetic golden set reviewed by one human reviewer with AI-assisted annotation and adjudication. A second independent human review was not conducted.\n\nThe results measure performance against this curated synthetic reference dataset and do not establish real-world customer feedback accuracy, independent annotation agreement or production readiness.\n\nKnown similarity flags and intentional challenge cases are documented. Dataset independence cannot be fully guaranteed."
+  ]
+}

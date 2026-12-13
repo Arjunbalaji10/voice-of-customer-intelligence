@@ -1,0 +1,35 @@
+external_record_id,original_text,source_created_at
+cause-001,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because the technician was unavailable.,2026-12-01T01:00:00Z
+cause-002,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment. I read that the technician was unavailable.,2026-12-02T01:00:00Z
+cause-003,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because the slots overlapped.,2026-12-03T01:00:00Z
+cause-004,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment. I read that the slots overlapped.,2026-12-04T01:00:00Z
+cause-005,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because the notification failed.,2026-12-05T01:00:00Z
+cause-006,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment. I read that the notification failed.,2026-12-06T01:00:00Z
+cause-007,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because the refund approval was pending.,2026-12-01T01:00:00Z
+cause-008,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment. I read that the refund approval was pending.,2026-12-02T01:00:00Z
+cause-009,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because the quoted price differed.,2026-12-03T01:00:00Z
+cause-010,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment. I read that the invoice did not match the quote.,2026-12-04T01:00:00Z
+cause-011,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because the cleaning was incomplete.,2026-12-05T01:00:00Z
+cause-012,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment. I read that the cleaning was incomplete.,2026-12-06T01:00:00Z
+cause-013,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because the app crashed.,2026-12-01T01:00:00Z
+cause-014,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment. I read that the app crashed.,2026-12-02T01:00:00Z
+cause-015,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because support did not escalate the ticket.,2026-12-03T01:00:00Z
+cause-016,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment. I read that support did not escalate the ticket.,2026-12-04T01:00:00Z
+cause-017,[SYNTHETIC] The late appointment was delayed and I kept waiting for my appointment because the technician was unavailable.,2026-12-05T01:00:00Z
+cause-018,[SYNTHETIC] My delayed appointment left me waiting and the appointment was late because the technician was unavailable.,2026-12-06T01:00:00Z
+cause-019,[SYNTHETIC] The appointment was delayed again and I was waiting for the late appointment because the technician was unavailable.,2026-12-01T01:00:00Z
+cause-020,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because support told me that the slots overlapped.,2026-12-02T01:00:00Z
+cause-021,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because maybe the notification failed.,2026-12-03T01:00:00Z
+cause-022,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because the refund approval was pending and the invoice did not match the quote.,2026-12-04T01:00:00Z
+cause-023,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because the booking app failed for an unrelated event.,2026-12-05T01:00:00Z
+cause-024,[SYNTHETIC] The cleaning was poor and dirty and the cleaning left stains and poor workmanship because the repair was defective.,2026-12-06T01:00:00Z
+cause-025,[SYNTHETIC] The dirty cleaning was poor and I found stains and poor workmanship because the repair was defective.,2026-12-01T01:00:00Z
+cause-026,[SYNTHETIC] The poor cleaning left dirty stains and the cleaning showed poor workmanship because the repair was defective.,2026-12-02T01:00:00Z
+cause-027,[SYNTHETIC] The cleaning was poor and dirty and the cleaning left stains and poor workmanship not because the repair was defective.,2026-12-03T01:00:00Z
+cause-028,[SYNTHETIC] The cleaning was poor and dirty and the cleaning left stains and poor workmanship because the repair was defective.,2026-12-04T01:00:00Z
+cause-029,[SYNTHETIC] The cleaning was poor and dirty and the cleaning left stains and poor workmanship because the repair was defective.,2026-12-05T01:00:00Z
+cause-030,[SYNTHETIC] Great service 😀. The appointment was late and delayed and I was waiting for the appointment because the slots overlapped.,2026-12-06T01:00:00Z
+cause-001,[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because the technician was unavailable.,2026-12-01T01:00:00Z
+cause-sparse-0,[SYNTHETIC] The final bill had hidden charges and an expensive extra fee.,2026-12-05T01:00:00Z
+cause-sparse-1,[SYNTHETIC] The final bill had hidden charges and an expensive extra fee.,2026-12-05T01:00:00Z
+cause-sparse-2,[SYNTHETIC] The final bill had hidden charges and an expensive extra fee.,2026-12-05T01:00:00Z

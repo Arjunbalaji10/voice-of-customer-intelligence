@@ -1,0 +1,141 @@
+{
+  "split": "development",
+  "records": [
+    {
+      "id": "d01",
+      "text": "[SYNTHETIC] The purifier water tastes fresh, and the installer explained how to rinse the tank."
+    },
+    {
+      "id": "d02",
+      "text": "[SYNTHETIC] The trouser hems came out even on both legs. I would order again."
+    },
+    {
+      "id": "d03",
+      "text": "[SYNTHETIC] I found the digital receipt under the account tab."
+    },
+    {
+      "id": "d04",
+      "text": "[SYNTHETIC] Does the upholstery package include two cushions or four?"
+    },
+    {
+      "id": "d05",
+      "text": "[SYNTHETIC] The dryer drum still rattles after the belt replacement."
+    },
+    {
+      "id": "d06",
+      "text": "[SYNTHETIC] The massage therapist laughed at my accent and imitated it."
+    },
+    {
+      "id": "d07",
+      "text": "[SYNTHETIC] There was a stair surcharge that nobody mentioned before the move."
+    },
+    {
+      "id": "d08",
+      "text": "[SYNTHETIC] My deposit was returned to a card I had already closed."
+    },
+    {
+      "id": "d09",
+      "text": "[SYNTHETIC] The photo upload froze on the final screen, so I could not request a quote."
+    },
+    {
+      "id": "d10",
+      "text": "[SYNTHETIC] The lock turns smoothly now. The visit was marked complete before the locksmith even reached the building."
+    },
+    {
+      "id": "d11",
+      "text": "[SYNTHETIC] The shelves are sturdy. The crew left gouges along the doorframe, and the weekend premium appeared only on the final receipt."
+    },
+    {
+      "id": "d12",
+      "text": "[SYNTHETIC] I sent the same receipt three times and the help team kept asking me to start a new case."
+    },
+    {
+      "id": "d13",
+      "text": "[SYNTHETIC] The gardener pruned the hedge neatly and took the clippings away."
+    },
+    {
+      "id": "d14",
+      "text": "[SYNTHETIC] My account lists the front entrance as the default access point."
+    },
+    {
+      "id": "d15",
+      "text": "[SYNTHETIC] The painter stopped halfway through the second coat and put away the brushes."
+    },
+    {
+      "id": "d16",
+      "text": "[SYNTHETIC] The operator was calm on the phone. I could only reserve one room at a time because the form dropped my other selections."
+    }
+  ],
+  "queries": [
+    {
+      "id": "d-q01",
+      "query": "noise after clothes dryer servicing",
+      "complaints_only": true
+    },
+    {
+      "id": "d-q02",
+      "query": "employee ridiculed a customer",
+      "complaints_only": true
+    },
+    {
+      "id": "d-q03",
+      "query": "unexpected extras on the bill",
+      "complaints_only": true
+    },
+    {
+      "id": "d-q04",
+      "query": "repayment went to inactive account",
+      "complaints_only": true
+    },
+    {
+      "id": "d-q05",
+      "query": "online form blocks service requests",
+      "complaints_only": true
+    },
+    {
+      "id": "d-q06",
+      "query": "job closed before worker got there",
+      "complaints_only": true
+    },
+    {
+      "id": "d-q07",
+      "query": "help channel makes customer reopen the dispute",
+      "complaints_only": true
+    },
+    {
+      "id": "d-q08",
+      "query": "unfinished paint coverage",
+      "complaints_only": true
+    },
+    {
+      "id": "d-q09",
+      "query": "neatly trimmed garden shrubs",
+      "complaints_only": false
+    },
+    {
+      "id": "d-q10",
+      "query": "where the electronic invoice is stored",
+      "complaints_only": false
+    },
+    {
+      "id": "d-q11",
+      "query": "gardener left yard debris behind",
+      "complaints_only": true
+    },
+    {
+      "id": "d-q12",
+      "query": "water filter cartridge arrived cracked",
+      "complaints_only": false
+    },
+    {
+      "id": "d-q13",
+      "query": "paper receipt mailed to the customer",
+      "complaints_only": false
+    },
+    {
+      "id": "d-q14",
+      "query": "painter refused to cover the furniture",
+      "complaints_only": true
+    }
+  ]
+}

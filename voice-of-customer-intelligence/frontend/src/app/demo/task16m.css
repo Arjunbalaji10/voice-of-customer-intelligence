@@ -1,0 +1,38 @@
+/* Task 16M: scoped refinements using the shared semantic palette. */
+.benchmark-disclosure{margin-top:16px;padding:12px 16px;border:1px solid var(--line);border-left:3px solid var(--purple);border-radius:8px;background:var(--surface-subtle);max-width:850px}
+.voc-dashboard .voc-heading .benchmark-disclosure p{margin:5px 0 0;font-size:14px;line-height:1.6;color:var(--ink)}
+.uc-sidebar .workspace-group>summary{font-size:17px;font-weight:600;color:#efedf5;letter-spacing:0;text-transform:none;padding-block:12px;list-style:none;display:flex;justify-content:space-between;gap:8px}
+.workspace-group>summary::-webkit-details-marker{display:none}
+.uc-sidebar .workspace-group[open]>summary:after{content:'⌄';font-size:19px;color:#c5b4ef}
+.uc-sidebar .workspace-group:not([open])>summary:after{content:'›';font-size:19px;color:#c5b4ef}
+.method-workspace .workflow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:20px;padding:0;list-style:none}
+.method-workspace .workflow li{display:block;position:relative;min-width:0;padding:12px 0;border:0;background:none}
+.method-workspace .workflow li:not(:last-child):after{content:'→';position:absolute;right:-17px;top:15px;color:var(--purple)}
+.workflow-icon{width:26px;height:26px;color:var(--purple);margin-bottom:10px}
+.method-workspace .workflow h3{font-size:16px;line-height:1.4;margin:0 0 8px}
+.method-workspace .workflow p{font-size:14px;line-height:1.6;margin:0}
+.method-workspace .architecture-simple{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.architecture-simple article{min-width:0;padding:16px;background:var(--surface-subtle);border:1px solid var(--line);border-radius:10px}
+.architecture-simple h3{font-size:18px}.architecture-simple p{font-size:14px}
+.problem-explorer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.problem-explorer button{display:flex;flex-direction:column;gap:8px;text-align:left;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-width:0;white-space:normal}
+.problem-explorer strong{font-size:17px}.problem-explorer span,.problem-explorer small{font-size:13px;line-height:1.6}
+.problem-explorer button[aria-pressed=true]{border-color:var(--purple);box-shadow:inset 0 0 0 1px var(--purple);background:var(--surface-subtle)}
+.investigation-intro{display:block}.investigation-intro>div{max-width:none}
+.executive-view>.voc-panel .journey-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.journey-stop{padding:16px;min-width:0}.journey-stop h3{font-size:18px}.journey-toggle{margin-top:16px;min-height:44px;color:var(--purple)}
+.research-search-panel .dataset-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.research-search-panel .dataset-cards>button:first-child{grid-column:1/-1;padding:18px;border-width:2px}
+.research-search-panel .dataset-cards>button{min-width:0;padding:12px;gap:6px;white-space:normal}
+.recommended{color:var(--purple);font-weight:600}
+.research-search-panel .saved-question-grid{display:flex;flex-wrap:wrap;gap:10px}
+.research-search-panel .research-question{border-radius:999px!important;padding:10px 16px!important;width:auto!important;flex:0 1 auto;white-space:normal;text-align:left;margin:0;min-height:44px;font-size:14px!important}
+.advanced-research{border:1px solid var(--line);padding:12px 16px;border-radius:10px;background:var(--surface-subtle)}
+.active-research-settings{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.research-findings.voc-panel{padding:20px;border:1px solid var(--line);scroll-margin-top:12px}
+.research-findings .review-grid{gap:12px}.research-findings .review-card{padding:16px;margin:0;border:1px solid var(--line)}
+.research-findings .research-result-heading{margin:16px 0}.research-result-heading>p{margin:8px 0}
+.primary-search-row input{min-height:48px;font-size:16px}.primary-search-row .voc-button{min-height:48px}
+@media(max-width:1200px){.method-workspace .workflow{grid-template-columns:repeat(4,minmax(0,1fr))}.method-workspace .workflow li:nth-child(4):after{content:none}.method-workspace .architecture-simple{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.problem-explorer{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.method-workspace .workflow,.method-workspace .architecture-simple,.problem-explorer,.executive-view>.voc-panel .journey-grid{grid-template-columns:1fr}.method-workspace .workflow li:not(:last-child):after{content:'↓';top:auto;bottom:-20px;left:0;right:auto}.method-workspace .workflow{gap:24px}.research-search-panel .dataset-cards{grid-template-columns:1fr}.research-findings.voc-panel{padding:12px}.research-search-panel .research-question{width:100%!important}}

@@ -1,0 +1,35 @@
+{
+  "synthetic": true,
+  "seed": 7142026,
+  "timestamp_scope": "Fictional recorded visit times, fixed reference 2026-12-10 UTC",
+  "purpose": "Performance and integration only, not independent accuracy evaluation",
+  "datasets": [
+    {
+      "path": "synthetic_uc_1000.csv",
+      "input": 1000,
+      "expected_unique": 950,
+      "expected_duplicates": 50,
+      "expected_rejected": 0,
+      "bytes": 230804,
+      "sha256": "242e3cc7a7b8e1455f20fb1998c75fff56193667ab36f8414b7fd3a30eb397a7"
+    },
+    {
+      "path": "synthetic_uc_2500.csv",
+      "input": 2500,
+      "expected_unique": 2375,
+      "expected_duplicates": 125,
+      "expected_rejected": 0,
+      "bytes": 580336,
+      "sha256": "fa440421e4772de7f8d6ffe2cabcebae346522fffb53546ab8dbc6746931ed28"
+    },
+    {
+      "path": "synthetic_uc_5000.csv",
+      "input": 5000,
+      "expected_unique": 4750,
+      "expected_duplicates": 250,
+      "expected_rejected": 0,
+      "bytes": 1163955,
+      "sha256": "dca95e8648a7fdf634e028746907c817cd9b4ea9a435aa104bec3356d39ad444"
+    }
+  ]
+}

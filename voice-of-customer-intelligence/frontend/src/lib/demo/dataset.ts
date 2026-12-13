@@ -1,0 +1,10 @@
+export type DatasetDeclaration = { type: "real" | "synthetic"; provenance?: string; permission_reference?: string };
+export type DatasetContext = { type: "real" | "synthetic"; independently_verified: false; sources: { source: string; lifecycle_status?: "development" | "pending_review" | "approved_for_experimentation" | "approved_for_research" | "rejected"; usage_scope?: "experimentation" | "research"; authorization_status?: "user_declared" | "independently_verified"; sha256?: string; provenance?: string; permission_reference?: string }[]; role_coverage: Record<string, number>; role_exclusions: number; date_coverage: { start: string | null; end: string | null; scope: string; known_source_dates: number; exact_instants: number; excluded_from_exact_trends: number }; limitations: string[] };
+export function validateDataset(value: unknown): DatasetDeclaration {
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("Choose Real Customer Reviews or Synthetic Data before uploading.");
+  const v = value as Record<string, unknown>;
+  if ((v.type !== "real" && v.type !== "synthetic") || Object.keys(v).some(k => !["type", "provenance", "permission_reference"].includes(k))) throw new Error("Choose a valid dataset type; independent verification cannot be declared by the client.");
+  for (const key of ["provenance", "permission_reference"]) if (v[key] !== undefined && (typeof v[key] !== "string" || (v[key] as string).length > 2000)) throw new Error("Use bounded source and permission references.");
+  return { type: v.type as DatasetDeclaration["type"], ...(v.provenance ? { provenance: v.provenance as string } : {}), ...(v.permission_reference ? { permission_reference: v.permission_reference as string } : {}) };
+}
+export function datasetLabel(value?: { type?: string }) { return value?.type === "synthetic" ? "Synthetic Test Data — simulated findings" : value?.type === "real" ? "Real Customer Reviews — user-declared, not independently verified" : "Dataset type unspecified — legacy/display-only report"; }

@@ -1,0 +1,28 @@
+{
+  "baseline_manifest": "PACKAGE_MANIFEST.txt",
+  "baseline_manifest_sha256": "6eccfc756dfa6f3cd4fb11e45692059baa29de7c149b38054e0a62de5feb0abd",
+  "baseline_files": 445,
+  "baseline_bytes": 7678787,
+  "modified_baseline_files": [
+    {
+      "path": "README.md",
+      "baseline_sha256": "9e1106e575e4d768108261b7aca0b213c05dbb16d387cc59e3cb62cde0c840e5",
+      "publication_sha256": "ab326f5ca940c8ba1683a79c17c4c10a6bdf33050e9f522cf62944ecfcbda8b9",
+      "reason": "publication documentation"
+    },
+    {
+      "path": "voice-of-customer-intelligence/.gitignore",
+      "baseline_sha256": "25d5d2260601bb3aead536b18354b2f1e3ae1ab09fecfa5250a2698a3f9dfc3f",
+      "publication_sha256": "c42f5680af7f1f68f3f87539bd5870d2448e3c09e480ffa075471516dccc3f61",
+      "reason": "exact safe fixture and evaluation report inclusion exceptions"
+    }
+  ],
+  "new_publication_files": [
+    ".gitignore",
+    ".dockerignore",
+    ".gitattributes",
+    "PUBLICATION_NOTES.md",
+    "PUBLICATION_CHANGES.json",
+    "PUBLICATION_MANIFEST.txt"
+  ]
+}

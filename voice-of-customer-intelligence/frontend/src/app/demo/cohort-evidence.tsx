@@ -1,0 +1,12 @@
+"use client";
+import {useState} from "react";
+import {researchRequest,researchError,validResearchResult,type Review} from "../../lib/demo/research-client";
+import ReviewCard from "./review-card";
+import {sourceNames} from "../../lib/demo/visualization";
+export default function CohortEvidence({ids,snapshot}:{ids:string[];snapshot:string}){
+ const [open,setOpen]=useState(false),[busy,setBusy]=useState(false),[reviews,setReviews]=useState<Review[]|null>(null),[error,setError]=useState("");
+ const [source,setSource]=useState("all");
+ const sources=[...new Set(reviews?.flatMap(r=>r.sources)??[])];
+ async function load(){if(busy||reviews)return;setBusy(true);setError("");try{const data=await researchRequest({query:"Inspect original supporting cohort reviews",scope:"preloaded",mode:"hybrid",limit:8,filters:{},evidence_ids:ids.slice(0,8)});if(!validResearchResult(data)||data.snapshot_id!==snapshot)throw Error("Evidence snapshot changed. Reload the saved research before inspecting this group.");setReviews(data.reviews);}catch(e){setError(researchError(e));}finally{setBusy(false);}}
+ return <details className="cohort-evidence" onToggle={e=>{setOpen(e.currentTarget.open);if(e.currentTarget.open)void load();}}><summary>{open?"Hide Evidence":"View Evidence"} · up to {Math.min(8,ids.length)} selected originals</summary><p className="metric-note">Selected examples are not an exhaustive cohort. Counts and source breakdown above describe the complete matching complaint cohort.</p>{busy&&<p role="status">Loading authorized stored reviews…</p>}{error&&<p role="alert">{error} <button onClick={()=>void load()}>Retry evidence</button></p>}{reviews&&<><div className="source-tabs" role="group" aria-label="Inspect evidence by source">{["all",...sources].map(value=><button type="button" key={value} aria-pressed={source===value} onClick={()=>setSource(value)}>{value==="all"?"All sources":sourceNames[value]??value}</button>)}</div><p className="metric-note">These source groups describe only the selected examples below; source memberships can overlap. The source chart describes the complete investigation cohort.</p>{sources.filter(value=>source==="all"||source===value).map(value=><section key={value}><h3>{sourceNames[value]??value} / {reviews.filter(r=>r.sources.includes(value)).length} selected examples</h3>{reviews.filter(r=>r.sources.includes(value)).map(r=><ReviewCard key={r.id} review={r}/>)}</section>)}</>}</details>;
+}

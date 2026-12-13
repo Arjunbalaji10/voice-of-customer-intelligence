@@ -1,0 +1,3 @@
+export const problemNames:Record<string,string>={scheduling:"Appointment reliability",conduct:"Professional conduct",quality:"Service quality and rework",pricing:"Price clarity",booking:"Booking experience",support:"Support access and resolution",refund:"Refund recovery"};
+export function displayLabel(label:string){return label.split(":")[0].replaceAll("_"," ");}
+export function displayDate(value:string|null|undefined){if(!value)return "Unknown";const d=new Date(value);return Number.isNaN(d.valueOf())?"Unknown":d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Kolkata"});}

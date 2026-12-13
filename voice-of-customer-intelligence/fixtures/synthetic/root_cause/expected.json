@@ -1,0 +1,363 @@
+{
+  "synthetic": true,
+  "cases": [
+    {
+      "record": "cause-001",
+      "factors": [
+        "technician_unavailability"
+      ],
+      "attribution": "customer",
+      "assertion": "affirmed",
+      "evidence": {
+        "start": 0,
+        "end": 126,
+        "quote": "[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because the technician was unavailable."
+      }
+    },
+    {
+      "record": "cause-002",
+      "factors": [],
+      "attribution": null,
+      "assertion": null,
+      "evidence": null
+    },
+    {
+      "record": "cause-003",
+      "factors": [
+        "scheduling_conflict"
+      ],
+      "attribution": "customer",
+      "assertion": "affirmed",
+      "evidence": {
+        "start": 0,
+        "end": 116,
+        "quote": "[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because the slots overlapped."
+      }
+    },
+    {
+      "record": "cause-004",
+      "factors": [],
+      "attribution": null,
+      "assertion": null,
+      "evidence": null
+    },
+    {
+      "record": "cause-005",
+      "factors": [
+        "communication_failure"
+      ],
+      "attribution": "customer",
+      "assertion": "affirmed",
+      "evidence": {
+        "start": 0,
+        "end": 119,
+        "quote": "[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because the notification failed."
+      }
+    },
+    {
+      "record": "cause-006",
+      "factors": [],
+      "attribution": null,
+      "assertion": null,
+      "evidence": null
+    },
+    {
+      "record": "cause-007",
+      "factors": [
+        "refund_processing_delay"
+      ],
+      "attribution": "customer",
+      "assertion": "affirmed",
+      "evidence": {
+        "start": 0,
+        "end": 127,
+        "quote": "[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because the refund approval was pending."
+      }
+    },
+    {
+      "record": "cause-008",
+      "factors": [],
+      "attribution": null,
+      "assertion": null,
+      "evidence": null
+    },
+    {
+      "record": "cause-009",
+      "factors": [
+        "pricing_discrepancy"
+      ],
+      "attribution": "customer",
+      "assertion": "affirmed",
+      "evidence": {
+        "start": 0,
+        "end": 121,
+        "quote": "[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because the quoted price differed."
+      }
+    },
+    {
+      "record": "cause-010",
+      "factors": [],
+      "attribution": null,
+      "assertion": null,
+      "evidence": null
+    },
+    {
+      "record": "cause-011",
+      "factors": [
+        "service_quality_problem"
+      ],
+      "attribution": "customer",
+      "assertion": "affirmed",
+      "evidence": {
+        "start": 0,
+        "end": 123,
+        "quote": "[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because the cleaning was incomplete."
+      }
+    },
+    {
+      "record": "cause-012",
+      "factors": [],
+      "attribution": null,
+      "assertion": null,
+      "evidence": null
+    },
+    {
+      "record": "cause-013",
+      "factors": [
+        "booking_app_failure"
+      ],
+      "attribution": "customer",
+      "assertion": "affirmed",
+      "evidence": {
+        "start": 0,
+        "end": 111,
+        "quote": "[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because the app crashed."
+      }
+    },
+    {
+      "record": "cause-014",
+      "factors": [],
+      "attribution": null,
+      "assertion": null,
+      "evidence": null
+    },
+    {
+      "record": "cause-015",
+      "factors": [
+        "support_escalation_failure"
+      ],
+      "attribution": "customer",
+      "assertion": "affirmed",
+      "evidence": {
+        "start": 0,
+        "end": 131,
+        "quote": "[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because support did not escalate the ticket."
+      }
+    },
+    {
+      "record": "cause-016",
+      "factors": [],
+      "attribution": null,
+      "assertion": null,
+      "evidence": null
+    },
+    {
+      "record": "cause-017",
+      "factors": [
+        "technician_unavailability"
+      ],
+      "attribution": "customer",
+      "assertion": "affirmed",
+      "evidence": {
+        "start": 0,
+        "end": 122,
+        "quote": "[SYNTHETIC] The late appointment was delayed and I kept waiting for my appointment because the technician was unavailable."
+      }
+    },
+    {
+      "record": "cause-018",
+      "factors": [
+        "technician_unavailability"
+      ],
+      "attribution": "customer",
+      "assertion": "affirmed",
+      "evidence": {
+        "start": 0,
+        "end": 119,
+        "quote": "[SYNTHETIC] My delayed appointment left me waiting and the appointment was late because the technician was unavailable."
+      }
+    },
+    {
+      "record": "cause-019",
+      "factors": [
+        "technician_unavailability"
+      ],
+      "attribution": "customer",
+      "assertion": "affirmed",
+      "evidence": {
+        "start": 0,
+        "end": 128,
+        "quote": "[SYNTHETIC] The appointment was delayed again and I was waiting for the late appointment because the technician was unavailable."
+      }
+    },
+    {
+      "record": "cause-020",
+      "factors": [
+        "scheduling_conflict"
+      ],
+      "attribution": "another_party",
+      "assertion": "affirmed",
+      "evidence": {
+        "start": 0,
+        "end": 137,
+        "quote": "[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because support told me that the slots overlapped."
+      }
+    },
+    {
+      "record": "cause-021",
+      "factors": [
+        "communication_failure"
+      ],
+      "attribution": "customer",
+      "assertion": "speculative",
+      "evidence": {
+        "start": 0,
+        "end": 125,
+        "quote": "[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because maybe the notification failed."
+      }
+    },
+    {
+      "record": "cause-022",
+      "factors": [
+        "refund_processing_delay",
+        "pricing_discrepancy"
+      ],
+      "attribution": "customer",
+      "assertion": "affirmed",
+      "evidence": {
+        "start": 0,
+        "end": 167,
+        "quote": "[SYNTHETIC] The appointment was late and delayed and I was waiting for the appointment because the refund approval was pending and the invoice did not match the quote."
+      }
+    },
+    {
+      "record": "cause-023",
+      "factors": [],
+      "attribution": null,
+      "assertion": null,
+      "evidence": null
+    },
+    {
+      "record": "cause-024",
+      "factors": [
+        "service_quality_problem"
+      ],
+      "attribution": "customer",
+      "assertion": "affirmed",
+      "evidence": {
+        "start": 0,
+        "end": 127,
+        "quote": "[SYNTHETIC] The cleaning was poor and dirty and the cleaning left stains and poor workmanship because the repair was defective."
+      }
+    },
+    {
+      "record": "cause-025",
+      "factors": [
+        "service_quality_problem"
+      ],
+      "attribution": "customer",
+      "assertion": "affirmed",
+      "evidence": {
+        "start": 0,
+        "end": 113,
+        "quote": "[SYNTHETIC] The dirty cleaning was poor and I found stains and poor workmanship because the repair was defective."
+      }
+    },
+    {
+      "record": "cause-026",
+      "factors": [
+        "service_quality_problem"
+      ],
+      "attribution": "customer",
+      "assertion": "affirmed",
+      "evidence": {
+        "start": 0,
+        "end": 122,
+        "quote": "[SYNTHETIC] The poor cleaning left dirty stains and the cleaning showed poor workmanship because the repair was defective."
+      }
+    },
+    {
+      "record": "cause-027",
+      "factors": [
+        "service_quality_problem"
+      ],
+      "attribution": "customer",
+      "assertion": "negated",
+      "evidence": {
+        "start": 0,
+        "end": 131,
+        "quote": "[SYNTHETIC] The cleaning was poor and dirty and the cleaning left stains and poor workmanship not because the repair was defective."
+      }
+    },
+    {
+      "record": "cause-028",
+      "factors": [
+        "service_quality_problem"
+      ],
+      "attribution": "customer",
+      "assertion": "affirmed",
+      "evidence": {
+        "start": 0,
+        "end": 127,
+        "quote": "[SYNTHETIC] The cleaning was poor and dirty and the cleaning left stains and poor workmanship because the repair was defective."
+      }
+    },
+    {
+      "record": "cause-029",
+      "factors": [
+        "service_quality_problem"
+      ],
+      "attribution": "customer",
+      "assertion": "affirmed",
+      "evidence": {
+        "start": 0,
+        "end": 127,
+        "quote": "[SYNTHETIC] The cleaning was poor and dirty and the cleaning left stains and poor workmanship because the repair was defective."
+      }
+    },
+    {
+      "record": "cause-030",
+      "factors": [
+        "scheduling_conflict"
+      ],
+      "attribution": "customer",
+      "assertion": "affirmed",
+      "evidence": {
+        "start": 28,
+        "end": 133,
+        "quote": " The appointment was late and delayed and I was waiting for the appointment because the slots overlapped."
+      }
+    },
+    {
+      "record": "cause-sparse-0",
+      "factors": [],
+      "attribution": null,
+      "assertion": null,
+      "evidence": null
+    },
+    {
+      "record": "cause-sparse-1",
+      "factors": [],
+      "attribution": null,
+      "assertion": null,
+      "evidence": null
+    },
+    {
+      "record": "cause-sparse-2",
+      "factors": [],
+      "attribution": null,
+      "assertion": null,
+      "evidence": null
+    }
+  ]
+}
