@@ -1,0 +1,611 @@
+{
+  "version": 1,
+  "snapshot": "6c2aa53ea9d3c79e1093b677211989890ca670a37e6592a25e50f3affd4aaac0",
+  "bucket": "voc-runtime-private",
+  "prefix": "study-6c2aa53e",
+  "entries": [
+    {
+      "path": "UrbanCompany-Feedback-Collector/config/kaggle_manifest.json",
+      "role": "original-policy",
+      "sha256": "e4b8f07421ac343e075a11de638116954925355c58a0d5378bcc903535871065",
+      "bytes": 20009,
+      "object": "e4b8f07421ac343e075a11de638116954925355c58a0d5378bcc903535871065.gz",
+      "compressed_sha256": "473d2c276d48d4dd2b36956f1a902904c6aee4228fde23c860b5a029da7c0aa3",
+      "compressed_bytes": 3242
+    },
+    {
+      "path": "voice-of-customer-intelligence/.cache/task16n-validation/analysis.bin",
+      "role": "saved-study",
+      "sha256": "95c1ecbf1c1ad8c8e4f3f8785017ff6ec4392f284fcdab74680cce46c72f72f5",
+      "bytes": 8285805,
+      "object": "95c1ecbf1c1ad8c8e4f3f8785017ff6ec4392f284fcdab74680cce46c72f72f5.gz",
+      "compressed_sha256": "a29b3619bd16d55b6c5092bf02c79864de0375ba8884d58c822fbc10db281e28",
+      "compressed_bytes": 5985183
+    },
+    {
+      "path": "voice-of-customer-intelligence/.cache/task16n-validation/presentation.json",
+      "role": "saved-study",
+      "sha256": "4af2d50b2c39b16d66f31edf31823c52076c2b7312ae4f7687a71a3812f61e92",
+      "bytes": 58142,
+      "object": "4af2d50b2c39b16d66f31edf31823c52076c2b7312ae4f7687a71a3812f61e92.gz",
+      "compressed_sha256": "3995f12047d9bbfccfe75376196dc60337c3b85aca5659f6c43f52286eb5496b",
+      "compressed_bytes": 12788
+    },
+    {
+      "path": "voice-of-customer-intelligence/.cache/task16n-validation/retrieval.json",
+      "role": "saved-study",
+      "sha256": "5357f44010cc514ba81c7e5dd902e559813c8c5662bd40cface92b12c451cd1c",
+      "bytes": 8946045,
+      "object": "5357f44010cc514ba81c7e5dd902e559813c8c5662bd40cface92b12c451cd1c.gz",
+      "compressed_sha256": "3c0329cbbe8a1f9bead3a01a72b9395be8b9165b7c9ce5e3b9ffb59e04d74a3f",
+      "compressed_bytes": 2100779
+    },
+    {
+      "path": "voice-of-customer-intelligence/artifacts/evaluation/20261208T185836Z-bd0438959835.json",
+      "role": "original-support",
+      "sha256": "8ac33e9ba678bf9f21b32ecd0b4f24ae2d33646238b860f758b4851e3b57307e",
+      "bytes": 143743,
+      "object": "8ac33e9ba678bf9f21b32ecd0b4f24ae2d33646238b860f758b4851e3b57307e.gz",
+      "compressed_sha256": "f7876d9f3e502b9e027299e758aa65516d10f9d9bdd73020c7c15c2a081de64a",
+      "compressed_bytes": 11629
+    },
+    {
+      "path": "voice-of-customer-intelligence/artifacts/evaluation/20261208T185836Z-bd0438959835.md",
+      "role": "original-support",
+      "sha256": "87eb8b613b4ee8581dd7885441367221027e409c5d7573813e2cfb8877f8154a",
+      "bytes": 17522,
+      "object": "87eb8b613b4ee8581dd7885441367221027e409c5d7573813e2cfb8877f8154a.gz",
+      "compressed_sha256": "a6f0718474b86b53b1558af81b6d32986ffaa71134e58819c10c4334f528e8a4",
+      "compressed_bytes": 4904
+    },
+    {
+      "path": "voice-of-customer-intelligence/artifacts/research/task16a-current/customer_intelligence_report.json",
+      "role": "saved-study",
+      "sha256": "3a0e11064f4f04a15aaf7f71d75c8c45fa67d570aa7b88479d8224187cbd959b",
+      "bytes": 5149012,
+      "object": "3a0e11064f4f04a15aaf7f71d75c8c45fa67d570aa7b88479d8224187cbd959b.gz",
+      "compressed_sha256": "205cae480742c53c72dd8d970757374b36c1dc418ffe72d1a35b9a85c6056489",
+      "compressed_bytes": 943978
+    },
+    {
+      "path": "voice-of-customer-intelligence/artifacts/research/task16a-current/customer_needs.csv",
+      "role": "saved-study",
+      "sha256": "054ee5414594aa44fcff0efca0a18d36e689b1ebeca1eee082a9a678efe0be8e",
+      "bytes": 100191,
+      "object": "054ee5414594aa44fcff0efca0a18d36e689b1ebeca1eee082a9a678efe0be8e.gz",
+      "compressed_sha256": "41a9e0829f7434fbe84352b94ea509916f0c913aa4c66d0563c12693b4176294",
+      "compressed_bytes": 50142
+    },
+    {
+      "path": "voice-of-customer-intelligence/artifacts/research/task16a-current/customer_pain_points.csv",
+      "role": "saved-study",
+      "sha256": "8e15eccd1e26f5c070d50cf57ea14387f88aa26474b63a7d527ecf579eac1aec",
+      "bytes": 112228,
+      "object": "8e15eccd1e26f5c070d50cf57ea14387f88aa26474b63a7d527ecf579eac1aec.gz",
+      "compressed_sha256": "9d349a1683504d1491f595805b14dfdc7cc3ca16db57aacc26cec2a75959fed5",
+      "compressed_bytes": 55960
+    },
+    {
+      "path": "voice-of-customer-intelligence/artifacts/research/task16a-current/executive_research_summary.md",
+      "role": "saved-study",
+      "sha256": "d3b1b303f2b2e6e157f98925ff6c29a096d201a01268c3f652786ce57d856e83",
+      "bytes": 5119,
+      "object": "d3b1b303f2b2e6e157f98925ff6c29a096d201a01268c3f652786ce57d856e83.gz",
+      "compressed_sha256": "39b094373280430310c1f1c0a6b3ca1ed49d2958f0c3384be7cf4c54fcf4abfb",
+      "compressed_bytes": 2244
+    },
+    {
+      "path": "voice-of-customer-intelligence/artifacts/research/task16a-current/feature_requests.csv",
+      "role": "saved-study",
+      "sha256": "113877766c027e205b2391061b3e7490700cc8831d859e93f7502ef0f653dcdb",
+      "bytes": 7240,
+      "object": "113877766c027e205b2391061b3e7490700cc8831d859e93f7502ef0f653dcdb.gz",
+      "compressed_sha256": "c106ff402e04806b66e1612d64f09e3fe4a1424dbd5de6638354bc364a95ba73",
+      "compressed_bytes": 2533
+    },
+    {
+      "path": "voice-of-customer-intelligence/artifacts/research/task16a-current/presentation_data.json",
+      "role": "saved-study",
+      "sha256": "65f102fcccc25c4e3c52737c04be153eecd439933511aeca94480e23df4f1214",
+      "bytes": 26039,
+      "object": "65f102fcccc25c4e3c52737c04be153eecd439933511aeca94480e23df4f1214.gz",
+      "compressed_sha256": "3829c00dbcab38649233ce93aa194034a59c452bec8e99ecfc3f9c1c8c463207",
+      "compressed_bytes": 4080
+    },
+    {
+      "path": "voice-of-customer-intelligence/artifacts/research/task16a-current/product_opportunities.csv",
+      "role": "saved-study",
+      "sha256": "9e3911c919b8abbed9944c70414e7b6c1c1a681168a05bff69af81b1bf6b2f16",
+      "bytes": 107019,
+      "object": "9e3911c919b8abbed9944c70414e7b6c1c1a681168a05bff69af81b1bf6b2f16.gz",
+      "compressed_sha256": "c36a0314442dd71bf332dc041c060630ed695461fcafc9213bff520680eb3468",
+      "compressed_bytes": 53996
+    },
+    {
+      "path": "voice-of-customer-intelligence/artifacts/research/task16a-current/research_evidence.csv",
+      "role": "saved-study",
+      "sha256": "c35d01c51235007e716a9ad5730c4c24bdcfe4b4b9037b218e9943c0ebacaaf0",
+      "bytes": 3609331,
+      "object": "c35d01c51235007e716a9ad5730c4c24bdcfe4b4b9037b218e9943c0ebacaaf0.gz",
+      "compressed_sha256": "d9d6917c9ebede08d4db462605285d709cabfe01e996bd80e7e3a5d8fa6ea900",
+      "compressed_bytes": 711969
+    },
+    {
+      "path": "voice-of-customer-intelligence/artifacts/research/task16b/descriptive_analytics.json",
+      "role": "saved-study",
+      "sha256": "009a1feb73840018aea1acf4aaf7243e738939ebcdaf3a1a0c9f1c64bbb194d8",
+      "bytes": 50216,
+      "object": "009a1feb73840018aea1acf4aaf7243e738939ebcdaf3a1a0c9f1c64bbb194d8.gz",
+      "compressed_sha256": "71b3ca9e1f6b8e4f75140be666fb5ec53876fc1ec0d9b11a4ab5d36ea8f6f0df",
+      "compressed_bytes": 5568
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/golden_set/blind_review.csv",
+      "role": "original-support",
+      "sha256": "edc1307c0a4c5b06cc26d151537e58ba0c5accb1c78747a63ce1c1fb67806cf3",
+      "bytes": 4944,
+      "object": "edc1307c0a4c5b06cc26d151537e58ba0c5accb1c78747a63ce1c1fb67806cf3.gz",
+      "compressed_sha256": "72bd96ab0184e0ee7d799824571c92f5f37b06c443835e1cadf6606e38f11524",
+      "compressed_bytes": 1616
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/golden_set/draft_review.csv",
+      "role": "original-support",
+      "sha256": "74b9afd066f398a28009cb526553b6861e7acc6769f05800dee12850d756841b",
+      "bytes": 13656,
+      "object": "74b9afd066f398a28009cb526553b6861e7acc6769f05800dee12850d756841b.gz",
+      "compressed_sha256": "2debcd2d1494d4d4349b9478d923172dd7cb287fc2dbc97d6ae59bda275cbd28",
+      "compressed_bytes": 2383
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/golden_set/feedback.csv",
+      "role": "original-support",
+      "sha256": "06a3f9aab22c37c6d08c534133ae888595c7f3fe5ba033b59bd1d2858455d397",
+      "bytes": 5176,
+      "object": "06a3f9aab22c37c6d08c534133ae888595c7f3fe5ba033b59bd1d2858455d397.gz",
+      "compressed_sha256": "5488c8b6a0d08a9b13a743e909c605c70cf0a08ab65b87d1552851cc50e35e08",
+      "compressed_bytes": 1671
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/golden_set/groups.json",
+      "role": "original-support",
+      "sha256": "4439c4ad3756ca2b04e4eaefb062e770d4035af1495d51fc99e49319b259c8bb",
+      "bytes": 1452,
+      "object": "4439c4ad3756ca2b04e4eaefb062e770d4035af1495d51fc99e49319b259c8bb.gz",
+      "compressed_sha256": "a8dd3c23c5602f0acb3afbfe92bbe03d85ec927de2e6a5c60dc9cacad875a0a7",
+      "compressed_bytes": 320
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/golden_set/history/phase5a/groups.json",
+      "role": "original-support",
+      "sha256": "684f8d187c1d8713cc974da424b057ad2705a7c15776dd755cb33ef793d791ae",
+      "bytes": 1447,
+      "object": "684f8d187c1d8713cc974da424b057ad2705a7c15776dd755cb33ef793d791ae.gz",
+      "compressed_sha256": "f1f24fdbdf8a44d91f5f899e1bb7839baa4df01964127d347b3630dbc80dba11",
+      "compressed_bytes": 319
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/golden_set/history/phase5a/labels.json",
+      "role": "original-support",
+      "sha256": "57f8c7a315c1211cab1ce774a398c1cce533d84544a62e4b738d7224be9b77a8",
+      "bytes": 19090,
+      "object": "57f8c7a315c1211cab1ce774a398c1cce533d84544a62e4b738d7224be9b77a8.gz",
+      "compressed_sha256": "0d44a158a5f5559220c0713f46024d77e22a64cc143e90dcea00529c2aec4f98",
+      "compressed_bytes": 1527
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/golden_set/history/phase5a/manifest.json",
+      "role": "original-support",
+      "sha256": "bd67f95eeed73e8c208eb8a4028fa42c80c3ecadeeae6707a1b4267a746945b6",
+      "bytes": 554,
+      "object": "bd67f95eeed73e8c208eb8a4028fa42c80c3ecadeeae6707a1b4267a746945b6.gz",
+      "compressed_sha256": "33a249acd4cafb06891324b6170e531002d6ede591d207b0c17e7fc9fc2ee985",
+      "compressed_bytes": 354
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/golden_set/history/phase5a/queries.json",
+      "role": "original-support",
+      "sha256": "e63db644a744d22772383dbda7ff71afcd305f4b5882f900a6083eb7402ec4f6",
+      "bytes": 5193,
+      "object": "e63db644a744d22772383dbda7ff71afcd305f4b5882f900a6083eb7402ec4f6.gz",
+      "compressed_sha256": "2af88d8b16574adbbc879cb34b91ed760ef555c4d72aac5f99e6efa7afc2695f",
+      "compressed_bytes": 745
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/golden_set/history/phase5b-pre-freeze/feedback.csv",
+      "role": "original-support",
+      "sha256": "06a3f9aab22c37c6d08c534133ae888595c7f3fe5ba033b59bd1d2858455d397",
+      "bytes": 5176,
+      "object": "06a3f9aab22c37c6d08c534133ae888595c7f3fe5ba033b59bd1d2858455d397.gz",
+      "compressed_sha256": "5488c8b6a0d08a9b13a743e909c605c70cf0a08ab65b87d1552851cc50e35e08",
+      "compressed_bytes": 1671
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/golden_set/history/phase5b-pre-freeze/groups.json",
+      "role": "original-support",
+      "sha256": "684f8d187c1d8713cc974da424b057ad2705a7c15776dd755cb33ef793d791ae",
+      "bytes": 1447,
+      "object": "684f8d187c1d8713cc974da424b057ad2705a7c15776dd755cb33ef793d791ae.gz",
+      "compressed_sha256": "f1f24fdbdf8a44d91f5f899e1bb7839baa4df01964127d347b3630dbc80dba11",
+      "compressed_bytes": 319
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/golden_set/history/phase5b-pre-freeze/labels.json",
+      "role": "original-support",
+      "sha256": "a9f5890bd15d7438107f6a0021ed4bc34c102613b8292665d1100cea7b51debd",
+      "bytes": 17509,
+      "object": "a9f5890bd15d7438107f6a0021ed4bc34c102613b8292665d1100cea7b51debd.gz",
+      "compressed_sha256": "82fc3b38f7942c99db3cba49c3f91951528fa73b973651b1eca7d92cc367f896",
+      "compressed_bytes": 1525
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/golden_set/history/phase5b-pre-freeze/manifest.json",
+      "role": "original-support",
+      "sha256": "39b916a008960dc8301faefaca1a19375273d631e545302070cc35408b942f99",
+      "bytes": 602,
+      "object": "39b916a008960dc8301faefaca1a19375273d631e545302070cc35408b942f99.gz",
+      "compressed_sha256": "2ee252cafbd834b759e9e033e8b83a771407389e23537581975911134e0f10ca",
+      "compressed_bytes": 384
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/golden_set/history/phase5b-pre-freeze/queries.json",
+      "role": "original-support",
+      "sha256": "9cf8f828346372d2635ebe56ae49444c85112ac9df44fedd0e58ff44826107e6",
+      "bytes": 4975,
+      "object": "9cf8f828346372d2635ebe56ae49444c85112ac9df44fedd0e58ff44826107e6.gz",
+      "compressed_sha256": "da65a107ba4503a5c4ae08eddd7c1598d578d161823da9558bff57632263e3ec",
+      "compressed_bytes": 738
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/golden_set/labels.json",
+      "role": "original-support",
+      "sha256": "fdc22f7e158404efa9f686f62df17075f2301179d2d837c81ec6311a85d6a3e7",
+      "bytes": 17559,
+      "object": "fdc22f7e158404efa9f686f62df17075f2301179d2d837c81ec6311a85d6a3e7.gz",
+      "compressed_sha256": "6433c961a60db18e8ab0d5630be3395e877748ef84b33fb20a0853f5d3a9dcce",
+      "compressed_bytes": 1526
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/golden_set/manifest.json",
+      "role": "original-support",
+      "sha256": "8822c80a01fbf45cd9cbc533564efa4f7cdbab9a417a2ed7f2383c8fc1b9b8a1",
+      "bytes": 1470,
+      "object": "8822c80a01fbf45cd9cbc533564efa4f7cdbab9a417a2ed7f2383c8fc1b9b8a1.gz",
+      "compressed_sha256": "84b62b112d10ca172351e1aaa04f5f3f3edbc08175f2f4a4f4c29d769a3f1ac9",
+      "compressed_bytes": 749
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/golden_set/queries.json",
+      "role": "original-support",
+      "sha256": "679e6df430e378bc8a72893c29254142f208fab08fb8a93318a7847f0bbf52f0",
+      "bytes": 4999,
+      "object": "679e6df430e378bc8a72893c29254142f208fab08fb8a93318a7847f0bbf52f0.gz",
+      "compressed_sha256": "955ee853147860a6c4f7567236e0c4641f5263f349a6e2ea0712e95633627e5d",
+      "compressed_bytes": 739
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/stage_a/development-references.json",
+      "role": "original-support",
+      "sha256": "db375799af7b9b835535ce533ca20ce55924afdf4d6fa70465dbe8624eb62799",
+      "bytes": 4115,
+      "object": "db375799af7b9b835535ce533ca20ce55924afdf4d6fa70465dbe8624eb62799.gz",
+      "compressed_sha256": "831168d05b59710d5b6694de535caae681f1372cd60b57e43b86da618a366070",
+      "compressed_bytes": 783
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/stage_a/development.json",
+      "role": "original-support",
+      "sha256": "d74206b6e264bfb8beae77c70101051993b9686161a5140b540006a946db94d3",
+      "bytes": 3899,
+      "object": "d74206b6e264bfb8beae77c70101051993b9686161a5140b540006a946db94d3.gz",
+      "compressed_sha256": "20faa82dd8128aa79f2c226ec6fd50aa8a839842f973c84ebfd92a34c6c0f82a",
+      "compressed_bytes": 1187
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/stage_a/holdout-inputs.json",
+      "role": "original-support",
+      "sha256": "1ed044b14adf885dcf65ef45d7377cd8077495bdf4f6217303c2d1b6bb43f84f",
+      "bytes": 4071,
+      "object": "1ed044b14adf885dcf65ef45d7377cd8077495bdf4f6217303c2d1b6bb43f84f.gz",
+      "compressed_sha256": "ab3b20c8df7c15a2941aeae9cefe48b061b1e7e7e05c5959743736d511a62c8f",
+      "compressed_bytes": 1284
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/stage_a/manifest.json",
+      "role": "original-support",
+      "sha256": "863560a6fa930a69520db3450245c4024a52131c60f4317e5a7321c30650c50f",
+      "bytes": 572,
+      "object": "863560a6fa930a69520db3450245c4024a52131c60f4317e5a7321c30650c50f.gz",
+      "compressed_sha256": "9524a97ffff97eba0eea5e12b7feec56c1967aca90b16a69677a43315fc3597d",
+      "compressed_bytes": 384
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/evaluation/stage_e/supplementary.json",
+      "role": "original-support",
+      "sha256": "85f6c94321c6997adb37ef4a4033d4ef1bca8d30fec091d07cb554863dc8c828",
+      "bytes": 3389,
+      "object": "85f6c94321c6997adb37ef4a4033d4ef1bca8d30fec091d07cb554863dc8c828.gz",
+      "compressed_sha256": "46772a4ae36ebd9aeb1e45f9bbb07694a30f6066260777bf2beaed4d689747bd",
+      "compressed_bytes": 914
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/reports/synthetic_dashboard.json",
+      "role": "original-support",
+      "sha256": "7c5d407ed4300ee53f57a44d3cd7cbad4329ecc48b527d398030c9cf8f86a8b8",
+      "bytes": 708046,
+      "object": "7c5d407ed4300ee53f57a44d3cd7cbad4329ecc48b527d398030c9cf8f86a8b8.gz",
+      "compressed_sha256": "dbed0f362fb43f1e1d26a2e246152c427391721b353b47668553d2eb5697caab",
+      "compressed_bytes": 46618
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/synthetic/customer_behaviour.json",
+      "role": "original-support",
+      "sha256": "f292c78786cac0a837cc9ef58943a0d9d5154871797f5d234ba78e788295e30e",
+      "bytes": 3824,
+      "object": "f292c78786cac0a837cc9ef58943a0d9d5154871797f5d234ba78e788295e30e.gz",
+      "compressed_sha256": "5eea775418f25766e1688ad8d581e9d01e7a8f74fe846785c3e7abef92b8d881",
+      "compressed_bytes": 787
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/synthetic/large_synthetic_manifest.json",
+      "role": "original-support",
+      "sha256": "6c37f3188a6c457f10b2bf198c75adbe2332d8f0ca44dd8999cc88b2ab8775cc",
+      "bytes": 1090,
+      "object": "6c37f3188a6c457f10b2bf198c75adbe2332d8f0ca44dd8999cc88b2ab8775cc.gz",
+      "compressed_sha256": "639a293031e50f2c757681bec514d221afe3b7a46700a0f92705436aa7f398be",
+      "compressed_bytes": 477
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/synthetic/root_cause/development.csv",
+      "role": "original-support",
+      "sha256": "8877852d94659a05f9c6cd49fbb0aecc73f8af908d76425a916debdb2b45ffeb",
+      "bytes": 5354,
+      "object": "8877852d94659a05f9c6cd49fbb0aecc73f8af908d76425a916debdb2b45ffeb.gz",
+      "compressed_sha256": "d401cb27143a619f5c66d0b1e094c3bc8c9c323f251922ce2705c0fdf82d41ef",
+      "compressed_bytes": 740
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/synthetic/root_cause/expected.json",
+      "role": "original-support",
+      "sha256": "9268f18022e4f08ef331ccd0a3bf8075b8e431e84397eb13a3748818f41ba747",
+      "bytes": 10101,
+      "object": "9268f18022e4f08ef331ccd0a3bf8075b8e431e84397eb13a3748818f41ba747.gz",
+      "compressed_sha256": "30356ee8d07f99e8b12f2b1d1b3a01b4de2f607d77ec73b32571bd4ce78aa2cc",
+      "compressed_bytes": 920
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/synthetic/source_feasibility/apple_app_store.json",
+      "role": "original-support",
+      "sha256": "88d459527b278d7390629aa27dcffcb7807d129e7f9a8ad58bf539121a0b69eb",
+      "bytes": 3530,
+      "object": "88d459527b278d7390629aa27dcffcb7807d129e7f9a8ad58bf539121a0b69eb.gz",
+      "compressed_sha256": "4cda0ddbe13f85ee6ca71b1a3666ac1f460ca0470b194c8c75b89ed08d8ff503",
+      "compressed_bytes": 571
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/synthetic/source_feasibility/first_party.json",
+      "role": "original-support",
+      "sha256": "5e9f64e2fc5cd03b82342f8db0593adbc331a1a1fb376c8e4ff8d97500a8e21f",
+      "bytes": 1004,
+      "object": "5e9f64e2fc5cd03b82342f8db0593adbc331a1a1fb376c8e4ff8d97500a8e21f.gz",
+      "compressed_sha256": "ece864ffdb4d147a7c48f82bb07b657bcbf179fe82cdd1250849500017384f50",
+      "compressed_bytes": 486
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/synthetic/source_feasibility/google_play.json",
+      "role": "original-support",
+      "sha256": "ff686bbcccfd2e95293b24e0dbaab2c70befff77c81a89c38dda285f83d74398",
+      "bytes": 1004,
+      "object": "ff686bbcccfd2e95293b24e0dbaab2c70befff77c81a89c38dda285f83d74398.gz",
+      "compressed_sha256": "278f2bd830e59ae598277d47cbf6bd73d6a49ea43824c09ad3a10dcf1d99ff8c",
+      "compressed_bytes": 486
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/synthetic/source_feasibility/public_complaints.json",
+      "role": "original-support",
+      "sha256": "cbb9fe271e8eae93251339eaf716e83f18d7136f6bb5301a1c7a7ec3d008e5a1",
+      "bytes": 1016,
+      "object": "cbb9fe271e8eae93251339eaf716e83f18d7136f6bb5301a1c7a7ec3d008e5a1.gz",
+      "compressed_sha256": "0b5c14d4e810a42f6eb69852d76b8a6ade04e970459888ad7c48ec4f58b90202",
+      "compressed_bytes": 492
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/synthetic/source_feasibility/reddit.json",
+      "role": "original-support",
+      "sha256": "7b29ca1492ae581a96395fda537558caa4a9f622f85cc67396150bd83377f46f",
+      "bytes": 994,
+      "object": "7b29ca1492ae581a96395fda537558caa4a9f622f85cc67396150bd83377f46f.gz",
+      "compressed_sha256": "eef8de1e3c08ece20a08d669b0d882fb7482436ac3746870cf078dbe083cfcf6",
+      "compressed_bytes": 485
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/synthetic/source_feasibility/youtube.json",
+      "role": "original-support",
+      "sha256": "8652c14f51559764b9119c65a74455c58df1591405ae573365016bd0bed977b0",
+      "bytes": 996,
+      "object": "8652c14f51559764b9119c65a74455c58df1591405ae573365016bd0bed977b0.gz",
+      "compressed_sha256": "5f2cda4581a08908580b3889099b8ad7396c54b1d86a0a28740b802a6981f608",
+      "compressed_bytes": 484
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/synthetic/synthetic_feedback.csv",
+      "role": "original-support",
+      "sha256": "3935c60a2dbb9a84c97c76510098dee5db0c0013e924ae1b5332fbcef09b1567",
+      "bytes": 574,
+      "object": "3935c60a2dbb9a84c97c76510098dee5db0c0013e924ae1b5332fbcef09b1567.gz",
+      "compressed_sha256": "02bb9a85bcb058e664e9566a644e18ca40faf42015dd201242fc9b6d067be95b",
+      "compressed_bytes": 289
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/synthetic/synthetic_uc_1000.csv",
+      "role": "original-support",
+      "sha256": "242e3cc7a7b8e1455f20fb1998c75fff56193667ab36f8414b7fd3a30eb397a7",
+      "bytes": 230804,
+      "object": "242e3cc7a7b8e1455f20fb1998c75fff56193667ab36f8414b7fd3a30eb397a7.gz",
+      "compressed_sha256": "dd5c7c9c83970655abb8956e7b3e1bb500e48ae3675111ddfd19ad3de85e707f",
+      "compressed_bytes": 17281
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/synthetic/synthetic_uc_250.csv",
+      "role": "original-support",
+      "sha256": "13c1e51ac60a6956b2cdfd27578c12273df9ecce655d221d68130e52a5ac55b3",
+      "bytes": 40600,
+      "object": "13c1e51ac60a6956b2cdfd27578c12273df9ecce655d221d68130e52a5ac55b3.gz",
+      "compressed_sha256": "500dc16625caee22feb2914e0d2ae6ab062d68c9be25ec08c722626489a9002b",
+      "compressed_bytes": 2609
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/synthetic/synthetic_uc_250.labels.json",
+      "role": "original-support",
+      "sha256": "0ba868157c9c3423363dff209c009194b91b31efa0561b3000c553754c5b11df",
+      "bytes": 35583,
+      "object": "0ba868157c9c3423363dff209c009194b91b31efa0561b3000c553754c5b11df.gz",
+      "compressed_sha256": "18112c2473c90ca1e0b0ae971c5a496409d93b5150357bb679c6308187cfdae4",
+      "compressed_bytes": 1106
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/synthetic/synthetic_uc_2500.csv",
+      "role": "original-support",
+      "sha256": "fa440421e4772de7f8d6ffe2cabcebae346522fffb53546ab8dbc6746931ed28",
+      "bytes": 580336,
+      "object": "fa440421e4772de7f8d6ffe2cabcebae346522fffb53546ab8dbc6746931ed28.gz",
+      "compressed_sha256": "f48bc86e0fb2cee65d80cd5d18e7cd8a2e45c42ca202fb8551a0ea4bcdbfce42",
+      "compressed_bytes": 42683
+    },
+    {
+      "path": "voice-of-customer-intelligence/fixtures/synthetic/synthetic_uc_5000.csv",
+      "role": "original-support",
+      "sha256": "dca95e8648a7fdf634e028746907c817cd9b4ea9a435aa104bec3356d39ad444",
+      "bytes": 1163955,
+      "object": "dca95e8648a7fdf634e028746907c817cd9b4ea9a435aa104bec3356d39ad444.gz",
+      "compressed_sha256": "56cd97637ddbdd620b269e58122b1e4aab313eefb888caa075a784392167b4a4",
+      "compressed_bytes": 85003
+    },
+    {
+      "path": "voice-of-customer-intelligence/preloaded/google_play.csv",
+      "role": "original-support",
+      "sha256": "c31398f9595964ad2dac0d00bb89244b73709033102cc3d095c32f9a99a53a49",
+      "bytes": 5844785,
+      "object": "c31398f9595964ad2dac0d00bb89244b73709033102cc3d095c32f9a99a53a49.gz",
+      "compressed_sha256": "e581c09c3c22aad5c7ce3b0bf5ce1fa1baa97ac84bbdfa7a83b87df68f06fd00",
+      "compressed_bytes": 1504935
+    },
+    {
+      "path": "voice-of-customer-intelligence/preloaded/kaggle.csv",
+      "role": "original-support",
+      "sha256": "a03ea6443b90e88a02e24153998300a42716f1ea470ad7794b05b2e81aa44f3b",
+      "bytes": 211316,
+      "object": "a03ea6443b90e88a02e24153998300a42716f1ea470ad7794b05b2e81aa44f3b.gz",
+      "compressed_sha256": "9a864360a0cf8e7fecd7d5324ee85b046359f9300d099fda67bf157757af47d7",
+      "compressed_bytes": 62592
+    },
+    {
+      "path": "voice-of-customer-intelligence/preloaded/quora.csv",
+      "role": "original-support",
+      "sha256": "771af50f9f338a01968690f64657ca6d9145bc29070c5ba3cf15fe323871c12b",
+      "bytes": 18165,
+      "object": "771af50f9f338a01968690f64657ca6d9145bc29070c5ba3cf15fe323871c12b.gz",
+      "compressed_sha256": "5b07b9619cfcaf1ba8260dd5e9ba4342ac4fc3318303e1dbfcdf86abd110df0a",
+      "compressed_bytes": 6604
+    },
+    {
+      "path": "voice-of-customer-intelligence/preloaded/reddit.csv",
+      "role": "original-support",
+      "sha256": "4e6f478520d69bf11fd6bc6be5ca222d74aed734ddf1910c25de75c8af8353a0",
+      "bytes": 1803911,
+      "object": "4e6f478520d69bf11fd6bc6be5ca222d74aed734ddf1910c25de75c8af8353a0.gz",
+      "compressed_sha256": "c1210eaf54dc4c792804ce1cfbc8329ed3d59a1f6241908d79c7da039d61bcd4",
+      "compressed_bytes": 548913
+    },
+    {
+      "path": "voice-of-customer-intelligence/preloaded/source-inventory.json",
+      "role": "original-support",
+      "sha256": "7c4847961a735b0fd781b9ae4c0e5d37606c13900d8f513a4e81e656604a5a16",
+      "bytes": 10873,
+      "object": "7c4847961a735b0fd781b9ae4c0e5d37606c13900d8f513a4e81e656604a5a16.gz",
+      "compressed_sha256": "88b5f16d87186ada0ca5bdcd5fe3788a3b129e3612e4717a56c2320f3732479c",
+      "compressed_bytes": 2196
+    },
+    {
+      "path": "voice-of-customer-intelligence/preloaded/youtube_batch_01.csv",
+      "role": "original-support",
+      "sha256": "bf52a630a50fbdd97c0a5ca7e5d7bf36a7a31437e6bb6fe25366afe97d43ea79",
+      "bytes": 105790,
+      "object": "bf52a630a50fbdd97c0a5ca7e5d7bf36a7a31437e6bb6fe25366afe97d43ea79.gz",
+      "compressed_sha256": "8a7269bc4b3a4d9c16a5c6408942d5e6ffd531ea856a25aa4c2a6d7ae7c91d1c",
+      "compressed_bytes": 21640
+    },
+    {
+      "path": "voice-of-customer-intelligence/preloaded/youtube_batch_02.csv",
+      "role": "original-support",
+      "sha256": "c0f8b8f24f2536b4266bc615696c97f415f2390c37630a812e5b0d1af3ef5826",
+      "bytes": 4397,
+      "object": "c0f8b8f24f2536b4266bc615696c97f415f2390c37630a812e5b0d1af3ef5826.gz",
+      "compressed_sha256": "8b08fd063b919bc027ac2888ffe4f1f77a949330b03e1f05376d5e15e02e3a9e",
+      "compressed_bytes": 1483
+    },
+    {
+      "path": "voice-of-customer-intelligence/preloaded/youtube_excel_01.csv",
+      "role": "original-support",
+      "sha256": "2ac24b4318472f1afb8fd39f6ae53836839e16bccdc83453131d86dc2facebaa",
+      "bytes": 54434,
+      "object": "2ac24b4318472f1afb8fd39f6ae53836839e16bccdc83453131d86dc2facebaa.gz",
+      "compressed_sha256": "7b6d8ed3537700bd2c4b67400ab27026d2de66a15f9772d6035838831b6e7aab",
+      "compressed_bytes": 10452
+    },
+    {
+      "path": "voice-of-customer-intelligence/preloaded/youtube_excel_02.csv",
+      "role": "original-support",
+      "sha256": "3903ffa0f812bf976e0583b0cc4965c1774bee5aaeff49ea781b82acc5dcd0dc",
+      "bytes": 18213,
+      "object": "3903ffa0f812bf976e0583b0cc4965c1774bee5aaeff49ea781b82acc5dcd0dc.gz",
+      "compressed_sha256": "ee86e2ea0cd68b59dd83bf3100235daa90cd160ce4069d6b59182e2969cbaf60",
+      "compressed_bytes": 4029
+    },
+    {
+      "path": "voice-of-customer-intelligence/preloaded/youtube_excel_03.csv",
+      "role": "original-support",
+      "sha256": "a2942542867e8f7315f0b48441c5feda2651d014a6404b6b489963842f22f0aa",
+      "bytes": 2160,
+      "object": "a2942542867e8f7315f0b48441c5feda2651d014a6404b6b489963842f22f0aa.gz",
+      "compressed_sha256": "41ee266d3a494c8a5803693694fc7cf4138d043b2bc32b8053907eb2b9aebbb7",
+      "compressed_bytes": 557
+    },
+    {
+      "path": "voice-of-customer-intelligence/preloaded/youtube_excel_04.csv",
+      "role": "original-support",
+      "sha256": "5e401b165cfdc6ebca3355705eddbf25e01ac9a6619e4dc6cf3337f3ce093b2f",
+      "bytes": 15641,
+      "object": "5e401b165cfdc6ebca3355705eddbf25e01ac9a6619e4dc6cf3337f3ce093b2f.gz",
+      "compressed_sha256": "791242f6167014f2fdb22c76aa0025b10bf4ff2eac4a9b5738bc0313b457530f",
+      "compressed_bytes": 3041
+    },
+    {
+      "path": "voice-of-customer-intelligence/preloaded/youtube_excel_05.csv",
+      "role": "original-support",
+      "sha256": "1af29d41c4a6eb9baad846f497c4f123a3a2787a48e67904bad28270b028c285",
+      "bytes": 6342,
+      "object": "1af29d41c4a6eb9baad846f497c4f123a3a2787a48e67904bad28270b028c285.gz",
+      "compressed_sha256": "d7f1e357a92c75cd662b5e7098c1bf1d5f48d9e4fccec305027b53ffdf1a6a94",
+      "compressed_bytes": 1493
+    },
+    {
+      "path": "voice-of-customer-intelligence/preloaded/youtube_excel_06.csv",
+      "role": "original-support",
+      "sha256": "37ff77096684cc04e195526a1dc30912f7b56167c640801da1915c0dc4c5031c",
+      "bytes": 89997,
+      "object": "37ff77096684cc04e195526a1dc30912f7b56167c640801da1915c0dc4c5031c.gz",
+      "compressed_sha256": "d3acfc53f9d554cdb3d311f32ff3771c1996a9f3df0868e47ce204ab3ee62c6b",
+      "compressed_bytes": 15126
+    },
+    {
+      "path": "voice-of-customer-intelligence/preloaded/youtube_excel_07.csv",
+      "role": "original-support",
+      "sha256": "2b7f45cdedfa67d2ad05f847a75db1c31ea3df5bcec0ad888049aedd6651fa2f",
+      "bytes": 19523,
+      "object": "2b7f45cdedfa67d2ad05f847a75db1c31ea3df5bcec0ad888049aedd6651fa2f.gz",
+      "compressed_sha256": "3c74f397c2d6e16f1620a12e362651879c314663a1bf479ab15f3db7f541a09f",
+      "compressed_bytes": 4694
+    }
+  ]
+}

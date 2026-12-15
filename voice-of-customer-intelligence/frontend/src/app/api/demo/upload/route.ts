@@ -1,3 +1,4 @@
+import { realOnlyMode } from "../../../../lib/demo/real-only.ts";
 import path from "node:path";
 import { readFile, writeFile, stat } from "node:fs/promises";
 import { gunzipSync } from "node:zlib";
@@ -44,6 +45,7 @@ export async function POST(request: Request) {
       try { config = config.map(c => ({ ...c, dataset: validateDataset(c.dataset), preserve_partial_dates: true, language_guard: true })); }
       catch (error) { throw new GuestError(error instanceof Error ? error.message : "Invalid dataset declaration.", 400, "DATASET_TYPE_REQUIRED"); }
       const configs = config as { dataset: import("../../../../lib/demo/dataset.ts").DatasetDeclaration; customer_role?: string; role_column?: string; role_evidence?: string }[];
+      if (realOnlyMode() && configs.some(c => c.dataset.type !== "real")) throw new GuestError("Production accepts authorized real-review CSVs only.", 403, "REAL_DATA_REQUIRED");
       const types = new Set(configs.map(c => c.dataset.type));
       if (types.size !== 1) throw new GuestError("Real and synthetic data cannot be combined in one upload.", 409, "DATASET_TYPE_MISMATCH");
       if (mode === "combined" && !preview && guestSessions.read(id).datasetType !== configs[0].dataset.type) throw new GuestError("Combined Analysis requires the same dataset type as the current session. Use New Analysis to switch types; legacy untyped sessions also require New Analysis.", 409, "DATASET_TYPE_MISMATCH");

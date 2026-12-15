@@ -101,8 +101,7 @@ export class GuestSessions {
     session.controller?.abort();
     this.sessions.delete(id);
   }
-  shutdown(){for(const session of this.sessions.values())session.controller?.abort();this.sessions.clear();}
-  async run<T>(id: string, work: (signal: AbortSignal) => Promise<{ normalized: Buffer; result: T; archive?: Buffer }>, commit = true, localFiles = false) {
+  async run<T>(id: string, work: (signal: AbortSignal) => Promise<{ normalized: Buffer; result: T; archive?: Buffer }>, commit = true, localFiles = false, immutableBaseline = false) {
     const s = this.get(id);
     if (s.busy || this.running >= this.limits.concurrent) throw new GuestError("Another analysis is running", 429);
     const previousStatus = s.status;
@@ -120,7 +119,7 @@ export class GuestSessions {
       if (commit && envelope?.report?.storage === "session-v1") envelope.report.revision = revision;
       const result = JSON.stringify(value.result);
       if (value.normalized.length > (localFiles ? LOCAL_FILE_BYTES : INPUT_BYTES) || Buffer.byteLength(result) + (value.archive?.length ?? 0) + (commit ? Buffer.byteLength(this.research(id)??"") : 0) > this.limits.resultBytes) throw new GuestError("Analysis resource limit exceeded", 413);
-      if (commit) { s.preloadKey = undefined; s.normalized = Buffer.from(value.normalized); s.archive = value.archive ? Buffer.from(value.archive) : undefined; s.result = result; s.datasetType = envelope?.report?.dataset?.type ?? envelope?.dataset?.type; s.revision = revision; s.evidenceLog = []; }
+      if (commit) { s.preloadKey = undefined; s.normalized = immutableBaseline ? value.normalized : Buffer.from(value.normalized); s.archive = value.archive ? (immutableBaseline ? value.archive : Buffer.from(value.archive)) : undefined; s.result = result; s.datasetType = envelope?.report?.dataset?.type ?? envelope?.dataset?.type; s.revision = revision; s.evidenceLog = []; }
       s.status = "succeeded";
       if (commit && s.progress) { s.progress.status = "completed"; s.progress.elapsed = (this.now() - Number(s.progress.runId.split("-")[0])) / 1000; }
       return value.result;
@@ -154,6 +153,6 @@ export function sessionId(request: Request) {
 }
 export function sessionCookie(id: string, lifetime = guestSessions.limits.lifetime) {
   // HTTP loopback is intentional: Secure would prevent portable HTTP cookie use.
-  return `${COOKIE}=${id}; Path=/api/demo; HttpOnly; SameSite=Strict; Max-Age=${Math.floor(lifetime / 1000)}${process.env.VOC_HOSTED_APP==="true"?"; Secure":""}`;
+  return `${COOKIE}=${id}; Path=/api/demo; HttpOnly; SameSite=Strict; ${process.env.VOC_APP_ORIGIN?.startsWith("https:")?"Secure; ":""}Max-Age=${Math.floor(lifetime / 1000)}`;
 }
 

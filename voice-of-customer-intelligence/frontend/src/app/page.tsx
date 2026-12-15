@@ -1,8 +1,6 @@
-import {redirect} from "next/navigation";
 import Link from "next/link";
 
 export default function Home() {
-  if(process.env.VOC_HOSTED_APP==="true")redirect("/demo");
   return <main className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white">
     <div className="mx-auto max-w-6xl px-6 py-12 sm:py-24">
       <p className="text-sm font-semibold tracking-widest text-teal-800 dark:text-teal-300">VOICE OF CUSTOMER INTELLIGENCE</p>

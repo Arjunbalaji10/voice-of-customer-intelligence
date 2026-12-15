@@ -1,4 +1,4 @@
-# Distribution context: source, approved aggregates and synthetic fixtures only.
+# Distribution context: runtime source and preserved historical evaluation reports.
 .git
 **/.git
 **/.git
@@ -197,3 +197,17 @@ Publication
 .task*
 **/.task*
 synthetic-demo.json
+
+# Task 21F: runtime contains no bundled review datasets or QA scripts.
+voice-of-customer-intelligence/fixtures
+voice-of-customer-intelligence/frontend/tests
+voice-of-customer-intelligence/frontend/scripts/*
+!voice-of-customer-intelligence/frontend/scripts/hosted-server.mjs
+!voice-of-customer-intelligence/frontend/scripts/hosted-boundary.mjs
+!voice-of-customer-intelligence/frontend/scripts/saved-research-query.py
+!voice-of-customer-intelligence/frontend/scripts/render-server.mjs
+!voice-of-customer-intelligence/frontend/scripts/hosted-startup.mjs
+!voice-of-customer-intelligence/frontend/scripts/artifact-bootstrap.mjs
+!voice-of-customer-intelligence/frontend/scripts/study-readiness.mjs
+!voice-of-customer-intelligence/frontend/scripts/runtime-manifest.json
+hosting-preparation

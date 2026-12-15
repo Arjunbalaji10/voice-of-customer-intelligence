@@ -1,0 +1,32 @@
+{
+  "synthetic": false,
+  "strict_contract": true,
+  "datasets": [
+    {
+      "source": "google_play",
+      "permission": "pending",
+      "dataset_type": "real",
+      "path": "../raw/OWNER_APPROVED_EXPORT.csv",
+      "sha256": "REPLACE_AFTER_APPROVED_EXPORT_IS_AVAILABLE",
+      "adapter": "mapped",
+      "encoding": "utf-8-sig",
+      "rating_scale_min": 1,
+      "rating_scale_max": 5,
+      "columns": {
+        "record_id": "review_id",
+        "feedback_text": "review_text",
+        "original_date": "original_recorded_timestamp",
+        "rating": "rating"
+      },
+      "approval": {
+        "reference": "",
+        "user_approval_reference": "",
+        "scope": "internal_customer_feedback_analysis",
+        "license": "",
+        "source_identity": "com.urbanclap.urbanclap",
+        "collection_method": "manual_export",
+        "retention_policy": ""
+      }
+    }
+  ]
+}

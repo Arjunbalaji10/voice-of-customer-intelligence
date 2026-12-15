@@ -1,9 +1,11 @@
+import { realOnlyMode } from "../../../../lib/demo/real-only.ts";
+import {validateStudyArtifacts} from "../../../../lib/demo/study-artifacts.ts";
 import {readFile,writeFile,stat} from "node:fs/promises";
 import path from "node:path";
 import {localDemoAllowed,localReply,boundedJSON} from "../../../../lib/demo/local.ts";
 import {guestSessions,sessionId,GuestError,INPUT_BYTES} from "../../../../lib/demo/sessions.ts";
 import {boundedUpload,executeGuest,withGuestDirectory} from "../../../../lib/demo/resources.ts";
-import {loadAnalysis} from "../../../../lib/demo/persistent-analysis.ts";
+
 import {resolveDatasetAuthorization} from "../../../../lib/demo/dataset-authorization.ts";
 import {createHash} from "node:crypto";
 import {researchQuestions} from "../../../../lib/demo/research-questions.ts";
@@ -18,6 +20,7 @@ export async function POST(request:Request){
       if(files.length!==1||!(files[0] instanceof File)||!files[0].name.toLowerCase().endsWith(".csv")||!files[0].size||files[0].size>INPUT_BYTES)throw new GuestError("Choose one nonempty CSV up to 5 MiB.");
       const config=JSON.parse(String(form.get("options")??"{}"));
       if(config.authorized!==true||!["real","synthetic"].includes(config.dataset?.type))throw new GuestError("Choose a dataset type and confirm processing authorization.",403);
+      if(realOnlyMode()&&config.dataset.type!=="real")throw new GuestError("Production accepts authorized real-review CSVs only.",403,"REAL_DATA_REQUIRED");
       const data=Buffer.from(await files[0].arrayBuffer());const declaration=resolveDatasetAuthorization(createHash("sha256").update(data).digest("hex"),config.dataset.type,"research");
       const allowed=["source","authorized","encoding","mapping","rating_scale","date_format","timezone_offset"];
       const options=Object.fromEntries(allowed.filter(k=>config[k]!==undefined).map(k=>[k,config[k]]));
@@ -48,12 +51,22 @@ export async function POST(request:Request){
   if(filters.start&&filters.end&&String(filters.start)>String(filters.end))throw new GuestError("Start date must precede end date.");
   const result=await guestSessions.run(id,signal=>withGuestDirectory(async directory=>{
     let snapshot:string|undefined;
+    let prepared=false;
     if(input.scope!=="uploaded"){
-      const current=process.env.VOC_HOSTED_APP==="true"?guestSessions.read(id):null;
-      const archive=current?guestSessions.archive(id):undefined;
-      const normalized=current?guestSessions.normalized(id):undefined;
-      const saved=current?(archive&&normalized?{bundle:{archive,normalized,result:current.result}}:null):await loadAnalysis();if(!saved)throw new GuestError("Evidence requires a synthetic run or your own authorized upload; public aggregates contain no review text.",409);
-      await writeFile(path.join(directory,"details.gz"),saved.bundle.archive);await writeFile(path.join(directory,"normalized.csv"),saved.bundle.normalized);snapshot=saved.bundle.result.report.discovery.snapshot_id;
+      const state=guestSessions.read(id);
+      if(!state.result)throw new GuestError("Preloaded research unavailable.",409);
+      snapshot=state.result.report.discovery.snapshot_id;
+      if(snapshot==='6c2aa53ea9d3c79e1093b677211989890ca670a37e6592a25e50f3affd4aaac0'){
+        await validateStudyArtifacts();
+        const bytes=await readFile(path.resolve(process.cwd(),'../.cache/task16n-validation/retrieval.json'));
+        await writeFile(path.join(directory,'prepared-preloaded.json'),bytes);
+        prepared=true;
+      }else{
+        const archive=guestSessions.archive(id),normalized=guestSessions.normalized(id);
+        if(!archive||!normalized)throw new GuestError('Session evidence unavailable.',409);
+        await writeFile(path.join(directory,'details.gz'),archive);
+        await writeFile(path.join(directory,'normalized.csv'),normalized);
+      }
     }
     if(input.scope!=="preloaded"){
       const uploaded=guestSessions.research(id);if(!uploaded)throw new GuestError("Upload a research CSV before selecting this scope.",409);
@@ -61,7 +74,7 @@ export async function POST(request:Request){
       await writeFile(path.join(directory,"uploaded.json"),uploaded);
     }
     await writeFile(path.join(directory,"input.json"),JSON.stringify(input));
-    await executeGuest(process.env.VOC_PYTHON_PATH||"python",["-m","engine.discovery.research_assistant",directory],path.resolve(process.cwd(),".."),path.join(directory,"output.json"),guestSessions.limits.timeout,signal);
+    await executeGuest(process.env.VOC_PYTHON_PATH||"python",(prepared?[path.resolve(process.cwd(),"scripts/saved-research-query.py"),directory]:["-m","engine.discovery.research_assistant",directory]),path.resolve(process.cwd(),".."),path.join(directory,"output.json"),guestSessions.limits.timeout,signal);
     if((await stat(path.join(directory,"output.json"))).size>1024*1024)throw new GuestError("Research results exceed response limit.",413);
     const value=JSON.parse(await readFile(path.join(directory,"output.json"),"utf8"));if(!Array.isArray(value.reviews)||value.reviews.length>Number(input.limit))throw new GuestError("Invalid research response.",422);
     return {normalized:Buffer.alloc(0),result:{...value,snapshot_id:snapshot}};

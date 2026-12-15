@@ -15,14 +15,13 @@ export async function researchRequest(body:Record<string,unknown>|FormData,{fetc
  const session=await ensureGuestSession(fetcher,signal);
  if(!session.ok)throw new ResearchRequestError(session.status===403?"Open this workspace through the trusted npm start launcher on localhost:3000. Access checks have not been bypassed.":session.status===429?"Local session capacity is full. Close unused demo sessions or restart the trusted launcher, then retry.":"The local research session could not be restored. Retry session initialization.",session.status);
  const state=await session.json();
- const isForm=body instanceof FormData;
- const needsPreloaded=!isForm&&(body.scope==="preloaded"||body.scope==="both");
- if(!state.hasNormalized&&needsPreloaded){
+ if(!state.hasNormalized){
   const restored=await fetcher("/api/demo/discovery/saved",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}",signal});const saved=await restored.json();
   if(!restored.ok||!saved.available||!isDashboard(saved.report))throw new ResearchRequestError(saved.error??"The preloaded study is unavailable. Reload the saved research before searching.",restored.status);
   onRestored?.(saved);
   if(!onRestored&&typeof window!=="undefined"&&fetcher===fetch)window.dispatchEvent(new CustomEvent("research-session-restored",{detail:saved}));
  }
+ const isForm=body instanceof FormData;
  const response=await fetcher("/api/demo/research",{method:"POST",...(isForm?{}:{headers:{"Content-Type":"application/json"}}),body:isForm?body:JSON.stringify(body),signal});
  const value=await response.json();
  if(!response.ok)throw new ResearchRequestError(response.status===401?"Your research session expired during the request. Retry once to restore preloaded access; temporary uploads must be selected again.":response.status===429?"Another local operation is running. Wait for it to finish, then retry; this search is no longer loading.":response.status===409&&(!isForm&&(body.scope==="uploaded"||body.scope==="both"))?"This session has no retained upload. Re-upload the CSV or select the preloaded knowledge base; expired uploads cannot be recovered.":value.error??"Local research could not complete. Check the selected dataset and retry.",response.status);

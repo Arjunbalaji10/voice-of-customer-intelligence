@@ -8,7 +8,7 @@ import type { RunProgress } from "../../lib/demo/progress";
 import EvidenceRecords from "./evidence-records";
 import { validateDataset, type DatasetDeclaration } from "../../lib/demo/dataset";
 const fields = ["original_text", "rating_value", "source_created_at", "rating_scale_min", "rating_scale_max", "language_code", "source_url", "external_record_id"];
-export default function BrowserUpload({ onComplete, onReset, onBusyChange, externalBusy = false, sessionRevision }: { onComplete: (report: Report) => void; onReset: () => void; onBusyChange?: (busy: boolean) => void; externalBusy?: boolean; sessionRevision?: string }) {
+export default function BrowserUpload({ realOnly=false, onComplete, onReset, onBusyChange, externalBusy = false, sessionRevision }: { realOnly?: boolean; onComplete: (report: Report) => void; onReset: () => void; onBusyChange?: (busy: boolean) => void; externalBusy?: boolean; sessionRevision?: string }) {
   const [items, setItems] = useState<SelectedFile[]>([]);
   const [previews, setPreviews] = useState<Preview[]>([]);
   const [result, setResult] = useState<UploadResult | null>(null);
@@ -58,7 +58,7 @@ export default function BrowserUpload({ onComplete, onReset, onBusyChange, exter
   return <section id="manual-upload" className="voc-panel voc-import" aria-busy={busy}>
     <h2>Upload customer feedback CSVs</h2><p>Choose or drop up to 10 CSVs, 5 MiB per upload batch. New Analysis replaces the current dataset; Combined Analysis adds to it. Changes commit only after success. Up to {MAX_ROWS.toLocaleString()} records per session.</p>
     <fieldset disabled={busy || externalBusy}><legend>Files and import configuration</legend>
-      <label>Dataset type — required<select aria-label="Dataset type" required value={datasetType} onChange={e => { setDatasetType(e.target.value as typeof datasetType); setPreviews([]); setProgress(null); }}><option value="" disabled>Choose a dataset type</option><option value="real">User-provided customer reviews</option><option value="synthetic">Synthetic Data</option></select></label>
+      <label>Dataset type — required<select aria-label="Dataset type" required value={datasetType} onChange={e => { setDatasetType(e.target.value as typeof datasetType); setPreviews([]); setProgress(null); }}><option value="" disabled>Choose a dataset type</option><option value="real">User-provided customer reviews</option>{!realOnly&&<option value="synthetic">Synthetic Data</option>}</select></label>
       <p>Confirm your processing rights before uploading. Restricted datasets remain unavailable.</p>
       {datasetError && <p className="voc-import-field-error">{datasetError}</p>}
       {incompatible && <p role="alert" className="voc-error">Real and synthetic datasets cannot be combined. Choose matching data or use New Analysis to switch type.</p>}

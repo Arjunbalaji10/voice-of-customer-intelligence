@@ -1,0 +1,13 @@
+{
+  "live_collection_enabled": false,
+  "sources": [
+    "google_play",
+    "apple_app_store",
+    "kaggle",
+    "trustpilot",
+    "mouthshut",
+    "reddit",
+    "youtube"
+  ],
+  "datasets": []
+}

@@ -1,3 +1,4 @@
+import { realOnlyMode } from "../../../../lib/demo/real-only.ts";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { POST as analyze } from "../analyze/route.ts";
@@ -6,6 +7,7 @@ import { localDemoAllowed, localReply } from "../../../../lib/demo/local.ts";
 export const runtime = "nodejs";
 export async function POST(request: Request) {
   if (!localDemoAllowed(request)) return localReply({ error: "Local demo access only." }, 403);
+  if (realOnlyMode()) return localReply({ error: "Bundled sample datasets are unavailable. Restore the saved real study or upload authorized real reviews." }, 404);
   try {
     // Fixed repository fixture only; no user-controlled file paths or cached metrics.
     const csv = await readFile(path.resolve(process.cwd(), "../fixtures/synthetic/synthetic_uc_250.csv"));

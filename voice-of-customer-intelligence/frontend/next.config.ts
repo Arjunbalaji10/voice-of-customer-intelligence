@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  turbopack: {root:path.resolve(process.cwd(),"../..")},
+  turbopack: {root:path.resolve(process.cwd(),process.env.VOC_SHARED_LOCAL_DEPENDENCIES==="true"?"../../..":"../..")},
   // Bound page-generation workers on the memory-constrained development host.
   experimental: { cpus: 2 },
   async headers() {

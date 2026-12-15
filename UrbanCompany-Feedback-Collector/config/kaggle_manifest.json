@@ -1,26 +1,115 @@
 {
+  "synthetic": false,
   "datasets": [
     {
       "source": "kaggle",
       "permission": "pending",
-      "path": "Urban_company_reviews.csv",
+      "path": "../raw/Urban_company_reviews.csv",
+      "encoding": "cp1252",
+      "columns": {
+        "feedback_text": "Review_comment",
+        "rating": "Ratings",
+        "original_date": "Date"
+      },
+      "rating_scale_min": 1,
+      "rating_scale_max": 5,
       "metadata": {
+        "input_filename": "Urban_company_reviews.csv",
         "input_sha256": "7edcfa7b6f1891bb44ebf44172bdaa9005a45b6be9e50cea328984bfa46b5a43",
+        "original_columns": [
+          "Date",
+          "Time",
+          "Ratings",
+          "Review_Title",
+          "Review_comment"
+        ],
+        "date_format": "M/D/YYYY",
+        "timezone": "unknown",
+        "licence_status": "pending",
+        "rating_scale_basis": "Publisher listing screenshot states 1–5",
+        "unmapped_columns": [
+          "Time",
+          "Review_Title"
+        ],
+        "unmapped_columns_note": "Retained in original raw file; existing adapter cannot map or combine these per-record fields.",
+        "listing_evidence": {
+          "kind": "User-supplied Kaggle screenshot details",
+          "url": "https://www.kaggle.com/datasets/prajwaldongre/urban-company-customer-service-reviews",
+          "publisher": "Prajwal Dongre",
+          "title": "Urban Company Customer Service Reviews",
+          "original_sources": [
+            "MouthShut",
+            "Amazon"
+          ],
+          "declared_license": "CC0 Public Domain",
+          "filename": "Urban_company_reviews.csv",
+          "displayed_size": "176.32 kB",
+          "local_bytes": 176320,
+          "columns": [
+            "Date",
+            "Time",
+            "Ratings",
+            "Review_title",
+            "Review_comment"
+          ],
+          "release_linkage": "Filename, displayed size and columns match apart from Review_title capitalization. Exact release version and publisher-side checksum or equivalent byte-level evidence remain unavailable.",
+          "upstream_rights": "Pending for both sources. Collection method, source URLs and Amazon marketplace, applicable terms at collection, and authority to redistribute and process the review text are unverified."
+        },
         "lifecycle_status": "pending_review",
-        "permitted_usage_scopes": []
+        "permitted_usage_scopes": [],
+        "verified_structural_statistics": {
+          "total_reviews": 220,
+          "one_star_reviews": 191,
+          "missing_time_values": 23,
+          "date_start": "2018-03-12",
+          "date_end": "2024-02-25",
+          "sha256": "7edcfa7b6f1891bb44ebf44172bdaa9005a45b6be9e50cea328984bfa46b5a43",
+          "one_star_percentage": 86.82
+        },
+        "collection_methodology": "undocumented"
       }
     },
     {
       "source": "google_play",
       "permission": "pending",
-      "path": "quarantined-2",
+      "path": "../raw/json.rev/dataset_google-play-reviews-scraper_2026-12-11_11-35-15-988.json",
+      "encoding": "utf-8-sig",
       "metadata": {
+        "input_filename": "dataset_google-play-reviews-scraper_2026-12-11_11-35-15-988.json",
         "input_sha256": "74b31e1926426b82a97e73e434f8038957835c4951808d7e7645d167eb94928f",
         "lifecycle_status": "pending_review",
         "permitted_usage_scopes": [],
+        "acquisition_timestamp_from_filename": "2026-12-11 11-35-15-988",
+        "acquisition_timestamp_semantics": "Export filename label, timezone and actual acquisition time unverified",
+        "collection_method": "Third-party scraper export; collection authorization unverified",
+        "source_origin": "https://play.google.com/store/apps/details?id=com.urbanclap.urbanclap",
+        "usage_permissions": "unresolved",
+        "structural_validation": {
+          "valid_json": true,
+          "record_count": 10000,
+          "invalid_record_objects": 0,
+          "missing_required_fields": {
+            "review_id": 0,
+            "text": 0,
+            "date": 0,
+            "source_url": 0
+          },
+          "duplicate_identifier_rows": 0,
+          "duplicate_identifier_groups": 0,
+          "record_types": {
+            "review": 10000
+          },
+          "invalid_rating_count": 0,
+          "sha256": "74b31e1926426b82a97e73e434f8038957835c4951808d7e7645d167eb94928f",
+          "bytes": 12510606,
+          "expected_count": 10000,
+          "count_matches_expected": true
+        },
         "related_artifacts": [
           {
-            "sha256": "6da909d9c63bb72c457e9f1d2e879c360f0cc9c8968233aba6bd586dfc58ecd7"
+            "filename": "dataset_google-play-reviews-scraper_2026-12-11_11-35-15-988.csv",
+            "sha256": "6da909d9c63bb72c457e9f1d2e879c360f0cc9c8968233aba6bd586dfc58ecd7",
+            "relationship": "Same source run companion export; byte equivalence not asserted"
           }
         ]
       }
@@ -28,14 +117,44 @@
     {
       "source": "reddit",
       "permission": "pending",
-      "path": "quarantined-3",
+      "path": "../raw/json.rev/dataset_reddit-search-scraper_2026-12-11_12-18-26-085.json",
+      "encoding": "utf-8-sig",
       "metadata": {
+        "input_filename": "dataset_reddit-search-scraper_2026-12-11_12-18-26-085.json",
         "input_sha256": "e41e9dfcccde701650da715f64dd64713d358b1d2147e88d00fe1557100c6124",
         "lifecycle_status": "pending_review",
         "permitted_usage_scopes": [],
+        "acquisition_timestamp_from_filename": "2026-12-11 12-18-26-085",
+        "acquisition_timestamp_semantics": "Export filename label, timezone and actual acquisition time unverified",
+        "collection_method": "Third-party scraper export; collection authorization unverified",
+        "source_origin": "https://www.reddit.com",
+        "usage_permissions": "unresolved",
+        "structural_validation": {
+          "valid_json": true,
+          "record_count": 1475,
+          "invalid_record_objects": 0,
+          "missing_required_fields": {
+            "id": 0,
+            "body": 210,
+            "createdAt": 0,
+            "permalink": 0
+          },
+          "duplicate_identifier_rows": 0,
+          "duplicate_identifier_groups": 0,
+          "record_types": {
+            "post": 1475
+          },
+          "invalid_rating_count": null,
+          "sha256": "e41e9dfcccde701650da715f64dd64713d358b1d2147e88d00fe1557100c6124",
+          "bytes": 5216780,
+          "expected_count": 1475,
+          "count_matches_expected": true
+        },
         "related_artifacts": [
           {
-            "sha256": "47cea414b885b74fd913b5a6ba3a137045c6343d32d35c2621d16c86bde6c40d"
+            "filename": "dataset_reddit-search-scraper_2026-12-11_12-18-37-313.csv",
+            "sha256": "47cea414b885b74fd913b5a6ba3a137045c6343d32d35c2621d16c86bde6c40d",
+            "relationship": "Same source run companion export; byte equivalence not asserted"
           }
         ]
       }
@@ -43,14 +162,45 @@
     {
       "source": "youtube",
       "permission": "pending",
-      "path": "quarantined-4",
+      "path": "../raw/json.rev/dataset_youtube-comments-scraper_2026-12-11_12-12-14-419.json",
+      "encoding": "utf-8-sig",
       "metadata": {
+        "input_filename": "dataset_youtube-comments-scraper_2026-12-11_12-12-14-419.json",
         "input_sha256": "5564ac296463e212ef43daeb5a209c8f59d301e059fa0117f638f7ffe5cac96e",
         "lifecycle_status": "pending_review",
         "permitted_usage_scopes": [],
+        "acquisition_timestamp_from_filename": "2026-12-11 12-12-14-419",
+        "acquisition_timestamp_semantics": "Export filename label, timezone and actual acquisition time unverified",
+        "collection_method": "Third-party scraper export; collection authorization unverified",
+        "source_origin": "https://www.youtube.com",
+        "usage_permissions": "unresolved",
+        "structural_validation": {
+          "valid_json": true,
+          "record_count": 297,
+          "invalid_record_objects": 0,
+          "missing_required_fields": {
+            "cid": 0,
+            "comment": 0,
+            "pageUrl": 0,
+            "publishedTimeText": 0
+          },
+          "duplicate_identifier_rows": 0,
+          "duplicate_identifier_groups": 0,
+          "record_types": {
+            "comment": 148,
+            "reply": 149
+          },
+          "invalid_rating_count": null,
+          "sha256": "5564ac296463e212ef43daeb5a209c8f59d301e059fa0117f638f7ffe5cac96e",
+          "bytes": 179382,
+          "expected_count": 297,
+          "count_matches_expected": true
+        },
         "related_artifacts": [
           {
-            "sha256": "d191247d95f9ecf95d3857bd5a827a007f7537842a5c7830dfcc748e4613b214"
+            "filename": "dataset_youtube-comments-scraper_2026-12-11_12-12-14-419.csv",
+            "sha256": "d191247d95f9ecf95d3857bd5a827a007f7537842a5c7830dfcc748e4613b214",
+            "relationship": "Same source run companion export; byte equivalence not asserted"
           }
         ]
       }
@@ -58,14 +208,44 @@
     {
       "source": "youtube",
       "permission": "pending",
-      "path": "quarantined-5",
+      "path": "../raw/json.rev/dataset_youtube-comments-scraper_2026-12-11_12-30-29-440.json",
+      "encoding": "utf-8-sig",
       "metadata": {
+        "input_filename": "dataset_youtube-comments-scraper_2026-12-11_12-30-29-440.json",
         "input_sha256": "302e43ecc25993b54ddeb5873eb85dfa999812a00d5e1612b668ebc6d40c162d",
         "lifecycle_status": "pending_review",
         "permitted_usage_scopes": [],
+        "acquisition_timestamp_from_filename": "2026-12-11 12-30-29-440",
+        "acquisition_timestamp_semantics": "Export filename label, timezone and actual acquisition time unverified",
+        "collection_method": "Third-party scraper export; collection authorization unverified",
+        "source_origin": "https://www.youtube.com",
+        "usage_permissions": "unresolved",
+        "structural_validation": {
+          "valid_json": true,
+          "record_count": 10,
+          "invalid_record_objects": 0,
+          "missing_required_fields": {
+            "id": 0,
+            "text": 0,
+            "inputSource": 0,
+            "publishedTime": 0
+          },
+          "duplicate_identifier_rows": 0,
+          "duplicate_identifier_groups": 0,
+          "record_types": {
+            "comment": 10
+          },
+          "invalid_rating_count": null,
+          "sha256": "302e43ecc25993b54ddeb5873eb85dfa999812a00d5e1612b668ebc6d40c162d",
+          "bytes": 6127,
+          "expected_count": 10,
+          "count_matches_expected": true
+        },
         "related_artifacts": [
           {
-            "sha256": "3fc43b6f6bc61a71ddaf08778e4c47d0d0b9c9847f66e320e98c87a4e3eba03d"
+            "filename": "dataset_youtube-comments-scraper_2026-12-11_12-30-29-440.csv",
+            "sha256": "3fc43b6f6bc61a71ddaf08778e4c47d0d0b9c9847f66e320e98c87a4e3eba03d",
+            "relationship": "Same source run companion export; byte equivalence not asserted"
           }
         ]
       }
@@ -73,14 +253,44 @@
     {
       "source": "quora",
       "permission": "pending",
-      "path": "quarantined-6",
+      "path": "../raw/json.rev/dataset_quora-search-scraper_2026-12-11_12-37-39-316.json",
+      "encoding": "utf-8-sig",
       "metadata": {
+        "input_filename": "dataset_quora-search-scraper_2026-12-11_12-37-39-316.json",
         "input_sha256": "b03abcf1aade98f3a0313e331654dfb9c7503355346ccb2de58cb0f5a17b023c",
         "lifecycle_status": "pending_review",
         "permitted_usage_scopes": [],
+        "acquisition_timestamp_from_filename": "2026-12-11 12-37-39-316",
+        "acquisition_timestamp_semantics": "Export filename label, timezone and actual acquisition time unverified",
+        "collection_method": "Third-party scraper export; collection authorization unverified",
+        "source_origin": "https://www.quora.com",
+        "usage_permissions": "unresolved",
+        "structural_validation": {
+          "valid_json": true,
+          "record_count": 15,
+          "invalid_record_objects": 0,
+          "missing_required_fields": {
+            "aid": 0,
+            "content": 0,
+            "creationTime": 0,
+            "url": 0
+          },
+          "duplicate_identifier_rows": 0,
+          "duplicate_identifier_groups": 0,
+          "record_types": {
+            "answer": 15
+          },
+          "invalid_rating_count": null,
+          "sha256": "b03abcf1aade98f3a0313e331654dfb9c7503355346ccb2de58cb0f5a17b023c",
+          "bytes": 22809,
+          "expected_count": 15,
+          "count_matches_expected": true
+        },
         "related_artifacts": [
           {
-            "sha256": "0eb943edc26281718a830e85cbbe560af5b55926685baea516e16152a5fcbbad"
+            "filename": "dataset_quora-search-scraper_2026-12-11_12-37-39-316.csv",
+            "sha256": "0eb943edc26281718a830e85cbbe560af5b55926685baea516e16152a5fcbbad",
+            "relationship": "Same source run companion export; byte equivalence not asserted"
           }
         ]
       }
@@ -88,72 +298,218 @@
     {
       "source": "youtube",
       "permission": "pending",
-      "path": "quarantined-7",
+      "path": "../raw/yt/yt-comments-2026-12-11-18-43-28.xlsx",
+      "adapter": "youtube_excel",
       "metadata": {
+        "input_filename": "yt-comments-2026-12-11-18-43-28.xlsx",
         "input_sha256": "e2e3c63354b8006b311a56b56c3c4be0998a7a50d62a4f394454d2b987bfb381",
         "lifecycle_status": "pending_review",
-        "permitted_usage_scopes": []
+        "permitted_usage_scopes": [],
+        "collection_method": "User-provided workbook; acquisition and usage permissions unverified",
+        "export_timestamp_label": "2026-12-11-18-43-28",
+        "timezone": null,
+        "structural_validation": {
+          "columns": [
+            "id",
+            "reply_to",
+            "youtube_comment_id",
+            "author",
+            "text",
+            "published_at",
+            "likes",
+            "reply_count",
+            "is_creator",
+            "is_verified",
+            "author_channel_id",
+            "avatar_url"
+          ],
+          "record_count": 195
+        },
+        "source_origin": "https://www.youtube.com"
       }
     },
     {
       "source": "youtube",
       "permission": "pending",
-      "path": "quarantined-8",
+      "path": "../raw/yt/yt-comments-2026-12-11-18-51-05.xlsx",
+      "adapter": "youtube_excel",
       "metadata": {
+        "input_filename": "yt-comments-2026-12-11-18-51-05.xlsx",
         "input_sha256": "1608dc37065bc56ac680bdf2e313b219ff452f7d59c3a29144615e81dfefb77d",
         "lifecycle_status": "pending_review",
-        "permitted_usage_scopes": []
+        "permitted_usage_scopes": [],
+        "collection_method": "User-provided workbook; acquisition and usage permissions unverified",
+        "export_timestamp_label": "2026-12-11-18-51-05",
+        "timezone": null,
+        "structural_validation": {
+          "columns": [
+            "id",
+            "reply_to",
+            "youtube_comment_id",
+            "text",
+            "published_at",
+            "likes",
+            "reply_count",
+            "is_creator"
+          ],
+          "record_count": 77
+        },
+        "source_origin": "https://www.youtube.com"
       }
     },
     {
       "source": "youtube",
       "permission": "pending",
-      "path": "quarantined-9",
+      "path": "../raw/yt/yt-comments-2026-12-11-18-51-59.xlsx",
+      "adapter": "youtube_excel",
       "metadata": {
+        "input_filename": "yt-comments-2026-12-11-18-51-59.xlsx",
         "input_sha256": "5850ef8025cceaba40d724370efd16e73e81c16fb7e3e90adf2dfe4ef1c62f4f",
         "lifecycle_status": "pending_review",
-        "permitted_usage_scopes": []
+        "permitted_usage_scopes": [],
+        "collection_method": "User-provided workbook; acquisition and usage permissions unverified",
+        "export_timestamp_label": "2026-12-11-18-51-59",
+        "timezone": null,
+        "structural_validation": {
+          "columns": [
+            "id",
+            "reply_to",
+            "youtube_comment_id",
+            "text",
+            "published_at",
+            "likes",
+            "reply_count",
+            "is_creator"
+          ],
+          "record_count": 10
+        },
+        "source_origin": "https://www.youtube.com"
       }
     },
     {
       "source": "youtube",
       "permission": "pending",
-      "path": "quarantined-10",
+      "path": "../raw/yt/yt-comments-2026-12-11-18-53-15.xlsx",
+      "adapter": "youtube_excel",
       "metadata": {
+        "input_filename": "yt-comments-2026-12-11-18-53-15.xlsx",
         "input_sha256": "b69e15440a5f8ab1bb896215d9f911de846eb558672692c1374c932a0b60bcbd",
         "lifecycle_status": "pending_review",
-        "permitted_usage_scopes": []
+        "permitted_usage_scopes": [],
+        "collection_method": "User-provided workbook; acquisition and usage permissions unverified",
+        "export_timestamp_label": "2026-12-11-18-53-15",
+        "timezone": null,
+        "structural_validation": {
+          "columns": [
+            "id",
+            "reply_to",
+            "youtube_comment_id",
+            "text",
+            "published_at",
+            "likes",
+            "reply_count",
+            "is_creator"
+          ],
+          "record_count": 73
+        },
+        "source_origin": "https://www.youtube.com"
       }
     },
     {
       "source": "youtube",
       "permission": "pending",
-      "path": "quarantined-11",
+      "path": "../raw/yt/yt-comments-2026-12-11-18-54-52.xlsx",
+      "adapter": "youtube_excel",
       "metadata": {
+        "input_filename": "yt-comments-2026-12-11-18-54-52.xlsx",
         "input_sha256": "356b3618a5b4e0e7ddde1a47859fdc70eb7c9312ed3b8fcdef72680b2c2689c3",
         "lifecycle_status": "pending_review",
-        "permitted_usage_scopes": []
+        "permitted_usage_scopes": [],
+        "collection_method": "User-provided workbook; acquisition and usage permissions unverified",
+        "export_timestamp_label": "2026-12-11-18-54-52",
+        "timezone": null,
+        "structural_validation": {
+          "columns": [
+            "id",
+            "reply_to",
+            "youtube_comment_id",
+            "text",
+            "published_at",
+            "likes",
+            "reply_count",
+            "is_creator"
+          ],
+          "record_count": 28
+        },
+        "source_origin": "https://www.youtube.com"
       }
     },
     {
       "source": "youtube",
       "permission": "pending",
-      "path": "quarantined-12",
+      "path": "../raw/yt/yt-comments-2026-12-11-18-58-59.xlsx",
+      "adapter": "youtube_excel",
       "metadata": {
+        "input_filename": "yt-comments-2026-12-11-18-58-59.xlsx",
         "input_sha256": "8ae51904b6cc7bcd94b3c5507567dc987c99ef22f8fcb2d6cec6469eb2aed351",
         "lifecycle_status": "pending_review",
-        "permitted_usage_scopes": []
+        "permitted_usage_scopes": [],
+        "collection_method": "User-provided workbook; acquisition and usage permissions unverified",
+        "export_timestamp_label": "2026-12-11-18-58-59",
+        "timezone": null,
+        "structural_validation": {
+          "columns": [
+            "id",
+            "reply_to",
+            "youtube_comment_id",
+            "text",
+            "published_at",
+            "likes",
+            "reply_count",
+            "is_creator"
+          ],
+          "record_count": 401
+        },
+        "source_origin": "https://www.youtube.com"
       }
     },
     {
       "source": "youtube",
       "permission": "pending",
-      "path": "quarantined-13",
+      "path": "../raw/yt/yt-comments-2026-12-11-19-02-34.xlsx",
+      "adapter": "youtube_excel",
       "metadata": {
+        "input_filename": "yt-comments-2026-12-11-19-02-34.xlsx",
         "input_sha256": "8c102112aa0f9762e2d3f118164fe779f6b4b1fbd4e96d3e4130deef022bc40f",
         "lifecycle_status": "pending_review",
-        "permitted_usage_scopes": []
+        "permitted_usage_scopes": [],
+        "collection_method": "User-provided workbook; acquisition and usage permissions unverified",
+        "export_timestamp_label": "2026-12-11-19-02-34",
+        "timezone": null,
+        "structural_validation": {
+          "columns": [
+            "id",
+            "reply_to",
+            "youtube_comment_id",
+            "text",
+            "published_at",
+            "likes",
+            "reply_count",
+            "is_creator"
+          ],
+          "record_count": 75
+        },
+        "source_origin": "https://www.youtube.com"
       }
     }
-  ]
+  ],
+  "structural_registration": {
+    "dataset_count": 5,
+    "record_count": 11797,
+    "youtube_cross_batch_identifier_overlap": 10
+  },
+  "manual_youtube_registration": {
+    "datasets": 7,
+    "raw_records": 859
+  }
 }

@@ -97,7 +97,6 @@ def process(directory, work, progress=None):
         outcomes = []
         languages = []
         total_bytes = 0
-        fingerprints = {}
         for path in files:
             if path.is_symlink() or not path.is_file():
                 raise ValueError("Symbolic source paths are not supported.")
@@ -114,7 +113,6 @@ def process(directory, work, progress=None):
                         raise ValueError("A source file grew beyond the local byte budget.")
                     sha.update(chunk)
             fingerprint = sha.hexdigest()
-            fingerprints[path.name] = fingerprint
             with path.open(encoding="utf-8-sig", newline="") as stream:
                 reader = csv.DictReader(stream, strict=True)
                 if not reader.fieldnames or len(set(reader.fieldnames)) != len(reader.fieldnames) or not {"source", "original_text"} <= set(reader.fieldnames):
@@ -222,18 +220,7 @@ def process(directory, work, progress=None):
             record = by_id.get(item["engine_record_id"])
             if record:
                 record["original_feedback"] = record["model_input"]
-        # Only the exact bundled fictional fixture inventory establishes synthetic type.
-        # Arbitrary preloaded inputs retain the existing real-data contract.
-        synthetic_manifest = Path(__file__).resolve().parents[2] / "fixtures/synthetic/discovery/manifest.json"
-        synthetic = False
-        if synthetic_manifest.exists():
-            fixture = json.loads(synthetic_manifest.read_text(encoding="utf-8"))
-            if fixture.get("dataset_type") != "synthetic" or not isinstance(fixture.get("files"), dict):
-                raise ValueError("Invalid synthetic fixture inventory.")
-            synthetic = fingerprints == fixture["files"]
-            if not synthetic and (directory.resolve() == synthetic_manifest.parent.resolve() or set(fingerprints.values()) & set(fixture["files"].values())):
-                raise ValueError("Synthetic fixture inventory changed or mixed with other data.")
-        declaration = {"type":"synthetic" if synthetic else "real", "sources":[{"source":source} for source in sorted({p["source"] for p in provenance})]}
+        declaration = {"type":"real", "sources":[{"source":source} for source in sorted({p["source"] for p in provenance})]}
         annotate(report, provenance, declaration)
         report["dataset"]["limitations"][0] = "Developer-prepared source inventory; source attribution does not establish customer identity or population representativeness."
         report["customer_research"] = build_research(report, provenance, counts["uploaded"], reasons["UNSUPPORTED_LANGUAGE"])

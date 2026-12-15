@@ -1,7 +1,7 @@
 "use client";
 import {useLayoutEffect,useSyncExternalStore} from "react";
 const key="voc-appearance";
-function preference(){try{const value=localStorage.getItem(key);return value==="dark"||value==="system"||value==="light"?value:document.documentElement.dataset.defaultAppearance==="dark"?"dark":"light";}catch{return "light";}}
+function preference(){try{const value=localStorage.getItem(key);return value==="dark"||value==="system"?value:"light";}catch{return "light";}}
 function apply(){const value=preference();document.documentElement.dataset.appearance=value;document.documentElement.dataset.theme=value==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):value;}
 function subscribe(change:()=>void){const update=()=>{apply();change();};const media=matchMedia("(prefers-color-scheme: dark)");window.addEventListener("storage",update);window.addEventListener("appearance-change",update);media.addEventListener("change",update);return()=>{window.removeEventListener("storage",update);window.removeEventListener("appearance-change",update);media.removeEventListener("change",update);};}
 function effective(){return document.documentElement.dataset.theme==="dark";}

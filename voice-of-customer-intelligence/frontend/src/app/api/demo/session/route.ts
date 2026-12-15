@@ -17,7 +17,7 @@ export async function POST(request: Request) {
 }
 function clearGuestCookies(response: Response) {
   response.headers.append("Set-Cookie", sessionCookie("", 0));
-  response.headers.append("Set-Cookie", "voc_guest=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0"+(process.env.VOC_HOSTED_APP==="true"?"; Secure":""));
+  response.headers.append("Set-Cookie", "voc_guest=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0");
 }
 export async function GET(request: Request) {
   if (!localDemoAllowed(request)) return localReply({ error: "Local demo access only." }, 403);

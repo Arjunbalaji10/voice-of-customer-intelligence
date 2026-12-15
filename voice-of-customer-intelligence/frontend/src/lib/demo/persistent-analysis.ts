@@ -1,3 +1,5 @@
+import {realOnlyMode, REAL_SNAPSHOT} from "./real-only.ts";
+import {validateStudyArtifacts} from "./study-artifacts.ts";
 import { createHash, randomBytes } from "node:crypto";
 import { mkdir, open, readFile, rename, stat, unlink } from "node:fs/promises";
 import path from "node:path";
@@ -7,9 +9,10 @@ import { LOCAL_FILE_BYTES, RESULT_BYTES, EXPANDED_BYTES } from "./capacity.ts";
 
 export type AnalysisBundle = { normalized: Buffer; archive: Buffer; result: {report: import("./report.ts").Report; local_measurements?: {completed_at?: string}; [key:string]:unknown} };
 const sha = (data: Buffer) => createHash("sha256").update(data).digest("hex");
-const location = () => path.resolve(process.env.VOC_ANALYSIS_STORE_DIRECTORY || path.resolve(process.cwd(),"../.cache/discovery"),"analysis.bin");
+const location = () => path.resolve(process.env.VOC_ANALYSIS_STORE_DIRECTORY || path.resolve(process.cwd(),realOnlyMode()?"../.cache/task16n-validation":"../.cache/discovery"),"analysis.bin");
 let cached: {stamp:string; bundle:AnalysisBundle; key:string} | undefined;
 function validate(bundle: AnalysisBundle) {
+  if(realOnlyMode() && (bundle.result.report.discovery.snapshot_id!==REAL_SNAPSHOT || bundle.result.report.analysis.record_count!==5757 || bundle.result.report.dataset?.type!=="real")) throw new Error("The pinned real-review baseline is required.");
   const result=Buffer.from(JSON.stringify(bundle.result));
   if(bundle.normalized.length>LOCAL_FILE_BYTES || bundle.archive.length+result.length>RESULT_BYTES) throw new Error("Saved analysis exceeds storage bounds.");
   const full=JSON.parse(gunzipSync(bundle.archive,{maxOutputLength:EXPANDED_BYTES}).toString("utf8"));
@@ -35,15 +38,13 @@ export async function saveAnalysis(bundle:AnalysisBundle,key:string,signal?:Abor
   }finally{await unlink(temporary).catch(()=>{});}
 }
 export async function loadAnalysis() {
+  await validateStudyArtifacts();
   const file=location();
   const info=await stat(/* turbopackIgnore: true */ file).catch(error=>{if(error.code==="ENOENT")return null;throw error;});
   if(!info){
+    if(realOnlyMode())throw new Error("The pinned real-review baseline is unavailable; no fallback is permitted.");
     // Private server-side baseline; never served from public/ or recomputed on load.
     const baseline=path.resolve(process.cwd(),"../artifacts/discovery/task14a-20261211-224239");
-    const baselineFiles=["normalized.csv","details.gz","output.json"];
-    const present=await Promise.all(baselineFiles.map(name=>stat(path.join(baseline,name)).then(()=>true).catch(error=>{if(error.code==="ENOENT")return false;throw error;})));
-    if(present.every(value=>!value))return null;
-    if(!present.every(Boolean))throw new Error("Saved analysis baseline is incomplete.");
     const [normalized,archive,output]=await Promise.all([
       readFile(path.join(baseline,"normalized.csv")),readFile(path.join(baseline,"details.gz")),readFile(path.join(baseline,"output.json"),"utf8")
     ]);

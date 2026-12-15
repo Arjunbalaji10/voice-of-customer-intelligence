@@ -1,0 +1,15 @@
+{
+  ".cache/task16n-validation/analysis.bin": "95c1ecbf1c1ad8c8e4f3f8785017ff6ec4392f284fcdab74680cce46c72f72f5",
+  "artifacts/research/task16a-current/customer_intelligence_report.json": "3a0e11064f4f04a15aaf7f71d75c8c45fa67d570aa7b88479d8224187cbd959b",
+  "artifacts/research/task16a-current/customer_needs.csv": "054ee5414594aa44fcff0efca0a18d36e689b1ebeca1eee082a9a678efe0be8e",
+  "artifacts/research/task16a-current/customer_pain_points.csv": "8e15eccd1e26f5c070d50cf57ea14387f88aa26474b63a7d527ecf579eac1aec",
+  "artifacts/research/task16a-current/executive_research_summary.md": "d3b1b303f2b2e6e157f98925ff6c29a096d201a01268c3f652786ce57d856e83",
+  "artifacts/research/task16a-current/feature_requests.csv": "113877766c027e205b2391061b3e7490700cc8831d859e93f7502ef0f653dcdb",
+  "artifacts/research/task16a-current/presentation_data.json": "65f102fcccc25c4e3c52737c04be153eecd439933511aeca94480e23df4f1214",
+  "artifacts/research/task16a-current/product_opportunities.csv": "9e3911c919b8abbed9944c70414e7b6c1c1a681168a05bff69af81b1bf6b2f16",
+  "artifacts/research/task16a-current/research_evidence.csv": "c35d01c51235007e716a9ad5730c4c24bdcfe4b4b9037b218e9943c0ebacaaf0",
+  "artifacts/research/task16b/descriptive_analytics.json": "009a1feb73840018aea1acf4aaf7243e738939ebcdaf3a1a0c9f1c64bbb194d8",
+  "preloaded/source-inventory.json": "7c4847961a735b0fd781b9ae4c0e5d37606c13900d8f513a4e81e656604a5a16",
+  ".cache/task16n-validation/presentation.json": "4af2d50b2c39b16d66f31edf31823c52076c2b7312ae4f7687a71a3812f61e92",
+  ".cache/task16n-validation/retrieval.json": "5357f44010cc514ba81c7e5dd902e559813c8c5662bd40cface92b12c451cd1c"
+}

@@ -34,7 +34,7 @@ export async function discoveryInputs() {
       }
       return files;
     };
-    const code = ["frontend/capacity.json", "fixtures/synthetic/discovery/manifest.json", "../UrbanCompany-Feedback-Collector/scripts/service_normalization.py", "../UrbanCompany-Feedback-Collector/scripts/import_support.py", "../UrbanCompany-Feedback-Collector/config/kaggle_manifest.json"];
+    const code = ["frontend/capacity.json", "../UrbanCompany-Feedback-Collector/scripts/service_normalization.py"];
     for (const folder of ["engine/ingestion","engine/discovery","engine/classification","engine/etl"]) {
       for (const file of (await readdir(/* turbopackIgnore: true */ path.resolve(/* turbopackIgnore: true */ process.cwd(),"..",folder))).filter(name=>name.endsWith(".py")).sort()) code.push(`${folder}/${file}`);
     }

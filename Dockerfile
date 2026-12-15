@@ -9,15 +9,13 @@ COPY voice-of-customer-intelligence/frontend/package*.json /app/voice-of-custome
 RUN cd /app/voice-of-customer-intelligence/frontend && npm ci --include=dev --no-audit --no-fund
 COPY voice-of-customer-intelligence/frontend/ /app/voice-of-customer-intelligence/frontend/
 COPY voice-of-customer-intelligence/engine/ /app/voice-of-customer-intelligence/engine/
-COPY voice-of-customer-intelligence/fixtures/ /app/voice-of-customer-intelligence/fixtures/
 COPY voice-of-customer-intelligence/artifacts/evaluation/ /app/voice-of-customer-intelligence/artifacts/evaluation/
 COPY UrbanCompany-Feedback-Collector/scripts/ /app/UrbanCompany-Feedback-Collector/scripts/
 COPY UrbanCompany-Feedback-Collector/config/ /app/UrbanCompany-Feedback-Collector/config/
-COPY static-demo/data/ /app/static-demo/data/
-COPY static-demo/authorization/ /app/static-demo/authorization/
-ENV NODE_ENV=production VOC_HOSTED_APP=true VOC_PYTHON_PATH=/usr/local/bin/python3 PYTHONDONTWRITEBYTECODE=1 VOC_GROQ_EXTERNAL_ENABLED=false TMPDIR=/tmp/voc-work
+ENV NODE_ENV=production VOC_REAL_ONLY=true VOC_PYTHON_PATH=/usr/local/bin/python3 PYTHONDONTWRITEBYTECODE=1 VOC_GROQ_EXTERNAL_ENABLED=false TMPDIR=/tmp/voc-work
 RUN cd /app/voice-of-customer-intelligence/frontend && npm run build && groupadd --gid 10001 voc && useradd --uid 10001 --gid 10001 --no-create-home voc && mkdir -p /tmp/voc-work && chown 10001:10001 /tmp/voc-work && chmod 700 /tmp/voc-work
 WORKDIR /app/voice-of-customer-intelligence/frontend
+RUN mkdir -p /app/voice-of-customer-intelligence/.cache /app/voice-of-customer-intelligence/preloaded /app/voice-of-customer-intelligence/artifacts/research && chown -R 10001:10001 /app/voice-of-customer-intelligence/.cache /app/voice-of-customer-intelligence/preloaded /app/voice-of-customer-intelligence/artifacts /app/UrbanCompany-Feedback-Collector/config
 USER 10001:10001
 EXPOSE 10000
-CMD ["node", "scripts/hosted-server.mjs"]
+CMD ["node", "--experimental-strip-types", "scripts/render-server.mjs"]
